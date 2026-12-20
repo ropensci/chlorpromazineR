@@ -126,6 +126,18 @@
 #' from the following file included with the package:
 #' system.file("extdata", "davis1974.csv", package="chlorpromazineR").
 #'
+#' The oral conversion factors are 100 divided by the dose equivalent to 100 mg
+#' chlorpromazine (Table 1 of the paper). The SAI conversion factors are 3
+#' times the oral ones for every drug, as in the parenteral column of Table 1,
+#' which Davis derived by assuming that "intramuscular chlorpromazine is
+#' three-times as potent as oral chlorpromazine" and applying that ratio to all
+#' the drugs. Davis cautioned that there were no firm data on the equivalence
+#' of intramuscular and oral doses, so the parenteral values are only an
+#' approximation. For some drugs the ratio differs from other
+#' sources: for haloperidol, for example, the World Health Organization defined
+#' daily doses used in leucht2016 are the same for oral and parenteral use,
+#' whereas this key makes parenteral haloperidol 3 times as potent as oral.
+#'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
 #' are named `oral`, `sai`, and `lai` (route), and the lists they contain have
