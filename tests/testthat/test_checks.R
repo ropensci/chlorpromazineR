@@ -186,3 +186,37 @@ test_that("check_key() validates the lai_divisor attribute", {
   attr(k, "lai_divisor") <- list("paliperidone palmitate once monthly" = "12.5")
   expect_error(check_key(k), "lai_divisor")
 })
+
+test_that("check_key() rejects entries that would give wrong factors", {
+
+  k <- function(oral) list(oral = oral, sai = list(), lai = list())
+
+  # an entry with 2 values would shift the factors of the entries after it
+  bad <- k(list(a = 1, b = c(2, 3), c = 10))
+  expect_error(check_key(bad), "single positive number.*: b")
+  expect_error(to_cpz(data.frame(ap = "c", dose = 1), "ap", "dose", key = bad),
+               "single positive number")
+
+  expect_error(check_key(k(list(a = 1, b = numeric(0)))), ": b")
+  expect_error(check_key(k(list(a = NA_real_))), ": a")
+  expect_error(check_key(k(list(a = 0, b = -1, c = Inf))), ": a, b, c")
+  expect_error(check_key(k(list(a = list(1)))), "numeric|single")
+
+  expect_error(check_key(k(list(5, 6))), "named")
+  expect_error(check_key(k(setNames(list(5, 6), c("a", "")))), "named")
+
+  # duplicate names are allowed only with the same factor
+  expect_true(check_key(k(list(a = 2, a = 2, b = 1))))
+  expect_error(check_key(k(list(a = 2, a = 3))),
+               "different conversion factors for the same name: a")
+
+  # trim_key() makes duplicates with the same factor, which are accepted
+  trimmed <- suppressMessages(trim_key(gardner2010))
+  expect_equal(sum(names(trimmed$lai) == "fluphenazine"), 2)
+  expect_true(check_key(trimmed))
+
+  for (key in list(gardner2010, gardner2010_withsai, leucht2016, leucht2020,
+                   davis1974, woods2003)) {
+    expect_true(check_key(key))
+  }
+})

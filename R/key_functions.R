@@ -7,6 +7,10 @@
 #' lists. This verifies that the key is in a usable format, which can be helpful
 #' when creating custom keys or modifying included keys.
 #'
+#' Each entry of the 3 lists must be a single positive number, named after
+#' its antipsychotic. A name may appear more than once in a list (e.g. after
+#' trim_key()) only if its conversion factors are the same.
+#'
 #' A key may also have a "lai_divisor" attribute: a list of positive numbers
 #' named after entries in its lai list, whose doses to_cpz() divides by that
 #' number instead of the injection interval (see help(leucht2020)).
@@ -33,6 +37,37 @@ check_key <- function(key) {
   values <- unlist(key)
   if (!is.null(values) && !is.numeric(values)) {
     stop("Each key list should have numeric data.")
+  }
+
+  # Each entry must be one conversion factor named after its antipsychotic:
+  # factors are looked up by position (see key_factors()), so an entry of
+  # another length would shift the factors of the entries after it.
+  for (r in names(key)) {
+    k <- key[[r]]
+    if (length(k) == 0) next
+    n <- names(k)
+    if (is.null(n) || any(is.na(n) | n == "")) {
+      stop("Every entry in the ", r, " list of the key should be named ",
+           "after its antipsychotic.")
+    }
+    ok <- vapply(k, function(v) {
+      is.numeric(v) && length(v) == 1 && is.finite(v) && v > 0
+    }, logical(1))
+    if (!all(ok)) {
+      stop("Every entry in the key should be a single positive number (the ",
+           "conversion factor). Not valid in the ", r, " list: ",
+           paste(n[!ok], collapse = ", "))
+    }
+    # a name may appear more than once (e.g. after trim_key()) only if its
+    # factors agree, since only the first would be used
+    dup <- unique(n[duplicated(n)])
+    conflict <- dup[vapply(dup, function(d) {
+      length(unique(unlist(k[n == d]))) > 1
+    }, logical(1))]
+    if (length(conflict) > 0) {
+      stop("The ", r, " list of the key has different conversion factors ",
+           "for the same name: ", paste(conflict, collapse = ", "))
+    }
   }
 
   # optional fixed divisors for LAI doses (see to_cpz())

@@ -44,6 +44,8 @@ With `route = "mixed"`, `to_cpz()` and `to_ap()` no longer fail when the route c
 
 `add_key()` now keeps the base key's value for an antipsychotic that the base key has under another spelling (e.g. flupenthixol/flupentixol, thiothixene/tiotixene, pericyazine/periciazine). Previously the added key's spelling was added as a separate entry, so the same drug could get different conversion factors depending on how it was spelled (e.g. with `add_key(gardner2010, leucht2016, trim = TRUE)`, oral thiothixene used Gardner's factor of 20 but tiotixene Leucht's 10). The message from `add_key()` now lists such entries as not added.
 
+`check_key()`, which `to_cpz()`, `to_ap()`, `check_ap()`, `trim_key()` and `add_key()` use, now checks that each entry of a key is a single positive number named after its antipsychotic, and that a name repeated in a list (e.g. after `trim_key()`) has the same factor each time. Previously a custom key with an entry of more than one value was accepted and shifted the conversion factors of the entries after it, giving wrong results without an error; missing, zero, negative or infinite factors, unnamed entries and conflicting duplicates were also accepted.
+
 The `woods2003` key misspelled chlorpromazine as "chlopromazine", so chlorpromazine doses could not be converted with it. The name is now "chlorpromazine".
 
 The `gardner2010` and `gardner2010_withsai` keys misspelled chlorprothixene as "clorprothixene". The name is now "chlorprothixene"; the old spelling is still accepted (see below).
