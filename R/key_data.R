@@ -83,7 +83,7 @@
 #' names corresponding to the antipsychotic, e.g. `olanzapine`.
 #' @source Leucht, S., Crippa, A., Siafis, S., Patel, M., Orsini, N. & Davis,
 #' J. M. (2020). Dose-Response Meta-Analysis of Antipsychotic Drugs for Acute
-#' Schizophrenia. American Journal of Psychiatry. 117(4).
+#' Schizophrenia. American Journal of Psychiatry, 177(4).
 #' <https://doi.org/10.1176/appi.ajp.2019.19010034>
 "leucht2020"
 

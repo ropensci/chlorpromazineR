@@ -13,7 +13,7 @@ We hope that this package is of use to scientists who do clinical research invol
 
 For further details and usage, please see the [walkthrough vignette](https://htmlpreview.github.io/?https://github.com/ropensci/chlorpromazineR/blob/master/doc/walkthrough.html).
 
-This results from this package should be double checked for accuracy when used in production. We welcome feedback--please contact via eb@ericebrown.com or file an issue.
+The results from this package should be double checked for accuracy when used in production. We welcome feedback--please contact via eb@ericebrown.com or file an issue.
 
 ## Installation
 
@@ -67,7 +67,7 @@ If you use this package in your scientific paper, please cite this package and t
     
     Leucht, S., Crippa, A., Siafis, S., Patel, M., Orsini, N. & Davis, J. M. 
     (2020). Dose-Response Meta-Analysis of Antipsychotic Drugs for Acute 
-    Schizophrenia. American Journal of Psychiatry. 117(4).
+    Schizophrenia. American Journal of Psychiatry, 177(4).
     <https://doi.org/10.1176/appi.ajp.2019.19010034>
 
     Woods, S. (2003). Chlorpromazine Equivalent Doses for the Newer
