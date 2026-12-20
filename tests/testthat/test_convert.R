@@ -244,3 +244,43 @@ test_that("to_ap() works with sai", {
                "convert_to_route must be \"sai\" as well")
 
 })
+
+test_that("alternative spellings of antipsychotic names are matched", {
+
+  standard <- data.frame(ap = c("chlorprothixene", "flupenthixol",
+                                "thiothixene", "pericyazine",
+                                "zuclopenthixol", "clopenthixol"),
+                         dose = 10, stringsAsFactors = FALSE)
+  variant <- standard
+  variant$ap <- c("Clorprothixene", "Flupentixol", "Tiotixene", "Periciazine",
+                  "Zuclopentixol", "Clopentixol")
+
+  expect_equal(check_ap(variant, key = gardner2010, ap_label = "ap",
+                        route = "oral"), 0)
+  expect_equal(to_cpz(variant, "ap", "dose", key = gardner2010)$cpz_eq,
+               to_cpz(standard, "ap", "dose", key = gardner2010)$cpz_eq)
+
+  # and the other way round, with keys that use the other spellings
+  expect_equal(to_cpz(standard[2:4, ], "ap", "dose", key = leucht2016)$cpz_eq,
+               to_cpz(variant[2:4, ], "ap", "dose", key = leucht2016)$cpz_eq)
+
+  # multi-word LAI names and the reference antipsychotic in to_ap()
+  lai <- data.frame(ap = "Flupentixol decanoate", dose = 40, q = 14,
+                    stringsAsFactors = FALSE)
+  expect_equal(to_cpz(lai, "ap", "dose", "lai", q_label = "q",
+                      key = gardner2010)$cpz_eq, 600)
+  expect_equal(to_ap(standard[2, ], convert_to_ap = "flupentixol",
+                     ap_label = "ap", dose_label = "dose",
+                     key = gardner2010)$ap_eq, 10)
+
+  # an exact match takes precedence over an alternative spelling
+  key <- list(oral = list(flupenthixol = 1, flupentixol = 2),
+              sai = list(), lai = list())
+  expect_equal(to_cpz(variant[2, ], "ap", "dose", key = key)$cpz_eq, 20)
+  expect_equal(to_cpz(standard[2, ], "ap", "dose", key = key)$cpz_eq, 10)
+
+  # names that are not spelling variants are still not found
+  expect_equal(suppressMessages(check_ap(data.frame(ap = "flupent"),
+                                         key = gardner2010, ap_label = "ap",
+                                         route = "oral")), 1)
+})

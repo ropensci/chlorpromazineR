@@ -9,6 +9,10 @@
 #'
 #' The default key is gardner2010 which has data for both oral and long-acting
 #' antipsychotic medications. See help(gardner2010) for the source reference.
+#'
+#' Antipsychotic names are matched to the key regardless of case. If a name is
+#' not in the key exactly, common alternative spellings are also tried (e.g.
+#' flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine).
 #' 
 #' @export
 #' @param input_data data.frame with antipsychotic name and dose data
@@ -66,7 +70,7 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
   x[,ap_label] <- tolower(x[,ap_label])
   
   if (route %in% c("oral", "sai", "lai")) {
-    x[, factor_label] <- as.numeric(key[[route]][x[, ap_label]])
+    x[, factor_label] <- key_factors(x[, ap_label], key[[route]])
     x[, eq_label] <- apply(x[, c(dose_label, factor_label)], 1, prod)
 
     if (route == "lai") {
@@ -112,7 +116,7 @@ convert_by_route <- function(x, key, ap_label, dose_label, route_label,
   for (r in c("oral", "sai", "lai")) {
     k <- key[[r]]
     x[x[, route_label] == r, ][, factor_label] <-
-                           as.numeric(k[x[x[, route_label] == r,][, ap_label]])
+                           key_factors(x[x[, route_label] == r,][, ap_label], k)
     
     x[x[,route_label] == r, ][, eq_label] <-
          apply(x[x[, route_label] == r,][,c(dose_label, factor_label)], 1, prod)
@@ -154,35 +158,22 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
   check_key(key)
   
   if (route %in% c("oral", "sai", "lai")) {
-      notfound <- !(tolower(x[, ap_label]) %in% names(key[[route]]))
+      notfound <- !in_key(tolower(x[, ap_label]), key[[route]])
       bad <- paste0(x[, ap_label][notfound], " (", route, ")\n")
   } else if (route == "mixed") {
-      x[, route_label] <- tolower(x[, route_label])
-      notfound_oral <- !(tolower(x[x[, route_label] == "oral",][, ap_label])
-                         %in% names(key$oral))
-      notfound_sai <- !(tolower(x[x[, route_label] == "sai",][, ap_label])
-                        %in% names(key$sai))
-      notfound_lai <- !(tolower(x[x[, route_label] == "lai",][, ap_label])
-                        %in% names(key$lai))
-      notfound <- c(notfound_oral, notfound_sai, notfound_lai)
-        
-      if (any(notfound_oral)) {
-          bad1 <-
-                paste(x[x[, route_label] == "oral",][, ap_label][notfound_oral],
-                "(oral)\n")
-      } else bad1 <- NULL
-
-      if (any(notfound_sai)) {
-          bad2 <- paste(x[x[, route_label] == "sai",][, ap_label][notfound_sai],
-                        "(sai)\n")
-      } else bad2 <- NULL
-
-      if (any(notfound_lai)) {
-          bad3 <- paste(x[x[, route_label] == "lai",][, ap_label][notfound_lai],
-                        "(lai)\n")
-      } else bad3 <- NULL
-
-      bad <- c(bad1, bad2, bad3)
+      ap <- x[, ap_label]
+      routes <- tolower(x[, route_label])
+      
+      bad <- NULL
+      notfound <- NULL
+      for (r in c("oral", "sai", "lai")) {
+        ap_r <- ap[routes %in% r]
+        notfound_r <- !in_key(tolower(ap_r), key[[r]])
+        notfound <- c(notfound, notfound_r)
+        if (any(notfound_r)) {
+          bad <- c(bad, paste0(ap_r[notfound_r], " (", r, ")\n"))
+        }
+      }
   } else {
     stop("route parameter must be oral, sai or lai.")
   }
@@ -253,7 +244,7 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
   
   convert_to_ap <- tolower(convert_to_ap)
   
-  if (!(convert_to_ap %in% names(key[[convert_to_route]]))) {
+  if (!in_key(convert_to_ap, key[[convert_to_route]])) {
     stop("The specified convert_to antipsychotic/route is not in the key")
   }
 
@@ -269,7 +260,7 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
                 route_label = route_label, q_label = q_label)
                 
   out[, ref_eq_label] <- out[, cpz_eq_label] /
-                              as.numeric(key[[convert_to_route]][convert_to_ap])
+                              key_factors(convert_to_ap, key[[convert_to_route]])
   
   return(out)
 }
@@ -309,4 +300,58 @@ check_params <- function(x, ap_label, dose_label, route, eq_label,
 #' @noRd
 check_route <- function(x, route_label) {
   return(all(x[,route_label] %in% c("oral", "sai", "lai")))
+}
+
+# Alternative spellings of antipsychotic names (lowercase). Each element is a
+# group of spellings of the same compound; the first is the one used when
+# comparing names. They are only used as a fallback when a name has no exact
+# match in the key, so exact matches always take precedence.
+#' @noRd
+ap_spellings <- list(
+  c("chlorprothixene", "clorprothixene"),
+  c("clopenthixol", "clopentixol"),
+  c("flupenthixol", "flupentixol"),
+  c("zuclopenthixol", "zuclopentixol"),
+  c("thiothixene", "tiotixene"),
+  c("pericyazine", "periciazine"),
+  c("pipotiazine", "pipothiazine")
+)
+
+# Replace each word of the names with its standard spelling from ap_spellings.
+#' @noRd
+standard_spelling <- function(ap) {
+  variants <- unlist(ap_spellings)
+  standard <- rep(vapply(ap_spellings, `[`, "", 1), lengths(ap_spellings))
+  out <- vapply(strsplit(as.character(ap), " ", fixed = TRUE), function(w) {
+    i <- match(w, variants)
+    w[!is.na(i)] <- standard[i[!is.na(i)]]
+    paste(w, collapse = " ")
+  }, "")
+  out[is.na(ap)] <- NA
+  out
+}
+
+# Position of each antipsychotic name in the key list k (NA if not found):
+# exact match first, then match allowing for alternative spellings.
+#' @noRd
+match_key <- function(ap, k) {
+  ap <- as.character(ap)
+  i <- match(ap, names(k))
+  missing <- is.na(i) & !is.na(ap)
+  if (any(missing) && length(k) > 0) {
+    i[missing] <- match(standard_spelling(ap[missing]),
+                        standard_spelling(names(k)))
+  }
+  i
+}
+
+#' @noRd
+in_key <- function(ap, k) {
+  !is.na(match_key(ap, k))
+}
+
+# Conversion factors from key list k for each antipsychotic name.
+#' @noRd
+key_factors <- function(ap, k) {
+  as.numeric(unlist(k, use.names = FALSE))[match_key(ap, k)]
 }

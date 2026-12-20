@@ -33,3 +33,9 @@ With `route = "mixed"`, `to_cpz()`, `to_ap()` and `check_ap()` now accept route 
 With `route = "mixed"`, `to_cpz()` and `to_ap()` no longer fail when the route column is named something other than "route" (the LAI frequency adjustment used a hard-coded `route` column instead of `route_label`).
 
 The `woods2003` key misspelled chlorpromazine as "chlopromazine", so chlorpromazine doses could not be converted with it. The name is now "chlorpromazine".
+
+The `gardner2010` and `gardner2010_withsai` keys misspelled chlorprothixene as "clorprothixene". The name is now "chlorprothixene"; the old spelling is still accepted (see below).
+
+## New features
+
+Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.

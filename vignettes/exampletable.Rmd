@@ -26,7 +26,7 @@ For the reference, see `help(gardner2010)`.
 
 ```{r}
 data_gardner_oral_names <- c("Amisulpride", "Aripiprazole", "Benperidol", "Chlorpromazine",
-                             "Clopenthixol", "Clorprothixene", "Clotiapine", "Clozapine",
+                             "Clopenthixol", "Chlorprothixene", "Clotiapine", "Clozapine",
                              "Droperidol", "Flupenthixol", "Fluphenazine", "Haloperidol",
                              "Levomepromazine", "Loxapine", "Mesoridazine", 
                              "Methotrimeprazine", "Molindone", "Olanzapine", "Oxypertine",

@@ -52,6 +52,10 @@ factors specified in the key.
 \details{
 The default key is gardner2010 which has data for both oral and long-acting
 antipsychotic medications. See help(gardner2010) for the source reference.
+
+Antipsychotic names are matched to the key regardless of case. If a name is
+not in the key exactly, common alternative spellings are also tried (e.g.
+flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine).
 }
 \examples{
 participant_ID <- c("P01", "P02", "P03", "P04")

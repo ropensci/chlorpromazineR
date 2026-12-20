@@ -9,7 +9,7 @@ context("Comparing result to Leucht spreadsheet")
 test_that("oral dose conversion is accurate with Gardner 2010", {
 
   antipsychotic <- c("Amisulpride", "Aripiprazole", "Benperidol",
-                     "Chlorpromazine", "Clorprothixene", "Clopenthixol",
+                     "Chlorpromazine", "Chlorprothixene", "Clopenthixol",
                      "Clotiapine", "Clozapine", "Droperidol",
                      "Flupenthixol", "Fluphenazine",
                      "Haloperidol", "Levomepromazine", "Loxapine",
