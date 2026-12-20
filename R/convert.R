@@ -72,6 +72,12 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
   
   if (route == "mixed") {
     x[, route_label] <- tolower(x[, route_label])
+    bad <- bad_route_rows(x[, route_label])
+    if (length(bad) > 0) {
+      stop("The route_label column must only contain \"oral\", \"sai\" or ",
+           "\"lai\" (in any case), with no missing values. Not valid in ",
+           "row(s): ", show_rows(bad))
+    }
   }
   
   if (check_ap(x, key = key, ap_label = ap_label, route = route,
@@ -106,11 +112,6 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
   }
 
   if (route == "mixed") {
-        
-    if (!check_route(x, route_label)) {
-      stop("The route_label column must only contain \"oral\", \"sai\" or ",
-           "\"lai\" (in any case), with no missing values.")
-    }
         
     if (is.null(q_label)) {
       stop("q_label must be given: the column with the LAI injection ",
@@ -177,6 +178,8 @@ convert_by_route <- function(x, key, ap_label, dose_label, route_label,
 #' @param route_label if "mixed" route is specified, provide the column that
 #' stores the route information
 #' @return number of antipsychotic names in x[,ap_label] that don't match key
+#' (with route = "mixed", including rows whose route is not "oral", "sai" or
+#' "lai", which are listed in a message)
 #' @family checking functions
 #' @examples
 #' participant_ID <- c("P01", "P02", "P03", "P04")
@@ -193,6 +196,7 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
   
   x <- as_plain_df(input_data)
   check_key(key)
+  bad_route <- integer(0)
   
   if (route %in% c("oral", "sai", "lai")) {
       notfound <- !in_key(tolower(x[, ap_label]), key[[route]])
@@ -203,6 +207,13 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
       
       bad <- NULL
       notfound <- NULL
+      # rows with another route cannot be looked up in the key
+      bad_route <- bad_route_rows(routes)
+      if (length(bad_route) > 0) {
+        message("The following rows have a route other than \"oral\", ",
+                "\"sai\" or \"lai\": ", show_rows(bad_route))
+        notfound <- rep(TRUE, length(bad_route))
+      }
       for (r in c("oral", "sai", "lai")) {
         ap_r <- ap[routes %in% r]
         notfound_r <- !in_key(tolower(ap_r), key[[r]])
@@ -215,7 +226,7 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
     stop("route must be 1 of \"oral\", \"sai\", \"lai\", or \"mixed\"")
   }
     
-  if (sum(notfound) > 0) {
+  if (sum(notfound) > length(bad_route)) {
       message("The following antipsychotics were not found in the key:")
       message(bad)
   }
@@ -430,34 +441,38 @@ lai_divisor <- function(ap, key, q, rows) {
 # the included keys is 7 days, for fluspirilene).
 #' @noRd
 check_intervals <- function(q, rows) {
-  show <- function(r) {
-    paste0(paste(utils::head(r, 10), collapse = ", "),
-           if (length(r) > 10) ", ..." else "")
-  }
   bad <- !is.na(q) & (!is.finite(q) | q <= 0)
   if (any(bad)) {
     stop("The q_label column must give the LAI injection interval as a ",
-         "positive number of days. Not valid in row(s): ", show(rows[bad]),
+         "positive number of days. Not valid in row(s): ", show_rows(rows[bad]),
          call. = FALSE)
   }
   missing <- is.na(q)
   if (any(missing)) {
     warning("The LAI injection interval (q_label column) is missing in ",
-            "row(s) ", show(rows[missing]), ", so their results are NA.",
+            "row(s) ", show_rows(rows[missing]), ", so their results are NA.",
             call. = FALSE)
   }
   short <- !missing & q < 7
   if (any(short)) {
     warning("LAI injection intervals under 7 days in row(s) ",
-            show(rows[short]), ": the q_label column should give the ",
+            show_rows(rows[short]), ": the q_label column should give the ",
             "interval in days (e.g. 28 for every 4 weeks), not weeks or ",
             "months.", call. = FALSE)
   }
 }
 
+# Row numbers whose route is not "oral", "sai" or "lai" (routes lowercased).
 #' @noRd
-check_route <- function(x, route_label) {
-  return(all(x[,route_label] %in% c("oral", "sai", "lai")))
+bad_route_rows <- function(routes) {
+  which(!(routes %in% c("oral", "sai", "lai")))
+}
+
+# Row numbers for messages: at most 10, then "...".
+#' @noRd
+show_rows <- function(r) {
+  paste0(paste(utils::head(r, 10), collapse = ", "),
+         if (length(r) > 10) ", ..." else "")
 }
 
 # Alternative spellings of antipsychotic names (lowercase). Each element is a

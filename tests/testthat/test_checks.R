@@ -220,3 +220,33 @@ test_that("check_key() rejects entries that would give wrong factors", {
     expect_true(check_key(key))
   }
 })
+
+test_that("rows with an unrecognised route are named", {
+
+  d <- data.frame(ap = c("olanzapine", "quetiapine", "haloperidol",
+                         "risperidone", "not a drug"),
+                  dose = c(10, 300, 5, 4, 1),
+                  route = c("Oral", "po", NA, "", "oral"), q = NA,
+                  stringsAsFactors = FALSE)
+
+  # check_ap() counts and lists them (previously it ignored them and could
+  # return 0)
+  expect_message(n <- check_ap(d[1:4, ], ap_label = "ap", route = "mixed",
+                               route_label = "route"),
+                 "route other than .*: 2, 3, 4")
+  expect_equal(n, 3)
+  expect_message(n <- check_ap(d, ap_label = "ap", route = "mixed",
+                               route_label = "route"), "not a drug \\(oral\\)")
+  expect_equal(n, 4)
+
+  # to_cpz() and to_ap() stop, naming them, before looking up the key
+  expect_error(to_cpz(d, "ap", "dose", "mixed", route_label = "route",
+                      q_label = "q"), "Not valid in row\\(s\\): 2, 3, 4$")
+  expect_error(to_ap(d, ap_label = "ap", dose_label = "dose",
+                     route = "mixed", route_label = "route", q_label = "q"),
+               "row\\(s\\): 2, 3, 4$")
+
+  # recognised routes in any case are fine
+  expect_equal(check_ap(d[1, ], ap_label = "ap", route = "mixed",
+                        route_label = "route"), 0)
+})

@@ -48,6 +48,8 @@ With `route = "mixed"`, `to_cpz()` and `to_ap()` no longer fail when the route c
 
 `to_cpz()` and `to_ap()` now check the LAI injection intervals (`q_label` column) that doses are divided by. Zero, negative or infinite intervals now give an error (previously they gave infinite or negative results), a missing interval gives a warning naming the rows (their results are NA, as before), and intervals under 7 days give a warning, since they are likely to be in weeks or months rather than days (e.g. 4 for every 4 weeks would give results 7 times too high).
 
+With `route = "mixed"`, `check_ap()` now counts and lists the rows whose route is not "oral", "sai" or "lai" (including missing or blank routes). Previously it ignored them and could report that nothing was missing, although `to_cpz()` would then stop. `to_cpz()` and `to_ap()` now name these rows in their error, and check routes before looking up antipsychotics in the key.
+
 The `woods2003` key misspelled chlorpromazine as "chlopromazine", so chlorpromazine doses could not be converted with it. The name is now "chlorpromazine".
 
 The `gardner2010` and `gardner2010_withsai` keys misspelled chlorprothixene as "clorprothixene". The name is now "chlorprothixene"; the old spelling is still accepted (see below).
