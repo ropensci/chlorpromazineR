@@ -29,3 +29,5 @@ Added additional tests to compare results to spreadsheet by Leucht et al. with s
 `to_ap()` now matches `convert_to_ap` regardless of case (e.g. "Olanzapine").
 
 With `route = "mixed"`, `to_cpz()`, `to_ap()` and `check_ap()` now accept route values in any case (e.g. "Oral", "SAI", "LAI"). As with antipsychotic names, the route column in the returned data is lowercased.
+
+With `route = "mixed"`, `to_cpz()` and `to_ap()` no longer fail when the route column is named something other than "route" (the LAI frequency adjustment used a hard-coded `route` column instead of `route_label`).

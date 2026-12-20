@@ -204,6 +204,22 @@ test_that("to_cpz() and check_ap() accept route values in any case", {
   expect_equal(test$cpz_eq, c(300, 100, 400))
 })
 
+test_that("to_cpz() mixed route works when route column is not named route", {
+
+  example <- data.frame(antipsychotic = c("olanzapine", "haloperidol lactate",
+                                          "haloperidol decanoate"),
+                        dose = c(10, 5, 100),
+                        admin = c("oral", "sai", "lai"),
+                        q = c(NA, NA, 28),
+                        stringsAsFactors = FALSE)
+
+  test <- to_cpz(example, "antipsychotic", "dose", "mixed",
+                 route_label = "admin", q_label = "q",
+                 key = gardner2010_withsai)
+
+  expect_equal(test$cpz_eq, c(300, 100, 400))
+})
+
 test_that("to_ap() works with sai", {
 
   antipsychotic <- c("chlorpromazine HCl", "olanzapine tartrate",

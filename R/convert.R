@@ -97,10 +97,9 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
                           factor_label=factor_label, eq_label=eq_label)
 
     if (q_label != 1) {
-      x[x$route == "lai", ][, eq_label] <-
-                                  x[x[, route_label] == "lai", ][, eq_label] /
-                                  x[x[, route_label] == "lai", ][, q_label]
-      }
+      lai <- x[, route_label] == "lai"
+      x[lai, eq_label] <- x[lai, eq_label] / x[lai, q_label]
+    }
   }
     
   return(x)
