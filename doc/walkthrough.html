@@ -668,11 +668,11 @@ Organization’s Defined Daily Doses. To explicitly change the CPZ key,
 use the key parameter when calling <code>to_cpz()</code>.</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">to_cpz</span>(example_oral, <span class="at">ap_label =</span> <span class="st">&quot;antipsychotic&quot;</span>, <span class="at">dose_label =</span> <span class="st">&quot;dose&quot;</span>, </span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>       <span class="at">route =</span> <span class="st">&quot;oral&quot;</span>, <span class="at">key =</span> leucht2016)</span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt;   participant_ID age antipsychotic  dose  q route cpz_conv_factor   cpz_eq</span></span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; 1            P01  42    olanzapine  10.0 NA  oral      30.0300300 300.3003</span></span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt; 2            P02  29    olanzapine  12.5 NA  oral      30.0300300 375.3754</span></span>
-<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt; 3            P03  30    quetiapine 300.0 NA  oral       0.7500188 225.0056</span></span>
-<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; 4            P04  60   ziprasidone  60.0 NA  oral       3.7495313 224.9719</span></span></code></pre></div>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt;   participant_ID age antipsychotic  dose  q route cpz_conv_factor cpz_eq</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; 1            P01  42    olanzapine  10.0 NA  oral           30.00    300</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt; 2            P02  29    olanzapine  12.5 NA  oral           30.00    375</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt; 3            P03  30    quetiapine 300.0 NA  oral            0.75    225</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; 4            P04  60   ziprasidone  60.0 NA  oral            3.75    225</span></span></code></pre></div>
 <p>However, the authors do not recommend using the DDD values when more
 scientific values are available. Therefore, it can be desirable to
 create a new key with data from the <code>gardner2010</code> key (or
@@ -718,11 +718,11 @@ there is an antipsychotic that is not listed in the
 <code>leucht2016</code> key:</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">to_cpz</span>(other_oral, <span class="at">ap_label =</span> <span class="st">&quot;antipsychotic&quot;</span>, <span class="at">dose_label =</span> <span class="st">&quot;dose&quot;</span>, </span>
 <span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>       <span class="at">route =</span> <span class="st">&quot;oral&quot;</span>, <span class="at">key =</span> gardner_leucht)</span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="co">#&gt;   participant_ID age antipsychotic dose  q route cpz_conv_factor  cpz_eq</span></span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; 1            P01  42    olanzapine   10 NA  oral         30.0000 300.000</span></span>
-<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt; 2            P02  29     asenapine   10 NA  oral         14.9925 149.925</span></span>
-<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt; 3            P03  30    quetiapine  300 NA  oral          0.8000 240.000</span></span>
-<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt; 4            P04  60   ziprasidone   60 NA  oral          3.7500 225.000</span></span></code></pre></div>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="co">#&gt;   participant_ID age antipsychotic dose  q route cpz_conv_factor cpz_eq</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; 1            P01  42    olanzapine   10 NA  oral           30.00    300</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt; 2            P02  29     asenapine   10 NA  oral           15.00    150</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt; 3            P03  30    quetiapine  300 NA  oral            0.80    240</span></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt; 4            P04  60   ziprasidone   60 NA  oral            3.75    225</span></span></code></pre></div>
 <p>Note that it used the <code>gardner2010</code> values where they were
 available (olanzapine, quetiapine, ziprasidone) and the
 <code>leucht2016</code> key for asenapine.</p>
@@ -798,16 +798,11 @@ specified, e.g. with the parameters
 <div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">to_ap</span>(other_oral, <span class="at">convert_to_ap =</span> <span class="st">&quot;olanzapine&quot;</span>, <span class="at">convert_to_route =</span> <span class="st">&quot;oral&quot;</span>, </span>
 <span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>      <span class="at">ap_label =</span> <span class="st">&quot;antipsychotic&quot;</span>, <span class="at">dose_label =</span> <span class="st">&quot;dose&quot;</span>, </span>
 <span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>      <span class="at">route =</span> <span class="st">&quot;oral&quot;</span>, <span class="at">key =</span> gardner_leucht)</span>
-<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a><span class="co">#&gt;   participant_ID age antipsychotic dose  q route cpz_conv_factor  cpz_eq</span></span>
-<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a><span class="co">#&gt; 1            P01  42    olanzapine   10 NA  oral         30.0000 300.000</span></span>
-<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="co">#&gt; 2            P02  29     asenapine   10 NA  oral         14.9925 149.925</span></span>
-<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co">#&gt; 3            P03  30    quetiapine  300 NA  oral          0.8000 240.000</span></span>
-<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt; 4            P04  60   ziprasidone   60 NA  oral          3.7500 225.000</span></span>
-<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt;       ap_eq</span></span>
-<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt; 1 10.000000</span></span>
-<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">#&gt; 2  4.997501</span></span>
-<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co">#&gt; 3  8.000000</span></span>
-<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="co">#&gt; 4  7.500000</span></span></code></pre></div>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a><span class="co">#&gt;   participant_ID age antipsychotic dose  q route cpz_conv_factor cpz_eq ap_eq</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a><span class="co">#&gt; 1            P01  42    olanzapine   10 NA  oral           30.00    300  10.0</span></span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="co">#&gt; 2            P02  29     asenapine   10 NA  oral           15.00    150   5.0</span></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co">#&gt; 3            P03  30    quetiapine  300 NA  oral            0.80    240   8.0</span></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt; 4            P04  60   ziprasidone   60 NA  oral            3.75    225   7.5</span></span></code></pre></div>
 </div>
 <div id="acknowledgements" class="section level2">
 <h2>Acknowledgements</h2>

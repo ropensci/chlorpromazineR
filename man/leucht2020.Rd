@@ -27,5 +27,13 @@ system.file("extdata", "leucht2020.csv", package="chlorpromazineR").
 \details{
 This reference does not include chlorpromazine, so the conversion from
 leucht2016 is implied (i.e. chlorpromazine = olanzapine * 30).
+
+The doses equivalent to 1 mg olanzapine (OLZ1mgeq column of the file) are
+the unrounded values from the antipsychotic dose conversion calculator
+spreadsheet by Leucht et al. (dose-response meta-analysis column, version of
+January 2021), available from
+<https://psychiatrie.mri.tum.de/en/Research-and-teaching/ebmpp/Tools>,
+except amisulpride, which is not in that column and is the value rounded to
+2 decimal places.
 }
 \keyword{datasets}

@@ -59,6 +59,12 @@
 #' from the following file included with the package:
 #' system.file("extdata", "leucht2016.csv", package="chlorpromazineR").
 #'
+#' The conversion factors are calculated from the World Health Organization
+#' defined daily doses (DDD column of the file) as 300 / DDD, since the oral
+#' chlorpromazine DDD is 300 mg. The CPZ100MGEQ column (dose equivalent to 100
+#' mg chlorpromazine, i.e. DDD / 3) is as published in the paper, rounded to 2
+#' decimal places, and is not used for the calculation.
+#'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
 #' are named `oral`, `sai`, and `lai` (route), and the lists they contain have
@@ -76,6 +82,14 @@
 #'
 #' This reference does not include chlorpromazine, so the conversion from
 #' leucht2016 is implied (i.e. chlorpromazine = olanzapine * 30).
+#'
+#' The doses equivalent to 1 mg olanzapine (OLZ1mgeq column of the file) are
+#' the unrounded values from the antipsychotic dose conversion calculator
+#' spreadsheet by Leucht et al. (dose-response meta-analysis column, version of
+#' January 2021), available from
+#' <https://psychiatrie.mri.tum.de/en/Research-and-teaching/ebmpp/Tools>,
+#' except amisulpride, which is not in that column and is the value rounded to
+#' 2 decimal places.
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -140,11 +154,14 @@
 # l <- read.csv(system.file("extdata", "leucht2016.csv",
 #                           package="chlorpromazineR"),
 #               stringsAsFactors = FALSE)
-# l_oral <- as.list(100 / l[l[,"route"]=="oral",]$CPZ100MGEQ)
+# # factors from the WHO DDDs: chlorpromazine's oral DDD is 300 mg, so the
+# # factor is 300 / DDD (exact; CPZ100MGEQ is the rounded value published in
+# # the paper, equal to DDD / 3)
+# l_oral <- as.list(300 / l[l[,"route"]=="oral",]$DDD)
 # names(l_oral) <- tolower(l[l[,"route"]=="oral",]$drug)
-# l_sai <- as.list(100 / l[l[,"route"]=="SAI",]$CPZ100MGEQ)
+# l_sai <- as.list(300 / l[l[,"route"]=="SAI",]$DDD)
 # names(l_sai) <- tolower(l[l[,"route"]=="SAI",]$drug)
-# l_lai <- as.list(100 / l[l[,"route"]=="LAI",]$CPZ100MGEQ)
+# l_lai <- as.list(300 / l[l[,"route"]=="LAI",]$DDD)
 # names(l_lai) <- tolower(l[l[,"route"]=="LAI",]$drug)
 # return(list(oral=l_oral, sai=l_sai, lai=l_lai))
 #}

@@ -23,4 +23,11 @@ A list of antipsychotics and their chlorpromazine equivalent doses, generated
 from the following file included with the package:
 system.file("extdata", "leucht2016.csv", package="chlorpromazineR").
 }
+\details{
+The conversion factors are calculated from the World Health Organization
+defined daily doses (DDD column of the file) as 300 / DDD, since the oral
+chlorpromazine DDD is 300 mg. The CPZ100MGEQ column (dose equivalent to 100
+mg chlorpromazine, i.e. DDD / 3) is as published in the paper, rounded to 2
+decimal places, and is not used for the calculation.
+}
 \keyword{datasets}

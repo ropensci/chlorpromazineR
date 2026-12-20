@@ -157,8 +157,25 @@ test_that("SAI results are in oral chlorpromazine units for every key", {
                  "which assumes SAI")
   expect_equal(gardner$cpz_eq, 300)
   expect_equal(to_cpz(data.frame(ap = "chlorpromazine", dose = 100), "ap",
-                      "dose", "sai", key = leucht2016)$cpz_eq, 300,
-               tolerance = 0.001)
+                      "dose", "sai", key = leucht2016)$cpz_eq, 300)
   expect_equal(to_cpz(data.frame(ap = "chlorpromazine", dose = 100), "ap",
                       "dose", "sai", key = davis1974)$cpz_eq, 300)
+})
+
+test_that("Leucht keys use the exact values in their CSV files", {
+
+  # leucht2016: 300 / DDD (oral chlorpromazine DDD is 300 mg)
+  l <- read.csv(system.file("extdata", "leucht2016.csv",
+                            package = "chlorpromazineR"),
+                stringsAsFactors = FALSE)
+  for (r in c("oral", "SAI", "LAI")) {
+    expect_equal(unname(unlist(leucht2016[[tolower(r)]])),
+                 300 / l$DDD[l$route == r])
+  }
+  expect_equal(leucht2016$oral$olanzapine, 30)
+  expect_equal(leucht2016$lai$haloperidol, 300 / 3.3)
+
+  # leucht2020: 30 / dose equivalent to 1 mg olanzapine, unrounded
+  expect_equal(leucht2020$oral$risperidone, 30 / 0.412656558998022)
+  expect_equal(leucht2020$lai$risperidone, 30 / 0.172144269705245)
 })
