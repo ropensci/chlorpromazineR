@@ -24,7 +24,9 @@
       "familyName": "Brown",
       "email": "eb@ericebrown.com",
       "@id": "https://orcid.org/0000-0002-1575-2606"
-    },
+    }
+  ],
+  "contributor": [
     {
       "@type": "Person",
       "givenName": "Parita",
@@ -38,7 +40,6 @@
       "@id": "https://orcid.org/0000-0002-0379-1333"
     }
   ],
-  "contributor": {},
   "copyrightHolder": {},
   "funder": {},
   "maintainer": [
