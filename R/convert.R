@@ -48,6 +48,10 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
                route_label, q_label)
   check_key(key)
   
+  if (route == "mixed") {
+    x[, route_label] <- tolower(x[, route_label])
+  }
+  
   if (check_ap(x, key = key, ap_label = ap_label, route = route,
                route_label = route_label) != 0) {
     stop("Data contains antipsychotics not in the key")
@@ -154,6 +158,7 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
       notfound <- !(tolower(x[, ap_label]) %in% names(key[[route]]))
       bad <- paste0(x[, ap_label][notfound], " (", route, ")\n")
   } else if (route == "mixed") {
+      x[, route_label] <- tolower(x[, route_label])
       notfound_oral <- !(tolower(x[x[, route_label] == "oral",][, ap_label])
                          %in% names(key$oral))
       notfound_sai <- !(tolower(x[x[, route_label] == "sai",][, ap_label])
@@ -246,6 +251,8 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
   check_params(input_data, ap_label, dose_label, route, eq_label=cpz_eq_label,
                factor_label, route_label, q_label)
   check_key(key)
+  
+  convert_to_ap <- tolower(convert_to_ap)
   
   if (!(convert_to_ap %in% names(key[[convert_to_route]]))) {
     stop("The specified convert_to antipsychotic/route is not in the key")

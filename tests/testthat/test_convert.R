@@ -175,6 +175,33 @@ test_that("to_ap() rejects invalid reference antipsychotics and works", {
                    key = chlorpromazineR::gardner2010)
 
   expect_equal(test_olanz$ap_eq, olanz_answers)
+
+  test_olanz_caps <- to_ap(example_oral, convert_to_ap = "Olanzapine",
+                   convert_to_route = "oral", ap_label = "antipsychotic",
+                   dose_label = "dose", route = "oral",
+                   key = chlorpromazineR::gardner2010)
+
+  expect_equal(test_olanz_caps$ap_eq, olanz_answers)
+})
+
+test_that("to_cpz() and check_ap() accept route values in any case", {
+
+  example <- data.frame(antipsychotic = c("olanzapine", "Haloperidol lactate",
+                                          "haloperidol decanoate"),
+                        dose = c(10, 5, 100),
+                        route = c("Oral", "SAI", "LAI"),
+                        q = c(NA, NA, 28),
+                        stringsAsFactors = FALSE)
+
+  expect_equal(check_ap(example, key = gardner2010_withsai,
+                        ap_label = "antipsychotic", route = "mixed",
+                        route_label = "route"), 0)
+
+  test <- to_cpz(example, "antipsychotic", "dose", "mixed",
+                 route_label = "route", q_label = "q",
+                 key = gardner2010_withsai)
+
+  expect_equal(test$cpz_eq, c(300, 100, 400))
 })
 
 test_that("to_ap() works with sai", {

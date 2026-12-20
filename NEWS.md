@@ -23,3 +23,9 @@ Added new key: leucht2020 (<https://doi.org/10.1176/appi.ajp.2019.19010034>)
 Added additional tests to compare results to spreadsheet by Leucht et al. with similar purpose.
 
 # chlorpromazineR 0.2.0.9000 (development version)
+
+## Bug fixes
+
+`to_ap()` now matches `convert_to_ap` regardless of case (e.g. "Olanzapine").
+
+With `route = "mixed"`, `to_cpz()`, `to_ap()` and `check_ap()` now accept route values in any case (e.g. "Oral", "SAI", "LAI"). As with antipsychotic names, the route column in the returned data is lowercased.
