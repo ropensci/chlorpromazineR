@@ -1,16 +1,16 @@
 Package: chlorpromazineR
 Title: Convert Antipsychotic Doses to Chlorpromazine Equivalents
-Version: 0.2.0
+Version: 0.2.0.9000
 Authors@R: 
     c(person("Eric", "Brown", 
              role = c("aut", "cre"),
              email = "eb@ericebrown.com",
              comment = c(ORCID = "0000-0002-1575-2606")),
       person("Parita", "Shah",
-             role = "aut",
+             role = "ctb",
              comment = c(ORCID = "0000-0002-7302-0411")),
       person("Julia", "Kim",
-             role = "aut",
+             role = "ctb",
              comment = c(ORCID = "0000-0002-0379-1333")),
       person("Frederick", "Boehm",
              role = "rev",
@@ -32,10 +32,11 @@ Depends: R (>= 3.5)
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.1.1
 Suggests: 
     knitr,
     rmarkdown,
     testthat,
-    covr
+    covr,
+    tibble
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.2

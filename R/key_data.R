@@ -8,13 +8,19 @@
 #' from the following file included with the package:
 #' system.file("extdata", "gardner2010.csv", package="chlorpromazineR").
 #'
-#' The SAI data is not included in this key, because the original study did not
-#' specify a conversion factor from chlorpromazine LAI to oral. The alternative
-#' key gardner2010_withsai can be used, which includes the SAI data, but the
-#' chlorpromazine equivalent doses produced are equivalent to chlorpromazine SAI
-#' not chlorpromazine oral. They could be manually converted (e.g. by
-#' multiplying the SAI doses by 3 per equivalence noted by Davis 1974
-#' <https://doi.org/10.1016/0022-3956(74)90071-5>)
+#' The SAI data is not included in this key, because the original study gave
+#' SAI doses equivalent to SAI chlorpromazine, and did not specify a conversion
+#' factor from SAI to oral chlorpromazine. The alternative key
+#' gardner2010_withsai includes the SAI data, converted to oral chlorpromazine
+#' equivalents using the ratio from Davis 1974 (see help(gardner2010_withsai)).
+#'
+#' Levomepromazine and methotrimeprazine are two names for the same drug, but
+#' Gardner et al. listed them separately and reported different oral medians:
+#' 400 mg for levomepromazine (22 respondents) and 300 mg for methotrimeprazine
+#' (6 respondents). Both entries are kept as published, so the result depends on
+#' which name the data uses: 300 mg/day converts to 450 mg chlorpromazine as
+#' levomepromazine and to 600 mg as methotrimeprazine. Use the same name for
+#' every dose of this drug, and report which one was used.
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -32,8 +38,22 @@
 #' from the following file included with the package:
 #' system.file("extdata", "gardner2010.csv", package="chlorpromazineR").
 #'
-#' The SAI equivalents produced by this key are equivalent to chlorpromazine SAI
-#' not oral. They could be manually converted.
+#' This key is the same as gardner2010 with the addition of SAI data. Gardner et
+#' al. gave SAI doses equivalent to 100 mg SAI chlorpromazine, but no conversion
+#' from SAI to oral chlorpromazine. So that the SAI results are in the same units
+#' as the oral and LAI results (oral chlorpromazine equivalents), SAI
+#' chlorpromazine is assumed to be 3 times as potent as oral chlorpromazine, per
+#' Davis 1974 <https://doi.org/10.1016/0022-3956(74)90071-5>, as in the
+#' davis1974 key: the SAI conversion factor is 300 divided by Gardner's median
+#' dose (e.g. 100 mg SAI chlorpromazine is 300 mg oral chlorpromazine). This
+#' ratio is an assumption that was not part of the Gardner et al. study, so
+#' to_cpz() and to_ap() give a warning pointing to this page whenever SAI doses
+#' are converted with this key (or a key made from it with trim_key() or
+#' add_key()). The warning text is stored in the key's "sai_warning" attribute.
+#'
+#' As in gardner2010, levomepromazine and methotrimeprazine (two names for the
+#' same drug) have different oral conversion factors, as published (see
+#' help(gardner2010)).
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -41,7 +61,7 @@
 #' names corresponding to the antipsychotic, e.g. `olanzapine`.
 #' @source Gardner, D. M., Murphy, A. L., O’Donnell, H., Centorrino, F., &
 #' Baldessarini, R. J. (2010). International consensus study of antipsychotic
-#' dosing. The American Journal of #' Psychiatry, 167(6), 686–693.
+#' dosing. The American Journal of Psychiatry, 167(6), 686–693.
 #' <https://doi.org/10.1176/appi.ajp.2009.09060802>
 "gardner2010_withsai"
 
@@ -50,6 +70,19 @@
 #' A list of antipsychotics and their chlorpromazine equivalent doses, generated
 #' from the following file included with the package:
 #' system.file("extdata", "leucht2016.csv", package="chlorpromazineR").
+#'
+#' The conversion factors are calculated from the World Health Organization
+#' defined daily doses (DDD column of the file) as 300 / DDD, since the oral
+#' chlorpromazine DDD is 300 mg. The CPZ100MGEQ column (dose equivalent to 100
+#' mg chlorpromazine, i.e. DDD / 3) is as published in the paper, rounded to 2
+#' decimal places, and is not used for the calculation.
+#'
+#' DDDs are daily doses, so all the factors are for doses per day. Oral
+#' penfluridol is taken once a week, but its DDD (6 mg) is per day, and to_cpz()
+#' treats every oral dose as a daily dose. Weekly penfluridol doses must
+#' therefore be divided by 7 before conversion: 20 mg once a week is 20 / 7 =
+#' 2.86 mg/day, or 143 mg/day of chlorpromazine. Entered as 20, it would give
+#' 1000 mg/day, 7 times too high.
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -69,13 +102,40 @@
 #' This reference does not include chlorpromazine, so the conversion from
 #' leucht2016 is implied (i.e. chlorpromazine = olanzapine * 30).
 #'
+#' The doses equivalent to 1 mg olanzapine (OLZ1mgeq column of the file) are
+#' the unrounded values from the antipsychotic dose conversion calculator
+#' spreadsheet by Leucht et al. (dose-response meta-analysis column, version of
+#' January 2021), available from
+#' <https://psychiatrie.mri.tum.de/en/Research-and-teaching/ebmpp/Tools>,
+#' except amisulpride, which is not in that column and is calculated from the
+#' 95% effective doses in Table 1 of the paper (536.94 / 15.17). They agree
+#' with the values in Table 1. The amisulpride and olanzapine values are those
+#' for patients with predominant positive symptoms; the paper's separate values
+#' for predominant negative symptoms are not included.
+#'
+#' Long-acting injectable (LAI) doses are divided by the injection interval in
+#' days, as in the paper, except for paliperidone palmitate once monthly
+#' (Invega Sustenna, Xeplion), for which the paper and the spreadsheet divide
+#' the dose by 12.5, whatever the injection interval, following Gopal et al.
+#' (2010) <https://doi.org/10.1185/03007990903482772>. to_cpz() and to_ap() do
+#' this using the key's "lai_divisor" attribute (so the q_label column is not
+#' used for these doses). This entry applies only to the once-monthly
+#' formulation, whose doses should be given in mg of paliperidone (mg eq., e.g.
+#' 150 mg, which is 234 mg of paliperidone palmitate), as in the trials the
+#' paper used. Paliperidone palmitate every 3 or 6 months is not in the key.
+#'
+#' The other LAI entries are aripiprazole lauroxil (every 4 weeks, dose in mg
+#' of aripiprazole lauroxil), olanzapine pamoate (every 2 weeks) and
+#' risperidone microspheres (Risperdal Consta, every 2 weeks), as in the
+#' trials the paper used.
+#'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
 #' are named `oral`, `sai`, and `lai` (route), and the lists they contain have
 #' names corresponding to the antipsychotic, e.g. `olanzapine`.
 #' @source Leucht, S., Crippa, A., Siafis, S., Patel, M., Orsini, N. & Davis,
 #' J. M. (2020). Dose-Response Meta-Analysis of Antipsychotic Drugs for Acute
-#' Schizophrenia. American Journal of Psychiatry. 117(4).
+#' Schizophrenia. American Journal of Psychiatry, 177(4).
 #' <https://doi.org/10.1176/appi.ajp.2019.19010034>
 "leucht2020"
 
@@ -84,6 +144,18 @@
 #' A list of antipsychotics and their chlorpromazine equivalent doses, generated
 #' from the following file included with the package:
 #' system.file("extdata", "davis1974.csv", package="chlorpromazineR").
+#'
+#' The oral conversion factors are 100 divided by the dose equivalent to 100 mg
+#' chlorpromazine (Table 1 of the paper). The SAI conversion factors are 3
+#' times the oral ones for every drug, as in the parenteral column of Table 1,
+#' which Davis derived by assuming that "intramuscular chlorpromazine is
+#' three-times as potent as oral chlorpromazine" and applying that ratio to all
+#' the drugs. Davis cautioned that there were no firm data on the equivalence
+#' of intramuscular and oral doses, so the parenteral values are only an
+#' approximation. For some drugs the ratio differs from other
+#' sources: for haloperidol, for example, the World Health Organization defined
+#' daily doses used in leucht2016 are the same for oral and parenteral use,
+#' whereas this key makes parenteral haloperidol 3 times as potent as oral.
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -115,11 +187,16 @@
 #                 stringsAsFactors = FALSE)
 #   g_oral <- as.list(600 / g[g[,"route"]=="oral",]$median)
 #   names(g_oral) <- tolower(g[g[,"route"]=="oral",]$drug)
-#   g_sai <- as.list(100 / g[g[,"route"]=="SAI",]$median)
+#   # SAI: Gardner's SAI doses are equivalent to 100 mg SAI chlorpromazine,
+#   # assumed equal to 300 mg oral chlorpromazine (Davis 1974)
+#   g_sai <- as.list(300 / g[g[,"route"]=="SAI",]$median)
 #   names(g_sai) <- tolower(g[g[,"route"]=="SAI",]$drug)
 #   g_lai <- as.list((600 / ((g[g[,"route"]=="LAI",]$median) /
 #                                      g[g[,"route"]=="LAI",]$days)))
 #   names(g_lai) <- tolower(g[g[,"route"]=="LAI",]$drug)
+#   # this is gardner2010_withsai, which also has attr(, "sai_warning") set to
+#   # the warning shown by to_cpz(); gardner2010 is the same with sai = list()
+#   # and no attribute
 #   return(list(oral=g_oral, sai=g_sai, lai=g_lai))
 # }
 
@@ -127,11 +204,14 @@
 # l <- read.csv(system.file("extdata", "leucht2016.csv",
 #                           package="chlorpromazineR"),
 #               stringsAsFactors = FALSE)
-# l_oral <- as.list(100 / l[l[,"route"]=="oral",]$CPZ100MGEQ)
+# # factors from the WHO DDDs: chlorpromazine's oral DDD is 300 mg, so the
+# # factor is 300 / DDD (exact; CPZ100MGEQ is the rounded value published in
+# # the paper, equal to DDD / 3)
+# l_oral <- as.list(300 / l[l[,"route"]=="oral",]$DDD)
 # names(l_oral) <- tolower(l[l[,"route"]=="oral",]$drug)
-# l_sai <- as.list(100 / l[l[,"route"]=="SAI",]$CPZ100MGEQ)
+# l_sai <- as.list(300 / l[l[,"route"]=="SAI",]$DDD)
 # names(l_sai) <- tolower(l[l[,"route"]=="SAI",]$drug)
-# l_lai <- as.list(100 / l[l[,"route"]=="LAI",]$CPZ100MGEQ)
+# l_lai <- as.list(300 / l[l[,"route"]=="LAI",]$DDD)
 # names(l_lai) <- tolower(l[l[,"route"]=="LAI",]$drug)
 # return(list(oral=l_oral, sai=l_sai, lai=l_lai))
 #}
@@ -170,5 +250,12 @@
 #   g_lai <- as.list((1 / ((g[g[,"route"]=="LAI",]$OLZ1mgeq))) * 30)
 #   names(g_lai) <- tolower(g[g[,"route"]=="LAI",]$drug)
 #
-#   return(list(oral=g_oral, sai=list(), lai=g_lai))
+#   key <- list(oral=g_oral, sai=list(), lai=g_lai)
+#
+#   # LAI doses divided by a fixed number instead of the injection interval
+#   # (paliperidone palmitate once monthly: 12.5, Gopal et al. 2010)
+#   d <- g[g[,"route"]=="LAI" & !is.na(g$divisor),]
+#   attr(key, "lai_divisor") <- setNames(as.list(d$divisor), tolower(d$drug))
+#
+#   return(key)
 # }

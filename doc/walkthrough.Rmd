@@ -1,6 +1,6 @@
 ---
 title: "Using chlorpromazineR to calculate chlorpromazine-equivalent doses"
-author: "Eric Brown, Parita Shah, Julia Kim"
+author: "Eric Brown"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
@@ -21,9 +21,9 @@ knitr::opts_chunk$set(
 
 Studies investigating or controlling for the impact of antipsychotic medications often need to quantify the amount of medication to which an individual is or has been exposed. As different antipsychotics have different potencies, the task is more complicated than using each medication's daily dosage in milligrams, for example. Further complicating the matter is that antipsychotic medications have different formulations including oral medications, and injectable formulations that are either short- or long-acting (also called depots). A commonly used strategy to account for the differing potencies is to calculate the equivalent dose of each medication in terms of a reference medication.
 
-Chlorpromazine (CPZ) is an antipsychotic medication most often used for this purpose. A CPZ-equivalent dose is typically defined as a dose of antipsychotic that is comparable to 100 mg of CPZ.^[Davis, J. M. (1974). Dose equivalence of the antipsychotic drugs. Journal of Psychiatric Research, 1, 65–69.] The total daily dose of a medication expressed in milligrams of CPZ per day is the daily-dose equivalent, and is commonly utilized in both clinical and research settings.^[Danivas, V., & Venkatasubramanian, G. (2013). Current perspectives on chlorpromazine equivalents: Comparing apples and oranges! Indian Journal of Psychiatry, 55(2), 207–208. <https://doi.org/10.4103/0019-5545.111475>] Both strategies allow the dose of one medication, such as quetiapine, to be expressed in equivalents of chlorpromazine.
+Chlorpromazine (CPZ) is an antipsychotic medication most often used for this purpose. A CPZ-equivalent dose is typically defined as a dose of antipsychotic that is comparable to 100 mg of CPZ.^[Davis, J. M. (1974). Dose equivalence of the antipsychotic drugs. Journal of Psychiatric Research, 11, 65–69. <https://doi.org/10.1016/0022-3956(74)90071-5>] The total daily dose of a medication expressed in milligrams of CPZ per day is the daily-dose equivalent, and is commonly utilized in both clinical and research settings.^[Danivas, V., & Venkatasubramanian, G. (2013). Current perspectives on chlorpromazine equivalents: Comparing apples and oranges! Indian Journal of Psychiatry, 55(2), 207–208. <https://doi.org/10.4103/0019-5545.111475>] Both strategies allow the dose of one medication, such as quetiapine, to be expressed in equivalents of chlorpromazine.
 
-There are various approaches to defining dose equivalents, including the "defined daily doses" (Methodology WCCfDS, 2013), and Delphie methods.^[Dalkey, N. (1969). The Delphi Method: An Experimental Study of Group Opinion | RAND. Retrieved from <https://www.rand.org/pubs/research_memoranda/RM5888.html>] Defined daily doses, which are produced by the World Health Organization, provide an estimate of the average maintenance antipsychotic daily dose required for a 70-kg adult with psychosis.^[Leucht, S., Samara, M., Heres, S., & Davis, J. M. (2016). Dose Equivalents for Antipsychotic Drugs: The DDD Method. Schizophrenia Bulletin, 42(suppl_1), S90–S94. <https://doi.org/10.1093/schbul/sbv167>] On the other hand, the Delphi method is an approach to reach a consensus to antipsychotic dose equivalents based on a two-stage, questionnaire-based survey of experts.^[Hasson, F., Keeney, S., & McKenna, H. (2000). Research guidelines for the Delphi survey technique. Journal of Advanced Nursing, 32(4), 1008–1015.] Using the doses defined through these methods, equivalency ratio for each antipsychotic can be calculated, with CPZ as a reference medication (i.e. x mg/day of antipsychotic A is equal to 1 mg/day CPZ). 
+There are various approaches to defining dose equivalents, including the "defined daily doses" (Methodology WCCfDS, 2013), and Delphi methods.^[Dalkey, N. (1969). The Delphi Method: An Experimental Study of Group Opinion | RAND. Retrieved from <https://www.rand.org/pubs/research_memoranda/RM5888.html>] Defined daily doses, which are produced by the World Health Organization, provide an estimate of the average maintenance antipsychotic daily dose required for a 70-kg adult with psychosis.^[Leucht, S., Samara, M., Heres, S., & Davis, J. M. (2016). Dose Equivalents for Antipsychotic Drugs: The DDD Method. Schizophrenia Bulletin, 42(suppl_1), S90–S94. <https://doi.org/10.1093/schbul/sbv167>] On the other hand, the Delphi method is an approach to reach a consensus to antipsychotic dose equivalents based on a two-stage, questionnaire-based survey of experts.^[Hasson, F., Keeney, S., & McKenna, H. (2000). Research guidelines for the Delphi survey technique. Journal of Advanced Nursing, 32(4), 1008–1015.] Using the doses defined through these methods, equivalency ratio for each antipsychotic can be calculated, with CPZ as a reference medication (i.e. x mg/day of antipsychotic A is equal to 1 mg/day CPZ). 
 
 While there is no single standard method to defining dose equivalence, the International Consensus Study by Gardner et al. (2010), which used the Delphi method,^[Gardner, D. M., Murphy, A. L., O’Donnell, H., Centorrino, F., & Baldessarini, R. J. (2010). International consensus study of antipsychotic dosing. The American Journal of Psychiatry, 167(6), 686–693. <https://doi.org/10.1176/appi.ajp.2009.09060802>] is a widely used resource to calculate equivalency ratios.
 
@@ -39,7 +39,7 @@ With this package, we hope:
 
 We use the data from the International Consensus Study (Gardner et al. 2010) as the default conversion "key". We also include keys generated from the most widely cited papers on CPZ equivalence. The user can also create their own keys (and contribute them to this package), which are `list` objects as described below.
 
-While the default key is `gardner2010`, derived from the 2010 paper by Gardner et al, no equivalency was provided for short acting vs. oral chlorpromazine, so `gardner2010` only includes oral and long acting injectable conversion factors. However, the SAI equivalencies are available in terms of chlorpromazine SAI equivalents, so to use that data knowing this limitation, the key `gardner2010_withsai` is available if needed. The SAI values calculated could then be converted using an external reference value).
+While the default key is `gardner2010`, derived from the 2010 paper by Gardner et al, no equivalency was provided for short acting injectable (SAI) vs. oral chlorpromazine, so `gardner2010` only includes oral and long acting injectable conversion factors. Gardner et al. gave SAI doses equivalent to SAI chlorpromazine. The key `gardner2010_withsai` includes these, converted to oral chlorpromazine equivalents by assuming SAI chlorpromazine is 3 times as potent as oral chlorpromazine (per Davis 1974, as in the `davis1974` key). With every included key, all results are therefore in oral chlorpromazine equivalents, whatever the route. Note that the 3:1 ratio is an assumption that was not part of the Gardner et al. study.
 
 ### Input data structure
 
@@ -99,11 +99,13 @@ Notice that 2 new columns appear, which are named based on the default arguments
 
 ### Example for data with oral and injectable routes
 
-The default key from the study by Gardner et al. included dosing equivalents for oral medications, short acting injectables and long-acting injectables. If the original data includes more than one of these routes, the `route` argument can be set to "mixed".
+The default key from the study by Gardner et al. included dosing equivalents for oral medications, short acting injectables and long-acting injectables. If the original data includes more than one of these routes, the `route` argument must be set to "mixed".
+
+Otherwise every dose is treated as the route given in `route` (by default "oral"). With keys that use the same generic names for every route, such as `leucht2016`, `leucht2020` and keys made with `trim_key()`, an injectable dose converted as oral is matched to the oral entry and gives a wrong result without an error: for example, risperidone LAI 25 mg every 2 weeks would be converted as 25 mg/day of oral risperidone.
 
 In this case, more information is required to calculate the equivalent doses. Specifically, a variable to indicate the route ("oral", "sai", or "lai") is required, and if long-acting injectables are used, then the injection frequency is also required.* 
 
-*If the doses have already manually been divided by the frequency, then setting the `q` parameter to `1` will forgo the need to specify a variable storing the frequency information.
+*If the doses have already manually been divided by the frequency, then setting the `q_label` parameter to `1` will forgo the need to specify a variable storing the frequency information.
 
 Here is some example data:
 
@@ -134,7 +136,7 @@ example_mixed <- rbind(example_oral, example_sai, example_lai)
 example_mixed
 ```
 
-The function `to_cpz()` is used similarly as above, with the extra variable names (route_label, q) specified:
+The function `to_cpz()` is used similarly as above, with the extra variable names (route_label, q) specified. The `gardner2010_withsai` key is used because the data includes SAIs; the results for all routes are in oral chlorpromazine equivalents:
 
 ```{r}
 to_cpz(example_mixed, ap_label = "antipsychotic", dose_label = "dose", 
@@ -147,7 +149,7 @@ If the included participants are on multiple medications, then the name and dose
 
 ## Checking for inclusion and matching of antipsychotic names
 
-The software depends on an exact match (except for case) of the generic names of antipsychotics. To check if there are rows that do not match, `check_ap()` can be used. Here is an example of data where all the antipsychotic names match the key, showing that 0 is returned (the number of mismatches):
+The software depends on matching the generic names of antipsychotics to the names in the key. Matching ignores case, and also accepts common alternative spellings of some names (e.g. flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine; see `help(to_cpz)`), but otherwise names must match exactly. To check if there are rows that do not match, `check_ap()` can be used. Here is an example of data where all the antipsychotic names match the key, showing that 0 is returned (the number of mismatches):
 
 ```{r}
 check_ap(example_oral, ap_label = "antipsychotic", route = "oral", key=gardner2010)
@@ -172,7 +174,7 @@ check_ap(example_mixed_bad, ap_label = "antipsychotic",
          route = "mixed", route_label = "route", key=gardner2010_withsai)
 ```
 
-While the default `gardner2010` key uses the full antipsychotic name for SAI and LAI formulations (e.g. Chlorpromazine HCl) in order to be consistent with the publication and reduce the risk of errors due to ambiguity, the use can modify the key to "trim" the antipsychotic names to just 1 word (e.g. chlorpromazine). 
+While the default `gardner2010` key uses the full antipsychotic name for SAI and LAI formulations (e.g. Chlorpromazine HCl) in order to be consistent with the publication and reduce the risk of errors due to ambiguity, the user can modify the key to "trim" the antipsychotic names to just 1 word (e.g. chlorpromazine). 
 
 ```{r}
 names(gardner2010$lai)
@@ -234,7 +236,7 @@ Use the built in help function to see the full reference for any key, e.g. `help
 |----------|-----------|-------------|
 |davis1974 |<https://doi.org/10.1016/0022-3956(74)90071-5>|Classic paper on chlorpromazine equivalent doses.|
 |gardner2010|<https://doi.org/10.1176/appi.ajp.2009.09060802>|Consensus study.|
-|gardner2010_withsai|<https://doi.org/10.1176/appi.ajp.2009.09060802>|The included SAI data result in equivalent to SAI (parenteral) chlorpromazine, not oral.|
+|gardner2010_withsai|<https://doi.org/10.1176/appi.ajp.2009.09060802>|As gardner2010, plus SAI data converted to oral chlorpromazine equivalents assuming SAI chlorpromazine is 3 times as potent as oral (Davis 1974).|
 |leucht2016|<https://doi.org/10.1093/schbul/sbv167>|WHO DDD method.|
 |leucht2020|<https://doi.org/10.1176/appi.ajp.2019.19010034>|Dose-response meta-analysis.|
 |woods2003|<https://doi.org/10.4088/JCP.v64n0607>||
@@ -249,3 +251,7 @@ to_ap(other_oral, convert_to_ap = "olanzapine", convert_to_route = "oral",
       route = "oral", key = gardner_leucht)
 ```
 
+
+## Acknowledgements
+
+Parita Shah and Julia Kim contributed to reviewing past versions of this vignette.

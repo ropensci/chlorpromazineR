@@ -24,13 +24,17 @@ to_ap(
 
 \item{convert_to_ap}{name of desired reference antipsychotic}
 
-\item{convert_to_route}{the route of the desired reference antipsychotic}
+\item{convert_to_route}{the route of the desired reference antipsychotic
+("oral", "sai" or "lai"; for "lai" the result is in mg per day, see Details)}
 
 \item{ap_label}{column in x that stores antipsychotic name}
 
-\item{dose_label}{column in x that stores dose}
+\item{dose_label}{column in x that stores dose (numeric; negative or
+infinite doses give an error, and missing doses give NA results)}
 
-\item{route}{options include "oral", "sai", "lai" or "mixed"}
+\item{route}{options include "oral", "sai", "lai" or "mixed". All
+doses are treated as this route unless it is "mixed", so data with
+more than one route must use "mixed" (see Details)}
 
 \item{key}{source of the conversion factors--defaults to Gardner et al. 2010}
 
@@ -48,7 +52,8 @@ stores the route information}
 
 \item{q_label}{if long-acting injectable doses are included, provide the
 column that stores the injection frequency (days), or only if the doses have
-already been divided, set q_label = 1.}
+already been divided, set q_label = 1. As in to_cpz(), LAI entries with a
+fixed divisor (see Details of to_cpz()) are divided by it instead.}
 }
 \value{
 data.frame with new variables storing conversion factor and
@@ -60,6 +65,21 @@ doses to a reference antipsychotic. Whereas in to_cpz() the reference
 antipsychotic is chlorpromazine (CPZ), to_ap() converts to equivalents of an
 arbitrary antipsychotic specified as a string to convert_to_ap. Conversion
 factors are specified in the key.
+}
+\details{
+As in to_cpz(), every dose is treated as the given route unless route is
+"mixed", so data that includes injectable doses must use route = "mixed"
+(see Details of to_cpz()).
+
+When the reference antipsychotic is a long-acting injectable
+(convert_to_route = "lai"), the equivalent doses are in mg per day of the
+LAI, like the LAI doses that to_cpz() converts after dividing them by the
+injection interval. To get the equivalent dose per injection, multiply by
+the injection interval in days, or by the reference entry's fixed divisor if
+the key has one (12.5 for paliperidone palmitate once monthly in
+leucht2020; see to_cpz()). For example, 20 mg/day of oral olanzapine
+converts to 5.36 mg/day of haloperidol decanoate with gardner2010, which is
+150 mg every 28 days.
 }
 \examples{
 participant_ID <- c("P01", "P02", "P03", "P04")
@@ -73,7 +93,7 @@ to_ap(example_oral, convert_to_ap="olanzapine", convert_to_route="oral",
       ap_label = "antipsychotic", dose_label = "dose", route = "oral")
 }
 \seealso{
-Other conversion functions: 
-\code{\link{to_cpz}()}
+Other conversion functions:
+\code{\link[=to_cpz]{to_cpz()}}
 }
 \concept{conversion functions}
