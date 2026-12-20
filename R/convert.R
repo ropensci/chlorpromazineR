@@ -61,11 +61,11 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
     stop("Data contains antipsychotics not in the key")
   }
   
-  cpz_conv_factor <- data.frame(NA)
-  cpz_eq <- data.frame(NA)
-  names(cpz_conv_factor) <- factor_label
-  names(cpz_eq) <- eq_label
-  x <- cbind(x, cpz_conv_factor, cpz_eq)
+  check_output_labels(x, new_labels = c(factor_label, eq_label),
+                      input_labels = c(ap_label, dose_label, route_label,
+                                       q_label))
+  x[[factor_label]] <- rep(NA_real_, nrow(x))
+  x[[eq_label]] <- rep(NA_real_, nrow(x))
     
   x[,ap_label] <- tolower(x[,ap_label])
   
@@ -249,6 +249,9 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
   check_params(input_data, ap_label, dose_label, route, eq_label=cpz_eq_label,
                factor_label, route_label, q_label)
   check_key(key)
+  check_output_labels(input_data, new_labels = ref_eq_label,
+                      input_labels = c(ap_label, dose_label, route_label,
+                                       q_label, cpz_eq_label, factor_label))
   
   convert_to_ap <- tolower(convert_to_ap)
   
@@ -302,6 +305,22 @@ check_params <- function(x, ap_label, dose_label, route, eq_label,
   
   if (!(is.character(factor_label))) {
     stop("factor_label must be a character string.")
+  }
+}
+
+# Columns that to_cpz()/to_ap() create must not replace the input columns
+# they read; other existing columns with the same names are overwritten with a
+# warning (e.g. when converting data that has already been converted).
+#' @noRd
+check_output_labels <- function(x, new_labels, input_labels) {
+  if (anyDuplicated(new_labels) || any(new_labels %in% input_labels)) {
+    stop("eq_label, factor_label and ref_eq_label must differ from each other ",
+         "and from ap_label, dose_label, route_label and q_label.")
+  }
+  existing <- new_labels[new_labels %in% names(x)]
+  if (length(existing) > 0) {
+    warning("Overwriting existing column(s) in x: ",
+            paste(existing, collapse = ", "))
   }
 }
 

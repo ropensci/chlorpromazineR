@@ -317,3 +317,31 @@ test_that("mixed route q_label works whatever the data's first column is", {
                       q_label = "freq", key = gardner2010_withsai),
                "q_label must be a variable in x")
 })
+
+test_that("converting already-converted data replaces the output columns", {
+
+  example <- data.frame(ap = c("olanzapine", "quetiapine"), dose = c(10, 300),
+                        stringsAsFactors = FALSE)
+
+  once <- to_cpz(example, "ap", "dose", key = gardner2010)
+  expect_warning(twice <- to_cpz(once, "ap", "dose", key = gardner2010),
+                 "Overwriting existing column")
+  expect_equal(names(twice), names(once))
+  expect_equal(twice$cpz_eq, c(300, 240))
+
+  ap_once <- to_ap(example, ap_label = "ap", dose_label = "dose",
+                   key = gardner2010)
+  expect_warning(ap_twice <- to_ap(ap_once, ap_label = "ap",
+                                   dose_label = "dose", key = gardner2010),
+                 "Overwriting existing column")
+  expect_equal(names(ap_twice), names(ap_once))
+  expect_equal(ap_twice$ap_eq, c(10, 8))
+
+  # output columns must not replace the input columns
+  expect_error(to_cpz(example, "ap", "dose", eq_label = "dose",
+                      key = gardner2010), "must differ")
+  expect_error(to_cpz(example, "ap", "dose", eq_label = "x", factor_label = "x",
+                      key = gardner2010), "must differ")
+  expect_error(to_ap(example, ap_label = "ap", dose_label = "dose",
+                     ref_eq_label = "cpz_eq", key = gardner2010), "must differ")
+})
