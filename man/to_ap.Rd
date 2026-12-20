@@ -73,7 +73,7 @@ to_ap(example_oral, convert_to_ap="olanzapine", convert_to_route="oral",
       ap_label = "antipsychotic", dose_label = "dose", route = "oral")
 }
 \seealso{
-Other conversion functions: 
-\code{\link{to_cpz}()}
+Other conversion functions:
+\code{\link[=to_cpz]{to_cpz()}}
 }
 \concept{conversion functions}

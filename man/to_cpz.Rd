@@ -68,7 +68,7 @@ to_cpz(example_oral, ap_label = "antipsychotic", dose_label = "dose",
        route = "oral")
 }
 \seealso{
-Other conversion functions: 
-\code{\link{to_ap}()}
+Other conversion functions:
+\code{\link[=to_ap]{to_ap()}}
 }
 \concept{conversion functions}
