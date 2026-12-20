@@ -256,7 +256,15 @@ in the column labeled <code>cpz_eq</code>.</p>
 <p>The default key from the study by Gardner et al. included dosing
 equivalents for oral medications, short acting injectables and
 long-acting injectables. If the original data includes more than one of
-these routes, the <code>route</code> argument can be set to “mixed”.</p>
+these routes, the <code>route</code> argument must be set to
+“mixed”.</p>
+<p>Otherwise every dose is treated as the route given in
+<code>route</code> (by default “oral”). With keys that use the same
+generic names for every route, such as <code>leucht2016</code>,
+<code>leucht2020</code> and keys made with <code><a href="../reference/trim_key.html">trim_key()</a></code>, an
+injectable dose converted as oral is matched to the oral entry and gives
+a wrong result without an error: for example, risperidone LAI 25 mg
+every 2 weeks would be converted as 25 mg/day of oral risperidone.</p>
 <p>In this case, more information is required to calculate the
 equivalent doses. Specifically, a variable to indicate the route
 (“oral”, “sai”, or “lai”) is required, and if long-acting injectables
@@ -437,11 +445,11 @@ use the key parameter when calling <code><a href="../reference/to_cpz.html">to_c
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/to_cpz.html">to_cpz</a></span><span class="op">(</span><span class="va">example_oral</span>, ap_label <span class="op">=</span> <span class="st">"antipsychotic"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>, </span>
 <span>       route <span class="op">=</span> <span class="st">"oral"</span>, key <span class="op">=</span> <span class="va">leucht2016</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   participant_ID age antipsychotic  dose  q route cpz_conv_factor   cpz_eq</span></span>
-<span><span class="co">#&gt; 1            P01  42    olanzapine  10.0 NA  oral      30.0300300 300.3003</span></span>
-<span><span class="co">#&gt; 2            P02  29    olanzapine  12.5 NA  oral      30.0300300 375.3754</span></span>
-<span><span class="co">#&gt; 3            P03  30    quetiapine 300.0 NA  oral       0.7500188 225.0056</span></span>
-<span><span class="co">#&gt; 4            P04  60   ziprasidone  60.0 NA  oral       3.7495313 224.9719</span></span></code></pre></div>
+<span><span class="co">#&gt;   participant_ID age antipsychotic  dose  q route cpz_conv_factor cpz_eq</span></span>
+<span><span class="co">#&gt; 1            P01  42    olanzapine  10.0 NA  oral           30.00    300</span></span>
+<span><span class="co">#&gt; 2            P02  29    olanzapine  12.5 NA  oral           30.00    375</span></span>
+<span><span class="co">#&gt; 3            P03  30    quetiapine 300.0 NA  oral            0.75    225</span></span>
+<span><span class="co">#&gt; 4            P04  60   ziprasidone  60.0 NA  oral            3.75    225</span></span></code></pre></div>
 <p>However, the authors do not recommend using the DDD values when more
 scientific values are available. Therefore, it can be desirable to
 create a new key with data from the <code>gardner2010</code> key (or
@@ -458,11 +466,15 @@ only 1-word antipsychotic names are provided.</p>
 <code class="sourceCode R"><span><span class="va">gardner_leucht</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/add_key.html">add_key</a></span><span class="op">(</span>base <span class="op">=</span> <span class="va">gardner2010</span>, add <span class="op">=</span> <span class="va">leucht2016</span>, trim <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; The trim_key() function can introduce errors if used in improper circumstances. Ensure that the antipsychotic compounds in your data and in the intended keys are the same compounds. The trim function is for convenience, but would introduce errors in your data if the compounds are not equivalent.</span></span>
 <span><span class="co">#&gt; The trim_key() function can introduce errors if used in improper circumstances. Ensure that the antipsychotic compounds in your data and in the intended keys are the same compounds. The trim function is for convenience, but would introduce errors in your data if the compounds are not equivalent.</span></span>
-<span><span class="co">#&gt; 23 (ORAL) were added to the base key (acepromazine, acetophenazine, asenapine, bromperidol, butaperazine, dixyrazine, flupentixol, levosulpiride, lurasidone, melperone, moperone, penfluridol, perazine, periciazine, pipamperone, pipotiazine, promazine, prothipendyl, sultopride, thiopropazate, thioproperazine, tiapride, tiotixene) </span></span>
+<span><span class="co">#&gt; 20 (ORAL) were added to the base key (acepromazine, acetophenazine, asenapine, bromperidol, butaperazine, dixyrazine, levosulpiride, lurasidone, melperone, moperone, penfluridol, perazine, pipamperone, pipotiazine, promazine, prothipendyl, sultopride, thiopropazate, thioproperazine, tiapride) </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Not added (ORAL), as the base key has them under another spelling: flupentixol (as flupenthixol), periciazine (as pericyazine), tiotixene (as thiothixene) </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; 30 (SAI) were added to the base key (acepromazine, aripiprazole, bromperidol, chlorpromazine, chlorprothixene, clopenthixol, clotiapine, clozapine, dixyrazine, droperidol, haloperidol, levomepromazine, melperone, mesoridazine, moperone, olanzapine, perazine, periciazine, perphenazine, prochlorperazine, promazine, prothipendyl, remoxipride, sulpiride, thioproperazine, tiapride, trifluoperazine, triflupromazine, ziprasidone, zuclopenthixol) </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; 4 (LAI) were added to the base key (bromperidol, flupentixol, olanzapine, paliperidone)</span></span>
+<span><span class="co">#&gt; 3 (LAI) were added to the base key (bromperidol, olanzapine, paliperidone) </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Not added (LAI), as the base key has them under another spelling: flupentixol (as flupenthixol)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">gardner_leucht</span><span class="op">$</span><span class="va">sai</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "acepromazine"     "aripiprazole"     "bromperidol"      "chlorpromazine"  </span></span>
@@ -490,11 +502,11 @@ there is an antipsychotic that is not listed in the
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/to_cpz.html">to_cpz</a></span><span class="op">(</span><span class="va">other_oral</span>, ap_label <span class="op">=</span> <span class="st">"antipsychotic"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>, </span>
 <span>       route <span class="op">=</span> <span class="st">"oral"</span>, key <span class="op">=</span> <span class="va">gardner_leucht</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   participant_ID age antipsychotic dose  q route cpz_conv_factor  cpz_eq</span></span>
-<span><span class="co">#&gt; 1            P01  42    olanzapine   10 NA  oral         30.0000 300.000</span></span>
-<span><span class="co">#&gt; 2            P02  29     asenapine   10 NA  oral         14.9925 149.925</span></span>
-<span><span class="co">#&gt; 3            P03  30    quetiapine  300 NA  oral          0.8000 240.000</span></span>
-<span><span class="co">#&gt; 4            P04  60   ziprasidone   60 NA  oral          3.7500 225.000</span></span></code></pre></div>
+<span><span class="co">#&gt;   participant_ID age antipsychotic dose  q route cpz_conv_factor cpz_eq</span></span>
+<span><span class="co">#&gt; 1            P01  42    olanzapine   10 NA  oral           30.00    300</span></span>
+<span><span class="co">#&gt; 2            P02  29     asenapine   10 NA  oral           15.00    150</span></span>
+<span><span class="co">#&gt; 3            P03  30    quetiapine  300 NA  oral            0.80    240</span></span>
+<span><span class="co">#&gt; 4            P04  60   ziprasidone   60 NA  oral            3.75    225</span></span></code></pre></div>
 <p>Note that it used the <code>gardner2010</code> values where they were
 available (olanzapine, quetiapine, ziprasidone) and the
 <code>leucht2016</code> key for asenapine.</p>
@@ -571,16 +583,11 @@ specified, e.g. with the parameters
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">other_oral</span>, convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span>, convert_to_route <span class="op">=</span> <span class="st">"oral"</span>, </span>
 <span>      ap_label <span class="op">=</span> <span class="st">"antipsychotic"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>, </span>
 <span>      route <span class="op">=</span> <span class="st">"oral"</span>, key <span class="op">=</span> <span class="va">gardner_leucht</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   participant_ID age antipsychotic dose  q route cpz_conv_factor  cpz_eq</span></span>
-<span><span class="co">#&gt; 1            P01  42    olanzapine   10 NA  oral         30.0000 300.000</span></span>
-<span><span class="co">#&gt; 2            P02  29     asenapine   10 NA  oral         14.9925 149.925</span></span>
-<span><span class="co">#&gt; 3            P03  30    quetiapine  300 NA  oral          0.8000 240.000</span></span>
-<span><span class="co">#&gt; 4            P04  60   ziprasidone   60 NA  oral          3.7500 225.000</span></span>
-<span><span class="co">#&gt;       ap_eq</span></span>
-<span><span class="co">#&gt; 1 10.000000</span></span>
-<span><span class="co">#&gt; 2  4.997501</span></span>
-<span><span class="co">#&gt; 3  8.000000</span></span>
-<span><span class="co">#&gt; 4  7.500000</span></span></code></pre></div>
+<span><span class="co">#&gt;   participant_ID age antipsychotic dose  q route cpz_conv_factor cpz_eq ap_eq</span></span>
+<span><span class="co">#&gt; 1            P01  42    olanzapine   10 NA  oral           30.00    300  10.0</span></span>
+<span><span class="co">#&gt; 2            P02  29     asenapine   10 NA  oral           15.00    150   5.0</span></span>
+<span><span class="co">#&gt; 3            P03  30    quetiapine  300 NA  oral            0.80    240   8.0</span></span>
+<span><span class="co">#&gt; 4            P04  60   ziprasidone   60 NA  oral            3.75    225   7.5</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="acknowledgements">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements"></a>

@@ -85,6 +85,15 @@ when creating custom keys or modifying included keys.</p>
     <h2>Value</h2>
     <p>TRUE if the key is valid, otherwise a error is thrown.</p>
     </div>
+    <div id="details">
+    <h2>Details</h2>
+    <p>Each entry of the 3 lists must be a single positive number, named after
+its antipsychotic. A name may appear more than once in a list (e.g. after
+trim_key()) only if its conversion factors are the same.</p>
+<p>A key may also have a "lai_divisor" attribute: a list of positive numbers
+named after entries in its lai list, whose doses to_cpz() divides by that
+number instead of the injection interval (see help(leucht2020)).</p>
+    </div>
     <div id="see-also">
     <h2>See also</h2>
     <div class="dont-index"><p>Other key functions:

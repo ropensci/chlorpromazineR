@@ -96,11 +96,14 @@ factors specified in the key.</p>
 
 
 <dt id="arg-dose-label">dose_label<a class="anchor" aria-label="anchor" href="#arg-dose-label"></a></dt>
-<dd><p>column in x that stores dose</p></dd>
+<dd><p>column in x that stores dose (numeric; negative or
+infinite doses give an error, and missing doses give NA results)</p></dd>
 
 
 <dt id="arg-route">route<a class="anchor" aria-label="anchor" href="#arg-route"></a></dt>
-<dd><p>options include "oral", "sai", "lai" or "mixed"</p></dd>
+<dd><p>options include "oral", "sai", "lai" or "mixed". All
+doses are treated as this route unless it is "mixed", so data with
+more than one route must use "mixed" (see Details)</p></dd>
 
 
 <dt id="arg-key">key<a class="anchor" aria-label="anchor" href="#arg-key"></a></dt>
@@ -125,7 +128,8 @@ stores the route information</p></dd>
 <dt id="arg-q-label">q_label<a class="anchor" aria-label="anchor" href="#arg-q-label"></a></dt>
 <dd><p>if long-acting injectable doses are included, provide the
 column that stores the injection frequency (days), or only if the doses have
-already been divided, set q_label = 1.</p></dd>
+already been divided, set q_label = 1. See Details for LAI entries with a
+fixed divisor.</p></dd>
 
 </dl></div>
     <div id="value">
@@ -142,6 +146,28 @@ not in the key exactly, common alternative spellings are also tried (e.g.
 flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine).</p>
 <p>If the key has a "sai_warning" attribute, as gardner2010_withsai does, it is
 given as a warning whenever SAI doses are converted.</p>
+<p>LAI doses are divided by the injection interval in days (from the q_label
+column) to give a daily dose, except for key entries listed in the key's
+"lai_divisor" attribute, whose doses are divided by the fixed number given
+there instead, whatever the injection interval. In leucht2020, paliperidone
+palmitate once monthly doses are divided by 12.5 (see help(leucht2020)).
+With q_label = 1, no division is done for any LAI dose, so those doses must
+already have been divided (by 12.5 for paliperidone palmitate once monthly
+with leucht2020).</p>
+<p>Unless route is "mixed", every dose is treated as that route (by default
+"oral"), and no route column is read. If the data includes injectable doses,
+use route = "mixed" with route_label (or route = "sai" or "lai" if all doses
+are of that route). With keys that use the same generic names for every
+route, such as leucht2016, leucht2020 and keys made with trim_key(), an
+injectable dose converted with route = "oral" is matched to the oral entry
+and gives a wrong result without an error (e.g. risperidone LAI 25 mg every
+2 weeks would be converted as 25 mg/day of oral risperidone). With
+gardner2010, whose SAI and LAI names include the formulation (e.g.
+"haloperidol decanoate"), such doses usually give an error instead.</p>
+<p>Injection intervals must be positive numbers of days: other values give an
+error. A missing interval gives an NA result with a warning, and an interval
+under 7 days gives a warning, since it is likely to be in weeks or months
+rather than days.</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>

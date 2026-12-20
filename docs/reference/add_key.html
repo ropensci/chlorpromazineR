@@ -108,11 +108,15 @@ one does not use the full names (e.g. leucht2016).</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">add_key</span><span class="op">(</span><span class="va">gardner2010</span>, <span class="va">leucht2016</span>, trim <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> The trim_key() function can introduce errors if used in improper circumstances. Ensure that the antipsychotic compounds in your data and in the intended keys are the same compounds. The trim function is for convenience, but would introduce errors in your data if the compounds are not equivalent.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> The trim_key() function can introduce errors if used in improper circumstances. Ensure that the antipsychotic compounds in your data and in the intended keys are the same compounds. The trim function is for convenience, but would introduce errors in your data if the compounds are not equivalent.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 23 (ORAL) were added to the base key (acepromazine, acetophenazine, asenapine, bromperidol, butaperazine, dixyrazine, flupentixol, levosulpiride, lurasidone, melperone, moperone, penfluridol, perazine, periciazine, pipamperone, pipotiazine, promazine, prothipendyl, sultopride, thiopropazate, thioproperazine, tiapride, tiotixene) </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 20 (ORAL) were added to the base key (acepromazine, acetophenazine, asenapine, bromperidol, butaperazine, dixyrazine, levosulpiride, lurasidone, melperone, moperone, penfluridol, perazine, pipamperone, pipotiazine, promazine, prothipendyl, sultopride, thiopropazate, thioproperazine, tiapride) </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Not added (ORAL), as the base key has them under another spelling: flupentixol (as flupenthixol), periciazine (as pericyazine), tiotixene (as thiothixene) </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 30 (SAI) were added to the base key (acepromazine, aripiprazole, bromperidol, chlorpromazine, chlorprothixene, clopenthixol, clotiapine, clozapine, dixyrazine, droperidol, haloperidol, levomepromazine, melperone, mesoridazine, moperone, olanzapine, perazine, periciazine, perphenazine, prochlorperazine, promazine, prothipendyl, remoxipride, sulpiride, thioproperazine, tiapride, trifluoperazine, triflupromazine, ziprasidone, zuclopenthixol) </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 4 (LAI) were added to the base key (bromperidol, flupentixol, olanzapine, paliperidone) </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 3 (LAI) were added to the base key (bromperidol, olanzapine, paliperidone) </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Not added (LAI), as the base key has them under another spelling: flupentixol (as flupenthixol) </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$chlorpromazine</span>
@@ -227,28 +231,25 @@ one does not use the full names (e.g. leucht2016).</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 12</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$acepromazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.0003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$acetophenazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.9988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$asenapine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 14.9925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$bromperidol</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30.03003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$butaperazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30.03003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$dixyrazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.9988</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $oral$flupentixol</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$levosulpiride</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.7500188</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$lurasidone</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5</span>
@@ -257,22 +258,19 @@ one does not use the full names (e.g. leucht2016).</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$moperone</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 14.9925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$penfluridol</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 50</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$perazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.0003</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $oral$periciazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.9988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$pipamperone</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.499925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$pipotiazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30.03003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$promazine</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
@@ -290,33 +288,30 @@ one does not use the full names (e.g. leucht2016).</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $oral$tiapride</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.7500188</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $oral$tiotixene</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$acepromazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.9988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$aripiprazole</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 20</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$bromperidol</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30.03003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$chlorpromazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.0003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$chlorprothixene</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.9988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$clopenthixol</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.0003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$clotiapine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.749531</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$clozapine</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
@@ -325,40 +320,40 @@ one does not use the full names (e.g. leucht2016).</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$droperidol</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 120.4819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 120</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$haloperidol</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 37.45318</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 37.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$levomepromazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.0003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$melperone</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$mesoridazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.499925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$moperone</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 14.9925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$olanzapine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30.03003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$perazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.0003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$periciazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 14.9925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$perphenazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30.03003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$prochlorperazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.9988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$promazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.0003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$prothipendyl</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.25</span>
@@ -367,22 +362,22 @@ one does not use the full names (e.g. leucht2016).</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$sulpiride</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.3749953</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.375</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$thioproperazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 14.9925</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$tiapride</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.7500188</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$trifluoperazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 37.45318</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 37.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$triflupromazine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.0003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$ziprasidone</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 7.501875</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 7.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sai$zuclopenthixol</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10</span>
@@ -422,14 +417,11 @@ one does not use the full names (e.g. leucht2016).</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $lai$bromperidol</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 90.90909</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $lai$flupentixol</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 75.18797</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $lai$olanzapine</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30.03003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $lai$paliperidone</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 120.4819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 120</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>

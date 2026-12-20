@@ -103,7 +103,8 @@ factors are specified in the key.</p>
 
 
 <dt id="arg-convert-to-route">convert_to_route<a class="anchor" aria-label="anchor" href="#arg-convert-to-route"></a></dt>
-<dd><p>the route of the desired reference antipsychotic</p></dd>
+<dd><p>the route of the desired reference antipsychotic
+("oral", "sai" or "lai"; for "lai" the result is in mg per day, see Details)</p></dd>
 
 
 <dt id="arg-ap-label">ap_label<a class="anchor" aria-label="anchor" href="#arg-ap-label"></a></dt>
@@ -111,11 +112,14 @@ factors are specified in the key.</p>
 
 
 <dt id="arg-dose-label">dose_label<a class="anchor" aria-label="anchor" href="#arg-dose-label"></a></dt>
-<dd><p>column in x that stores dose</p></dd>
+<dd><p>column in x that stores dose (numeric; negative or
+infinite doses give an error, and missing doses give NA results)</p></dd>
 
 
 <dt id="arg-route">route<a class="anchor" aria-label="anchor" href="#arg-route"></a></dt>
-<dd><p>options include "oral", "sai", "lai" or "mixed"</p></dd>
+<dd><p>options include "oral", "sai", "lai" or "mixed". All
+doses are treated as this route unless it is "mixed", so data with
+more than one route must use "mixed" (see Details)</p></dd>
 
 
 <dt id="arg-key">key<a class="anchor" aria-label="anchor" href="#arg-key"></a></dt>
@@ -145,13 +149,29 @@ stores the route information</p></dd>
 <dt id="arg-q-label">q_label<a class="anchor" aria-label="anchor" href="#arg-q-label"></a></dt>
 <dd><p>if long-acting injectable doses are included, provide the
 column that stores the injection frequency (days), or only if the doses have
-already been divided, set q_label = 1.</p></dd>
+already been divided, set q_label = 1. As in to_cpz(), LAI entries with a
+fixed divisor (see Details of to_cpz()) are divided by it instead.</p></dd>
 
 </dl></div>
     <div id="value">
     <h2>Value</h2>
     <p>data.frame with new variables storing conversion factor and
 CPZ-equivalent doses</p>
+    </div>
+    <div id="details">
+    <h2>Details</h2>
+    <p>As in to_cpz(), every dose is treated as the given route unless route is
+"mixed", so data that includes injectable doses must use route = "mixed"
+(see Details of to_cpz()).</p>
+<p>When the reference antipsychotic is a long-acting injectable
+(convert_to_route = "lai"), the equivalent doses are in mg per day of the
+LAI, like the LAI doses that to_cpz() converts after dividing them by the
+injection interval. To get the equivalent dose per injection, multiply by
+the injection interval in days, or by the reference entry's fixed divisor if
+the key has one (12.5 for paliperidone palmitate once monthly in
+leucht2020; see to_cpz()). For example, 20 mg/day of oral olanzapine
+converts to 5.36 mg/day of haloperidol decanoate with gardner2010, which is
+150 mg every 28 days.</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>
