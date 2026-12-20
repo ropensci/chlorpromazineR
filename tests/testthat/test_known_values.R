@@ -133,3 +133,17 @@ test_that("oral dose conversion is accurate with Davis 1974", {
   expect_equal(answers, test$cpz_eq, tolerance = 0.001)
 
 })
+
+test_that("oral dose conversion is accurate with Woods 2003", {
+
+  antipsychotic <- c("Chlorpromazine", "Haloperidol", "Risperidone",
+                     "Olanzapine", "Quetiapine", "Ziprasidone", "Aripiprazole")
+  dose <- c(100, 2, 2, 5, 75, 60, 7.5)
+  oral <- data.frame(antipsychotic, dose, stringsAsFactors = FALSE)
+
+  test <- to_cpz(oral, ap_label = "antipsychotic", dose_label = "dose",
+                 route = "oral", key = woods2003)
+
+  expect_equal(test$cpz_eq, rep(100, 7))
+
+})

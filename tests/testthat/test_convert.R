@@ -73,7 +73,8 @@ test_that("to_cpz() produces accurate values with mixed example", {
 
   expect_error(to_cpz(example, "antipsychotic", "dose", "mixed",
                  route_label = "route", q_label ="q_label",
-                 key = ggardner2010_withsai))
+                 key = gardner2010_withsai),
+               "q_label column must be numeric")
 
 
 })
