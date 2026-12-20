@@ -515,3 +515,17 @@ test_that("LAI injection intervals are checked", {
   # q_label = 1: doses already divided, nothing to check
   expect_silent(to_cpz(lai(NA), "ap", "dose", "lai", q_label = 1))
 })
+
+test_that("to_ap() gives mg per day for an LAI reference antipsychotic", {
+
+  olz <- data.frame(ap = "olanzapine", dose = 20, stringsAsFactors = FALSE)
+
+  # 150 mg haloperidol decanoate every 28 days = 20 mg oral olanzapine
+  out <- to_ap(olz, "haloperidol decanoate", "lai", "ap", "dose")
+  expect_equal(out$ap_eq * 28, 150)
+
+  # paliperidone palmitate once monthly in leucht2020: multiply by 12.5
+  out <- to_ap(olz, "paliperidone palmitate once monthly", "lai", "ap",
+               "dose", key = leucht2020)
+  expect_equal(out$ap_eq * 12.5, 20 * 0.6326697 * 12.5)
+})
