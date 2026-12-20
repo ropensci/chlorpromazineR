@@ -24,7 +24,9 @@ to_cpz(
 \item{dose_label}{column in x that stores dose (numeric; negative or
 infinite doses give an error, and missing doses give NA results)}
 
-\item{route}{options include "oral", "sai", "lai" or "mixed"}
+\item{route}{options include "oral", "sai", "lai" or "mixed". All
+doses are treated as this route unless it is "mixed", so data with
+more than one route must use "mixed" (see Details)}
 
 \item{key}{source of the conversion factors--defaults to Gardner et al. 2010}
 
@@ -70,6 +72,17 @@ palmitate once monthly doses are divided by 12.5 (see help(leucht2020)).
 With q_label = 1, no division is done for any LAI dose, so those doses must
 already have been divided (by 12.5 for paliperidone palmitate once monthly
 with leucht2020).
+
+Unless route is "mixed", every dose is treated as that route (by default
+"oral"), and no route column is read. If the data includes injectable doses,
+use route = "mixed" with route_label (or route = "sai" or "lai" if all doses
+are of that route). With keys that use the same generic names for every
+route, such as leucht2016, leucht2020 and keys made with trim_key(), an
+injectable dose converted with route = "oral" is matched to the oral entry
+and gives a wrong result without an error (e.g. risperidone LAI 25 mg every
+2 weeks would be converted as 25 mg/day of oral risperidone). With
+gardner2010, whose SAI and LAI names include the formulation (e.g.
+"haloperidol decanoate"), such doses usually give an error instead.
 
 Injection intervals must be positive numbers of days: other values give an
 error. A missing interval gives an NA result with a warning, and an interval

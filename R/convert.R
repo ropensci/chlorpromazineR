@@ -26,6 +26,17 @@
 #' already have been divided (by 12.5 for paliperidone palmitate once monthly
 #' with leucht2020).
 #'
+#' Unless route is "mixed", every dose is treated as that route (by default
+#' "oral"), and no route column is read. If the data includes injectable doses,
+#' use route = "mixed" with route_label (or route = "sai" or "lai" if all doses
+#' are of that route). With keys that use the same generic names for every
+#' route, such as leucht2016, leucht2020 and keys made with trim_key(), an
+#' injectable dose converted with route = "oral" is matched to the oral entry
+#' and gives a wrong result without an error (e.g. risperidone LAI 25 mg every
+#' 2 weeks would be converted as 25 mg/day of oral risperidone). With
+#' gardner2010, whose SAI and LAI names include the formulation (e.g.
+#' "haloperidol decanoate"), such doses usually give an error instead.
+#'
 #' Injection intervals must be positive numbers of days: other values give an
 #' error. A missing interval gives an NA result with a warning, and an interval
 #' under 7 days gives a warning, since it is likely to be in weeks or months
@@ -36,7 +47,9 @@
 #' @param ap_label column in x that stores antipsychotic name
 #' @param dose_label column in x that stores dose (numeric; negative or
 #' infinite doses give an error, and missing doses give NA results)
-#' @param route options include "oral", "sai", "lai" or "mixed"
+#' @param route options include "oral", "sai", "lai" or "mixed". All
+#' doses are treated as this route unless it is "mixed", so data with
+#' more than one route must use "mixed" (see Details)
 #' @param key source of the conversion factors--defaults to Gardner et al. 2010
 #' @param eq_label the name of the column to be created, to save the 
 #' calculated CPZ-equivalent dose 
@@ -243,6 +256,10 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
 #' arbitrary antipsychotic specified as a string to convert_to_ap. Conversion
 #' factors are specified in the key.
 #'
+#' As in to_cpz(), every dose is treated as the given route unless route is
+#' "mixed", so data that includes injectable doses must use route = "mixed"
+#' (see Details of to_cpz()).
+#'
 #' When the reference antipsychotic is a long-acting injectable
 #' (convert_to_route = "lai"), the equivalent doses are in mg per day of the
 #' LAI, like the LAI doses that to_cpz() converts after dividing them by the
@@ -261,7 +278,9 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
 #' @param ap_label column in x that stores antipsychotic name
 #' @param dose_label column in x that stores dose (numeric; negative or
 #' infinite doses give an error, and missing doses give NA results)
-#' @param route options include "oral", "sai", "lai" or "mixed"
+#' @param route options include "oral", "sai", "lai" or "mixed". All
+#' doses are treated as this route unless it is "mixed", so data with
+#' more than one route must use "mixed" (see Details)
 #' @param key source of the conversion factors--defaults to Gardner et al. 2010
 #' @param cpz_eq_label the name of the column to be created, to save the
 #' calculated CPZ-equivalent dose

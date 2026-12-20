@@ -498,7 +498,15 @@ in the column labeled <code>cpz_eq</code>.</p>
 <p>The default key from the study by Gardner et al. included dosing
 equivalents for oral medications, short acting injectables and
 long-acting injectables. If the original data includes more than one of
-these routes, the <code>route</code> argument can be set to “mixed”.</p>
+these routes, the <code>route</code> argument must be set to
+“mixed”.</p>
+<p>Otherwise every dose is treated as the route given in
+<code>route</code> (by default “oral”). With keys that use the same
+generic names for every route, such as <code>leucht2016</code>,
+<code>leucht2020</code> and keys made with <code>trim_key()</code>, an
+injectable dose converted as oral is matched to the oral entry and gives
+a wrong result without an error: for example, risperidone LAI 25 mg
+every 2 weeks would be converted as 25 mg/day of oral risperidone.</p>
 <p>In this case, more information is required to calculate the
 equivalent doses. Specifically, a variable to indicate the route
 (“oral”, “sai”, or “lai”) is required, and if long-acting injectables

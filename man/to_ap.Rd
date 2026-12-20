@@ -32,7 +32,9 @@ to_ap(
 \item{dose_label}{column in x that stores dose (numeric; negative or
 infinite doses give an error, and missing doses give NA results)}
 
-\item{route}{options include "oral", "sai", "lai" or "mixed"}
+\item{route}{options include "oral", "sai", "lai" or "mixed". All
+doses are treated as this route unless it is "mixed", so data with
+more than one route must use "mixed" (see Details)}
 
 \item{key}{source of the conversion factors--defaults to Gardner et al. 2010}
 
@@ -65,6 +67,10 @@ arbitrary antipsychotic specified as a string to convert_to_ap. Conversion
 factors are specified in the key.
 }
 \details{
+As in to_cpz(), every dose is treated as the given route unless route is
+"mixed", so data that includes injectable doses must use route = "mixed"
+(see Details of to_cpz()).
+
 When the reference antipsychotic is a long-acting injectable
 (convert_to_route = "lai"), the equivalent doses are in mg per day of the
 LAI, like the LAI doses that to_cpz() converts after dividing them by the
