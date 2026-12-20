@@ -36,6 +36,21 @@ The paper found that these equivalents differ from those for schizophrenia,
 so this key is meant for acute mania, and should not be used for
 schizophrenia or for maintenance treatment.
 
+Other limits of the source data, from the paper:
+\itemize{
+  \item The trials were of antipsychotic monotherapy, so the equivalents do
+  not apply to an antipsychotic combined with a mood stabiliser such as
+  lithium or valproate.
+  \item Dose-response is not linear, and the weighted mean olanzapine dose
+  was 14.90 mg/day, so conversions are most applicable near that dose.
+  \item The certainty of evidence was rated moderate, except for
+  haloperidol and brexpiprazole (low). Paliperidone is from a single trial,
+  and brexpiprazole from 2.
+  \item Participants were adults with bipolar I disorder in an acute manic
+  or mixed episode. Trials in children, adolescents, older adults and
+  treatment-resistant patients were excluded.
+}
+
 This reference does not include chlorpromazine, so, as for leucht2020, the
 conversion is assumed to be chlorpromazine = olanzapine * 30 (the ratio of
 the oral DDDs in leucht2016, 300 / 10, which is also the ratio in
