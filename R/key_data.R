@@ -88,8 +88,27 @@
 #' spreadsheet by Leucht et al. (dose-response meta-analysis column, version of
 #' January 2021), available from
 #' <https://psychiatrie.mri.tum.de/en/Research-and-teaching/ebmpp/Tools>,
-#' except amisulpride, which is not in that column and is the value rounded to
-#' 2 decimal places.
+#' except amisulpride, which is not in that column and is calculated from the
+#' 95% effective doses in Table 1 of the paper (536.94 / 15.17). They agree
+#' with the values in Table 1. The amisulpride and olanzapine values are those
+#' for patients with predominant positive symptoms; the paper's separate values
+#' for predominant negative symptoms are not included.
+#'
+#' Long-acting injectable (LAI) doses are divided by the injection interval in
+#' days, as in the paper, except for paliperidone palmitate once monthly
+#' (Invega Sustenna, Xeplion), for which the paper and the spreadsheet divide
+#' the dose by 12.5, whatever the injection interval, following Gopal et al.
+#' (2010) <https://doi.org/10.1185/03007990903482772>. to_cpz() and to_ap() do
+#' this using the key's "lai_divisor" attribute (so the q_label column is not
+#' used for these doses). This entry applies only to the once-monthly
+#' formulation, whose doses should be given in mg of paliperidone (mg eq., e.g.
+#' 150 mg, which is 234 mg of paliperidone palmitate), as in the trials the
+#' paper used. Paliperidone palmitate every 3 or 6 months is not in the key.
+#'
+#' The other LAI entries are aripiprazole lauroxil (every 4 weeks, dose in mg
+#' of aripiprazole lauroxil), olanzapine pamoate (every 2 weeks) and
+#' risperidone microspheres (Risperdal Consta, every 2 weeks), as in the
+#' trials the paper used.
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -200,5 +219,12 @@
 #   g_lai <- as.list((1 / ((g[g[,"route"]=="LAI",]$OLZ1mgeq))) * 30)
 #   names(g_lai) <- tolower(g[g[,"route"]=="LAI",]$drug)
 #
-#   return(list(oral=g_oral, sai=list(), lai=g_lai))
+#   key <- list(oral=g_oral, sai=list(), lai=g_lai)
+#
+#   # LAI doses divided by a fixed number instead of the injection interval
+#   # (paliperidone palmitate once monthly: 12.5, Gopal et al. 2010)
+#   d <- g[g[,"route"]=="LAI" & !is.na(g$divisor),]
+#   attr(key, "lai_divisor") <- setNames(as.list(d$divisor), tolower(d$drug))
+#
+#   return(key)
 # }

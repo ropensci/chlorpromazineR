@@ -175,3 +175,14 @@ test_that("check_key() accepts empty keys and rejects unnamed ones", {
                                          key = empty, ap_label = "ap",
                                          route = "oral")), 1)
 })
+
+test_that("check_key() validates the lai_divisor attribute", {
+  expect_true(check_key(leucht2020))
+  k <- leucht2020
+  attr(k, "lai_divisor") <- list("not a drug" = 12.5)
+  expect_error(check_key(k), "lai_divisor")
+  attr(k, "lai_divisor") <- list("paliperidone palmitate once monthly" = 0)
+  expect_error(check_key(k), "lai_divisor")
+  attr(k, "lai_divisor") <- list("paliperidone palmitate once monthly" = "12.5")
+  expect_error(check_key(k), "lai_divisor")
+})

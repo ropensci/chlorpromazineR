@@ -17,6 +17,11 @@ chlorpromazineR uses conversion factors stored in a named list of 3 named
 lists. This verifies that the key is in a usable format, which can be helpful
 when creating custom keys or modifying included keys.
 }
+\details{
+A key may also have a "lai_divisor" attribute: a list of positive numbers
+named after entries in its lai list, whose doses to_cpz() divides by that
+number instead of the injection interval (see help(leucht2020)).
+}
 \examples{
 check_key(gardner2010)
 }

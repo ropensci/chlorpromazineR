@@ -48,7 +48,8 @@ stores the route information}
 
 \item{q_label}{if long-acting injectable doses are included, provide the
 column that stores the injection frequency (days), or only if the doses have
-already been divided, set q_label = 1.}
+already been divided, set q_label = 1. As in to_cpz(), LAI entries with a
+fixed divisor (see Details of to_cpz()) are divided by it instead.}
 }
 \value{
 data.frame with new variables storing conversion factor and

@@ -142,7 +142,8 @@ test_that("to_cpz() produces accurate values with mixed example with
   expect_equal(answers[11:15] * 2, test_strong_lai$cpz_eq)
 
   example_lai2 <- data.frame(ID = c(1,2,3,4),
-                             ap = c("aripiprazole lauroxil", "paliperidone",
+                             ap = c("aripiprazole lauroxil",
+                                    "paliperidone palmitate once monthly",
                                     "risperidone", "olanzapine"),
                              dose = c(441, 25, 2, 210),
                              route = c("lai", "lai", "lai", "lai"),

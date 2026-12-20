@@ -38,7 +38,8 @@ stores the route information}
 
 \item{q_label}{if long-acting injectable doses are included, provide the 
 column that stores the injection frequency (days), or only if the doses have
-already been divided, set q_label = 1.}
+already been divided, set q_label = 1. See Details for LAI entries with a
+fixed divisor.}
 }
 \value{
 data.frame with new variables storing conversion factor and 
@@ -59,6 +60,15 @@ flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine).
 
 If the key has a "sai_warning" attribute, as gardner2010_withsai does, it is
 given as a warning whenever SAI doses are converted.
+
+LAI doses are divided by the injection interval in days (from the q_label
+column) to give a daily dose, except for key entries listed in the key's
+"lai_divisor" attribute, whose doses are divided by the fixed number given
+there instead, whatever the injection interval. In leucht2020, paliperidone
+palmitate once monthly doses are divided by 12.5 (see help(leucht2020)).
+With q_label = 1, no division is done for any LAI dose, so those doses must
+already have been divided (by 12.5 for paliperidone palmitate once monthly
+with leucht2020).
 }
 \examples{
 participant_ID <- c("P01", "P02", "P03", "P04")

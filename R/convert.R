@@ -16,6 +16,15 @@
 #'
 #' If the key has a "sai_warning" attribute, as gardner2010_withsai does, it is
 #' given as a warning whenever SAI doses are converted.
+#'
+#' LAI doses are divided by the injection interval in days (from the q_label
+#' column) to give a daily dose, except for key entries listed in the key's
+#' "lai_divisor" attribute, whose doses are divided by the fixed number given
+#' there instead, whatever the injection interval. In leucht2020, paliperidone
+#' palmitate once monthly doses are divided by 12.5 (see help(leucht2020)).
+#' With q_label = 1, no division is done for any LAI dose, so those doses must
+#' already have been divided (by 12.5 for paliperidone palmitate once monthly
+#' with leucht2020).
 #' 
 #' @export
 #' @param input_data data.frame with antipsychotic name and dose data
@@ -31,7 +40,8 @@
 #' stores the route information
 #' @param q_label if long-acting injectable doses are included, provide the 
 #' column that stores the injection frequency (days), or only if the doses have
-#' already been divided, set q_label = 1.
+#' already been divided, set q_label = 1. See Details for LAI entries with a
+#' fixed divisor.
 #' @return data.frame with new variables storing conversion factor and 
 #' CPZ-equivalent doses
 #' @family conversion functions
@@ -83,7 +93,8 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
       }
       if (q_label != 1) {
         check_q_column(x, q_label)
-        x[, eq_label] <- x[, eq_label] / x[, q_label]
+        x[, eq_label] <- x[, eq_label] /
+          lai_divisor(x[, ap_label], key, x[, q_label])
       }
     }
                                                                    
@@ -114,7 +125,8 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
                           factor_label=factor_label, eq_label=eq_label)
 
     if (divide_by_q && any(lai)) {
-      x[lai, eq_label] <- x[lai, eq_label] / x[lai, q_label]
+      x[lai, eq_label] <- x[lai, eq_label] /
+        lai_divisor(x[lai, ap_label], key, x[lai, q_label])
     }
   }
   
@@ -232,7 +244,8 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
 #' stores the route information
 #' @param q_label if long-acting injectable doses are included, provide the
 #' column that stores the injection frequency (days), or only if the doses have
-#' already been divided, set q_label = 1.
+#' already been divided, set q_label = 1. As in to_cpz(), LAI entries with a
+#' fixed divisor (see Details of to_cpz()) are divided by it instead.
 #' @return data.frame with new variables storing conversion factor and
 #' CPZ-equivalent doses
 #' @family conversion functions
@@ -367,10 +380,27 @@ check_q_column <- function(x, q_label, numeric = TRUE) {
     stop("q_label must be the name of the column in x with the LAI injection ",
          "frequency (days), or 1 if LAI doses are already divided by it.")
   }
-  if (numeric && !is.numeric(x[, q_label])) {
+  # (an all-missing column is allowed: LAI doses with a fixed divisor, see
+  # lai_divisor(), need no interval)
+  if (numeric && !is.numeric(x[, q_label]) && !all(is.na(x[, q_label]))) {
     stop("The q_label column must be numeric (LAI injection frequency in ",
          "days).")
   }
+}
+
+# Divisor giving the daily dose for each LAI dose: the injection interval q,
+# except for key entries with a fixed divisor in the key's "lai_divisor"
+# attribute (a named list, e.g. 12.5 for paliperidone palmitate once monthly in
+# leucht2020), which is used whatever the interval.
+#' @noRd
+lai_divisor <- function(ap, key, q) {
+  fixed <- attr(key, "lai_divisor")
+  q <- as.numeric(q)
+  if (length(fixed) > 0 && length(ap) > 0) {
+    i <- match(names(key$lai)[match_key(ap, key$lai)], names(fixed))
+    q[!is.na(i)] <- unlist(fixed, use.names = FALSE)[i[!is.na(i)]]
+  }
+  q
 }
 
 #' @noRd

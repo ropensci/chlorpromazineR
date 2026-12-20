@@ -6,6 +6,10 @@
 #' chlorpromazineR uses conversion factors stored in a named list of 3 named
 #' lists. This verifies that the key is in a usable format, which can be helpful
 #' when creating custom keys or modifying included keys.
+#'
+#' A key may also have a "lai_divisor" attribute: a list of positive numbers
+#' named after entries in its lai list, whose doses to_cpz() divides by that
+#' number instead of the injection interval (see help(leucht2020)).
 #' 
 #' @export
 #' @param key the key to check
@@ -29,6 +33,18 @@ check_key <- function(key) {
   values <- unlist(key)
   if (!is.null(values) && !is.numeric(values)) {
     stop("Each key list should have numeric data.")
+  }
+
+  # optional fixed divisors for LAI doses (see to_cpz())
+  divisor <- attr(key, "lai_divisor")
+  if (!is.null(divisor)) {
+    d <- unlist(divisor)
+    if (!is.list(divisor) || length(d) != length(divisor) ||
+        !is.numeric(d) || any(!is.finite(d) | d <= 0) ||
+        !all(names(divisor) %in% names(key$lai))) {
+      stop("The lai_divisor attribute should be a list of positive numbers ",
+           "named after entries in the key's lai list.")
+    }
   }
   
   return(TRUE)
@@ -61,6 +77,10 @@ trim_key <- function(key) {
   names(key$oral) <- sub("([A-Za-z]+).*", "\\1", names(key$oral))
   names(key$sai) <- sub("([A-Za-z]+).*", "\\1", names(key$sai))
   names(key$lai) <- sub("([A-Za-z]+).*", "\\1", names(key$lai))
+  if (!is.null(attr(key, "lai_divisor"))) {
+    names(attr(key, "lai_divisor")) <- sub("([A-Za-z]+).*", "\\1",
+                                           names(attr(key, "lai_divisor")))
+  }
   
   if (!check_key(key)) stop("Output key did not validate.")
 
@@ -113,6 +133,14 @@ add_key <- function(base, added, trim, verbose = TRUE) {
   # the added key
   if (is.null(attr(merged, "sai_warning")) && length(sai_add) > 0) {
     attr(merged, "sai_warning") <- attr(added, "sai_warning")
+  }
+
+  # keep fixed LAI divisors (see to_cpz()) of LAI entries from the added key
+  added_divisor <- attr(added, "lai_divisor")
+  added_divisor <- added_divisor[names(added_divisor) %in% names(lai_add)]
+  if (length(added_divisor) > 0) {
+    attr(merged, "lai_divisor") <- c(attr(merged, "lai_divisor"),
+                                     added_divisor)
   }
   
   if (!check_key(merged)) stop("Output key did not validate.")   

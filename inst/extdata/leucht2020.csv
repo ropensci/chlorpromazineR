@@ -1,19 +1,19 @@
-route,drug,OLZ1mgeq,days
-oral,amisulpride,35.39,
-oral,aripiprazole,0.758075148319051,
-LAI,aripiprazole lauroxil,1.08915622940013,28
-oral,asenapine,0.98681608437706,
-oral,brexpiprazole,0.2217115,
-oral,cariprazine,0.502966381015161,
-oral,haloperidol,0.417270929466051,
-oral,iloperidone,1.32696110744891,
-oral,lurasidone,9.69215557020435,
-oral,olanzapine,1,
-LAI,olanzapine,1.30511347584518,14
-oral,paliperidone,0.880026367831246,
-LAI,paliperidone,0.6326697,28
-oral,quetiapine,31.7785102175346,
-oral,risperidone,0.412656558998022,
-LAI,risperidone,0.172144269705245,14
-oral,sertindole,1.48516809492419,
-oral,ziprasidone,12.2867501647989,
+route,drug,OLZ1mgeq,days,divisor
+oral,amisulpride,35.39485827290706,,
+oral,aripiprazole,0.758075148319051,,
+LAI,aripiprazole lauroxil,1.08915622940013,28,
+oral,asenapine,0.98681608437706,,
+oral,brexpiprazole,0.2217115,,
+oral,cariprazine,0.502966381015161,,
+oral,haloperidol,0.417270929466051,,
+oral,iloperidone,1.32696110744891,,
+oral,lurasidone,9.69215557020435,,
+oral,olanzapine,1,,
+LAI,olanzapine,1.30511347584518,14,
+oral,paliperidone,0.880026367831246,,
+LAI,paliperidone palmitate once monthly,0.6326697,28,12.5
+oral,quetiapine,31.7785102175346,,
+oral,risperidone,0.412656558998022,,
+LAI,risperidone,0.172144269705245,14,
+oral,sertindole,1.48516809492419,,
+oral,ziprasidone,12.2867501647989,,
