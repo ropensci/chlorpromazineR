@@ -50,6 +50,8 @@ With `route = "mixed"`, `to_cpz()` and `to_ap()` no longer fail when the route c
 
 With `route = "mixed"`, `check_ap()` now counts and lists the rows whose route is not "oral", "sai" or "lai" (including missing or blank routes). Previously it ignored them and could report that nothing was missing, although `to_cpz()` would then stop. `to_cpz()` and `to_ap()` now name these rows in their error, and check routes before looking up antipsychotics in the key.
 
+`to_cpz()` and `to_ap()` now stop with an error naming the rows when a dose is negative or infinite. Previously these gave negative or infinite equivalent doses. Missing doses still give NA results, and zero doses give zero.
+
 The `woods2003` key misspelled chlorpromazine as "chlopromazine", so chlorpromazine doses could not be converted with it. The name is now "chlorpromazine".
 
 The `gardner2010` and `gardner2010_withsai` keys misspelled chlorprothixene as "clorprothixene". The name is now "chlorprothixene"; the old spelling is still accepted (see below).

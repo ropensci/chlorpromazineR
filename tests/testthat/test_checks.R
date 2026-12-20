@@ -250,3 +250,15 @@ test_that("rows with an unrecognised route are named", {
   expect_equal(check_ap(d[1, ], ap_label = "ap", route = "mixed",
                         route_label = "route"), 0)
 })
+
+test_that("negative or infinite doses give an error", {
+
+  d <- data.frame(ap = "olanzapine", dose = c(10, -10, NA, 0, Inf),
+                  stringsAsFactors = FALSE)
+  expect_error(to_cpz(d, "ap", "dose"), "negative or infinite.*row\\(s\\): 2, 5")
+  expect_error(to_ap(d, ap_label = "ap", dose_label = "dose"),
+               "row\\(s\\): 2, 5")
+
+  # missing and zero doses are allowed
+  expect_equal(to_cpz(d[c(1, 3, 4), ], "ap", "dose")$cpz_eq, c(300, NA, 0))
+})

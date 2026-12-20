@@ -34,7 +34,8 @@
 #' @export
 #' @param input_data data.frame with antipsychotic name and dose data
 #' @param ap_label column in x that stores antipsychotic name
-#' @param dose_label column in x that stores dose
+#' @param dose_label column in x that stores dose (numeric; negative or
+#' infinite doses give an error, and missing doses give NA results)
 #' @param route options include "oral", "sai", "lai" or "mixed"
 #' @param key source of the conversion factors--defaults to Gardner et al. 2010
 #' @param eq_label the name of the column to be created, to save the 
@@ -258,7 +259,8 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
 #' @param convert_to_route the route of the desired reference antipsychotic
 #' ("oral", "sai" or "lai"; for "lai" the result is in mg per day, see Details)
 #' @param ap_label column in x that stores antipsychotic name
-#' @param dose_label column in x that stores dose
+#' @param dose_label column in x that stores dose (numeric; negative or
+#' infinite doses give an error, and missing doses give NA results)
 #' @param route options include "oral", "sai", "lai" or "mixed"
 #' @param key source of the conversion factors--defaults to Gardner et al. 2010
 #' @param cpz_eq_label the name of the column to be created, to save the
@@ -334,6 +336,14 @@ check_params <- function(x, ap_label, dose_label, route, eq_label,
   
   if (!is.numeric(x[, dose_label])) {
     stop("The dose_label column must be numeric.")
+  }
+
+  # missing doses are allowed (their results are NA)
+  dose <- x[, dose_label]
+  bad_dose <- which(!is.na(dose) & (dose < 0 | !is.finite(dose)))
+  if (length(bad_dose) > 0) {
+    stop("Doses must not be negative or infinite. Not valid in row(s): ",
+         show_rows(bad_dose))
   }
   
   if ((length(route) != 1) | !(route %in% c("oral", "sai", "lai", "mixed"))) {

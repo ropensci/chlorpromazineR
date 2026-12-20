@@ -29,7 +29,8 @@ to_ap(
 
 \item{ap_label}{column in x that stores antipsychotic name}
 
-\item{dose_label}{column in x that stores dose}
+\item{dose_label}{column in x that stores dose (numeric; negative or
+infinite doses give an error, and missing doses give NA results)}
 
 \item{route}{options include "oral", "sai", "lai" or "mixed"}
 
