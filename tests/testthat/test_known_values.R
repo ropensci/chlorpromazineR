@@ -32,7 +32,10 @@ test_that("oral dose conversion is accurate with Gardner 2010", {
                4)
 
   # excluding oxypertine as there appears to be an error in the spreadsheet
-  # vs. the Gardner paper
+  # vs. the Gardner paper (it gives 24 mg, apparently from the paper's
+  # misprinted ratio versus olanzapine of 0.83 instead of 0.083; the paper's
+  # median of 240 mg is tested in "to_cpz() reproduces the Gardner et al. 2010
+  # tables")
 
   test <- to_ap(oral, ap_label = "antipsychotic", dose_label = "dose",
                 route = "oral", key = gardner2010, convert_to_ap="olanzapine")
@@ -269,4 +272,98 @@ test_that("paliperidone palmitate once monthly is divided by 12.5", {
   expect_equal(to_cpz(data.frame(ap = "paliperidone", dose = 150, q = 28),
                       "ap", "dose", "lai", key = merged,
                       q_label = "q")$cpz_eq, 150 / 28 * 300 / 2.5)
+})
+
+test_that("to_cpz() reproduces the Gardner et al. 2010 tables", {
+
+  # Gardner et al. 2010, Am J Psychiatry 167(6):686-693, with names as printed
+
+  # Table 1: oral doses clinically equivalent to 20 mg/day olanzapine, and the
+  # ratio versus chlorpromazine (mg chlorpromazine per mg). (The ratio versus
+  # olanzapine for oxypertine is misprinted as 0.83 instead of 0.083; its
+  # median and ratio versus chlorpromazine agree.)
+  oral <- data.frame(
+    ap = c("Amisulpride", "Aripiprazole", "Benperidol", "Chlorpromazine",
+           "Clopenthixol", "Clorprothixene", "Clotiapine", "Clozapine",
+           "Droperidol", "Flupenthixol", "Fluphenazine", "Haloperidol",
+           "Levomepromazine", "Loxapine", "Mesoridazine", "Methotrimeprazine",
+           "Molindone", "Olanzapine", "Oxypertine", "Paliperidone",
+           "Pericyazine", "Perphenazine", "Pimozide", "Prochlorperazine",
+           "Quetiapine", "Remoxipride", "Risperidone", "Sertindole",
+           "Sulpiride", "Thioridazine", "Thiothixene", "Trifluoperazine",
+           "Trifluperidol", "Triflupromazine", "Ziprasidone", "Zotepine",
+           "Zuclopenthixol"),
+    dose = c(700, 30, 5, 600, 60, 500, 100, 400, 10, 10, 12, 10, 400, 60, 300,
+             300, 100, 20, 240, 9, 50, 30, 8, 88, 750, 212, 6, 20, 800, 500,
+             30, 20, 2, 100, 160, 300, 50),
+    vs_cpz = c(0.86, 20.0, 120, 1.00, 10.0, 1.20, 6.00, 1.50, 60.0, 60.0, 50.0,
+               60.0, 1.50, 10.0, 2.00, 2.00, 6.00, 30.0, 2.50, 66.7, 12.0, 20.0,
+               75.0, 6.86, 0.80, 2.82, 100, 30.0, 0.75, 1.20, 20.0, 30.0, 300,
+               6.00, 3.75, 2.00, 12.0),
+    stringsAsFactors = FALSE)
+
+  expect_equal(sort(standard_spelling(tolower(oral$ap))),
+               sort(standard_spelling(names(gardner2010$oral))))
+  expect_equal(to_cpz(oral, "ap", "dose")$cpz_eq, rep(600, nrow(oral)))
+  expect_equal(to_ap(oral, "olanzapine", "oral", "ap", "dose")$ap_eq,
+               rep(20, nrow(oral)))
+  one_mg <- transform(oral, dose = 1)
+  expect_equal(to_cpz(one_mg, "ap", "dose")$cpz_eq, oral$vs_cpz,
+               tolerance = 0.01)
+
+  # Table 2: SAI doses clinically equivalent to 5 mg IM haloperidol (only in
+  # gardner2010_withsai, which assumes SAI chlorpromazine is 3 times as potent
+  # as oral, so each is 300 mg oral chlorpromazine)
+  sai <- data.frame(
+    ap = c("Chlorpromazine HCl", "Clotiapine injectable", "Fluphenazine HCl",
+           "Haloperidol lactate", "Loxapine HCl", "Mesoridazine besylate",
+           "Olanzapine tartrate", "Perphenazine USP",
+           "Prochlorperazine mesylate", "Promazine HCl", "Trifluoperazine HCl",
+           "Triflupromazine HCl", "Ziprasidone mesylate",
+           "Zuclopenthixol acetate"),
+    dose = c(100, 40, 5, 5, 25, 100, 10, 10, 22, 100, 5, 60, 20, 50),
+    stringsAsFactors = FALSE)
+
+  expect_equal(sort(tolower(sai$ap)), sort(names(gardner2010_withsai$sai)))
+  out <- suppressWarnings(to_ap(sai, "haloperidol lactate", "sai", "ap",
+                                "dose", route = "sai",
+                                key = gardner2010_withsai))
+  expect_equal(out$ap_eq, rep(5, nrow(sai)))
+  expect_equal(out$cpz_eq, rep(300, nrow(sai)))
+  expect_error(suppressMessages(to_cpz(sai, "ap", "dose", "sai")),
+               "not in the key")
+
+  # Table 3: LAI doses (mg per injection) at the median interval (days),
+  # clinically equivalent to 20 mg/day oral olanzapine
+  lai <- data.frame(
+    ap = c("Clopenthixol decanoate", "Flupenthixol decanoate",
+           "Fluphenazine decanoate", "Fluphenazine enanthate", "Fluspirilene",
+           "Haloperidol decanoate", "Perphenazine enanthate",
+           "Pipotiazine palmitate", "Risperidone microspheres",
+           "Zuclopenthixol decanoate"),
+    dose = c(300, 40, 25, 25, 6, 150, 100, 100, 50, 200),
+    q = c(14, 14, 14, 14, 7, 28, 14, 28, 14, 14),
+    stringsAsFactors = FALSE)
+
+  expect_equal(sort(tolower(lai$ap)), sort(names(gardner2010$lai)))
+  out <- to_ap(lai, "olanzapine", "oral", "ap", "dose", route = "lai",
+               q_label = "q")
+  expect_equal(out$ap_eq, rep(20, nrow(lai)))
+  expect_equal(out$cpz_eq, rep(600, nrow(lai)))
+  # equivalent to 150 mg haloperidol decanoate every 28 days
+  expect_equal(to_ap(lai, "haloperidol decanoate", "lai", "ap", "dose",
+                     route = "lai", q_label = "q")$ap_eq * 28,
+               rep(150, nrow(lai)))
+
+  # all three tables in one data.frame
+  mixed <- rbind(data.frame(ap = oral$ap, dose = oral$dose, route = "oral",
+                            q = NA),
+                 data.frame(ap = sai$ap, dose = sai$dose, route = "sai",
+                            q = NA),
+                 data.frame(ap = lai$ap, dose = lai$dose, route = "lai",
+                            q = lai$q))
+  out <- suppressWarnings(to_cpz(mixed, "ap", "dose", "mixed",
+                                 key = gardner2010_withsai,
+                                 route_label = "route", q_label = "q"))
+  expect_equal(out$cpz_eq, ifelse(mixed$route == "sai", 300, 600))
 })
