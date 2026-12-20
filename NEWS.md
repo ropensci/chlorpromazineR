@@ -46,6 +46,8 @@ With `route = "mixed"`, `to_cpz()` and `to_ap()` no longer fail when the route c
 
 `check_key()`, which `to_cpz()`, `to_ap()`, `check_ap()`, `trim_key()` and `add_key()` use, now checks that each entry of a key is a single positive number named after its antipsychotic, and that a name repeated in a list (e.g. after `trim_key()`) has the same factor each time. Previously a custom key with an entry of more than one value was accepted and shifted the conversion factors of the entries after it, giving wrong results without an error; missing, zero, negative or infinite factors, unnamed entries and conflicting duplicates were also accepted.
 
+`to_cpz()` and `to_ap()` now check the LAI injection intervals (`q_label` column) that doses are divided by. Zero, negative or infinite intervals now give an error (previously they gave infinite or negative results), a missing interval gives a warning naming the rows (their results are NA, as before), and intervals under 7 days give a warning, since they are likely to be in weeks or months rather than days (e.g. 4 for every 4 weeks would give results 7 times too high).
+
 The `woods2003` key misspelled chlorpromazine as "chlopromazine", so chlorpromazine doses could not be converted with it. The name is now "chlorpromazine".
 
 The `gardner2010` and `gardner2010_withsai` keys misspelled chlorprothixene as "clorprothixene". The name is now "chlorprothixene"; the old spelling is still accepted (see below).

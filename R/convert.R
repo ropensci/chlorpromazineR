@@ -25,6 +25,11 @@
 #' With q_label = 1, no division is done for any LAI dose, so those doses must
 #' already have been divided (by 12.5 for paliperidone palmitate once monthly
 #' with leucht2020).
+#'
+#' Injection intervals must be positive numbers of days: other values give an
+#' error. A missing interval gives an NA result with a warning, and an interval
+#' under 7 days gives a warning, since it is likely to be in weeks or months
+#' rather than days.
 #' 
 #' @export
 #' @param input_data data.frame with antipsychotic name and dose data
@@ -94,7 +99,7 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
       if (q_label != 1) {
         check_q_column(x, q_label)
         x[, eq_label] <- x[, eq_label] /
-          lai_divisor(x[, ap_label], key, x[, q_label])
+          lai_divisor(x[, ap_label], key, x[, q_label], seq_len(nrow(x)))
       }
     }
                                                                    
@@ -126,7 +131,7 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
 
     if (divide_by_q && any(lai)) {
       x[lai, eq_label] <- x[lai, eq_label] /
-        lai_divisor(x[lai, ap_label], key, x[lai, q_label])
+        lai_divisor(x[lai, ap_label], key, x[lai, q_label], which(lai))
     }
   }
   
@@ -393,14 +398,50 @@ check_q_column <- function(x, q_label, numeric = TRUE) {
 # attribute (a named list, e.g. 12.5 for paliperidone palmitate once monthly in
 # leucht2020), which is used whatever the interval.
 #' @noRd
-lai_divisor <- function(ap, key, q) {
+# rows: the row numbers of these doses in the data, for messages.
+lai_divisor <- function(ap, key, q, rows) {
   fixed <- attr(key, "lai_divisor")
   q <- as.numeric(q)
+  i <- rep(NA_integer_, length(q))
   if (length(fixed) > 0 && length(ap) > 0) {
     i <- match(names(key$lai)[match_key(ap, key$lai)], names(fixed))
-    q[!is.na(i)] <- unlist(fixed, use.names = FALSE)[i[!is.na(i)]]
   }
+  interval <- is.na(i)
+  check_intervals(q[interval], rows[interval])
+  q[!interval] <- unlist(fixed, use.names = FALSE)[i[!interval]]
   q
+}
+
+# Check the injection intervals (days) that LAI doses are divided by: an error
+# for values that cannot be intervals, and warnings for missing values (whose
+# results are NA, as for missing doses) and for values under 7 days, which are
+# likely to be in weeks or months rather than days (the shortest interval in
+# the included keys is 7 days, for fluspirilene).
+#' @noRd
+check_intervals <- function(q, rows) {
+  show <- function(r) {
+    paste0(paste(utils::head(r, 10), collapse = ", "),
+           if (length(r) > 10) ", ..." else "")
+  }
+  bad <- !is.na(q) & (!is.finite(q) | q <= 0)
+  if (any(bad)) {
+    stop("The q_label column must give the LAI injection interval as a ",
+         "positive number of days. Not valid in row(s): ", show(rows[bad]),
+         call. = FALSE)
+  }
+  missing <- is.na(q)
+  if (any(missing)) {
+    warning("The LAI injection interval (q_label column) is missing in ",
+            "row(s) ", show(rows[missing]), ", so their results are NA.",
+            call. = FALSE)
+  }
+  short <- !missing & q < 7
+  if (any(short)) {
+    warning("LAI injection intervals under 7 days in row(s) ",
+            show(rows[short]), ": the q_label column should give the ",
+            "interval in days (e.g. 28 for every 4 weeks), not weeks or ",
+            "months.", call. = FALSE)
+  }
 }
 
 #' @noRd

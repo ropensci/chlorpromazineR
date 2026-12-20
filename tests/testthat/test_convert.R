@@ -136,8 +136,13 @@ test_that("to_cpz() produces accurate values with mixed example with
                             dose = original_dose[11:15], route = route[11:15],
                             q = faster_q, stringsAsFactors = FALSE)
 
-  test_strong_lai <- to_cpz(strong_lai, ap_label="ap", dose_label="dose",
-                     route="lai", q_label = "q", key = gardner2010_withsai)
+  # (fluspirilene's halved interval of 3.5 days is flagged as possibly not in
+  # days)
+  expect_warning(
+    test_strong_lai <- to_cpz(strong_lai, ap_label="ap", dose_label="dose",
+                              route="lai", q_label = "q",
+                              key = gardner2010_withsai),
+    "under 7 days in row\\(s\\) 5")
 
   expect_equal(answers[11:15] * 2, test_strong_lai$cpz_eq)
 
@@ -465,4 +470,48 @@ test_that("tibbles are accepted and returned as tibbles", {
 
   # a plain data.frame is still returned as a plain data.frame
   expect_false(inherits(out_df, "tbl_df"))
+})
+
+test_that("LAI injection intervals are checked", {
+
+  lai <- function(q) data.frame(ap = "haloperidol decanoate", dose = 150,
+                                q = q, route = "lai",
+                                stringsAsFactors = FALSE)
+  conv <- function(d) to_cpz(d, "ap", "dose", "lai", q_label = "q")
+
+  expect_equal(conv(lai(c(28, 14)))$cpz_eq, c(600, 1200))
+
+  # not valid as intervals
+  expect_error(conv(lai(c(28, 0))), "positive number of days.*row\\(s\\): 2")
+  expect_error(conv(lai(c(-28, 28))), "row\\(s\\): 1")
+  expect_error(conv(lai(Inf)), "positive number of days")
+
+  # missing: NA result, with a warning
+  expect_warning(out <- conv(lai(c(28, NA))), "missing in row\\(s\\) 2")
+  expect_equal(out$cpz_eq, c(600, NA))
+
+  # under 7 days: probably weeks or months
+  expect_warning(out <- conv(lai(c(28, 4))), "under 7 days in row\\(s\\) 2")
+  expect_equal(out$cpz_eq, c(600, 4200))
+  expect_silent(conv(lai(7)))
+
+  # mixed routes: row numbers refer to the data, and only LAI rows divided by
+  # their interval are checked (not oral rows, nor fixed-divisor entries)
+  mixed <- data.frame(ap = c("olanzapine", "risperidone",
+                             "paliperidone palmitate once monthly",
+                             "risperidone"),
+                      dose = c(10, 25, 150, 25),
+                      route = c("oral", "lai", "lai", "lai"),
+                      q = c(NA, 14, NA, NA), stringsAsFactors = FALSE)
+  expect_warning(out <- to_cpz(mixed, "ap", "dose", "mixed", key = leucht2020,
+                               route_label = "route", q_label = "q"),
+                 "missing in row\\(s\\) 4,")
+  expect_false(is.na(out$cpz_eq[3]))
+  mixed$q[2] <- 0
+  expect_error(suppressWarnings(to_cpz(mixed, "ap", "dose", "mixed",
+                                       key = leucht2020, route_label = "route",
+                                       q_label = "q")), "row\\(s\\): 2")
+
+  # q_label = 1: doses already divided, nothing to check
+  expect_silent(to_cpz(lai(NA), "ap", "dose", "lai", q_label = 1))
 })

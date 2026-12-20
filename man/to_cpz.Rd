@@ -69,6 +69,11 @@ palmitate once monthly doses are divided by 12.5 (see help(leucht2020)).
 With q_label = 1, no division is done for any LAI dose, so those doses must
 already have been divided (by 12.5 for paliperidone palmitate once monthly
 with leucht2020).
+
+Injection intervals must be positive numbers of days: other values give an
+error. A missing interval gives an NA result with a warning, and an interval
+under 7 days gives a warning, since it is likely to be in weeks or months
+rather than days.
 }
 \examples{
 participant_ID <- c("P01", "P02", "P03", "P04")
