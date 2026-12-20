@@ -8,13 +8,11 @@
 #' from the following file included with the package:
 #' system.file("extdata", "gardner2010.csv", package="chlorpromazineR").
 #'
-#' The SAI data is not included in this key, because the original study did not
-#' specify a conversion factor from chlorpromazine LAI to oral. The alternative
-#' key gardner2010_withsai can be used, which includes the SAI data, but the
-#' chlorpromazine equivalent doses produced are equivalent to chlorpromazine SAI
-#' not chlorpromazine oral. They could be manually converted (e.g. by
-#' multiplying the SAI doses by 3 per equivalence noted by Davis 1974
-#' <https://doi.org/10.1016/0022-3956(74)90071-5>)
+#' The SAI data is not included in this key, because the original study gave
+#' SAI doses equivalent to SAI chlorpromazine, and did not specify a conversion
+#' factor from SAI to oral chlorpromazine. The alternative key
+#' gardner2010_withsai includes the SAI data, converted to oral chlorpromazine
+#' equivalents using the ratio from Davis 1974 (see help(gardner2010_withsai)).
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -32,8 +30,18 @@
 #' from the following file included with the package:
 #' system.file("extdata", "gardner2010.csv", package="chlorpromazineR").
 #'
-#' The SAI equivalents produced by this key are equivalent to chlorpromazine SAI
-#' not oral. They could be manually converted.
+#' This key is the same as gardner2010 with the addition of SAI data. Gardner et
+#' al. gave SAI doses equivalent to 100 mg SAI chlorpromazine, but no conversion
+#' from SAI to oral chlorpromazine. So that the SAI results are in the same units
+#' as the oral and LAI results (oral chlorpromazine equivalents), SAI
+#' chlorpromazine is assumed to be 3 times as potent as oral chlorpromazine, per
+#' Davis 1974 <https://doi.org/10.1016/0022-3956(74)90071-5>, as in the
+#' davis1974 key: the SAI conversion factor is 300 divided by Gardner's median
+#' dose (e.g. 100 mg SAI chlorpromazine is 300 mg oral chlorpromazine). This
+#' ratio is an assumption that was not part of the Gardner et al. study, so
+#' to_cpz() and to_ap() give a warning pointing to this page whenever SAI doses
+#' are converted with this key (or a key made from it with trim_key() or
+#' add_key()). The warning text is stored in the key's "sai_warning" attribute.
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -41,7 +49,7 @@
 #' names corresponding to the antipsychotic, e.g. `olanzapine`.
 #' @source Gardner, D. M., Murphy, A. L., O’Donnell, H., Centorrino, F., &
 #' Baldessarini, R. J. (2010). International consensus study of antipsychotic
-#' dosing. The American Journal of #' Psychiatry, 167(6), 686–693.
+#' dosing. The American Journal of Psychiatry, 167(6), 686–693.
 #' <https://doi.org/10.1176/appi.ajp.2009.09060802>
 "gardner2010_withsai"
 
@@ -115,11 +123,16 @@
 #                 stringsAsFactors = FALSE)
 #   g_oral <- as.list(600 / g[g[,"route"]=="oral",]$median)
 #   names(g_oral) <- tolower(g[g[,"route"]=="oral",]$drug)
-#   g_sai <- as.list(100 / g[g[,"route"]=="SAI",]$median)
+#   # SAI: Gardner's SAI doses are equivalent to 100 mg SAI chlorpromazine,
+#   # assumed equal to 300 mg oral chlorpromazine (Davis 1974)
+#   g_sai <- as.list(300 / g[g[,"route"]=="SAI",]$median)
 #   names(g_sai) <- tolower(g[g[,"route"]=="SAI",]$drug)
 #   g_lai <- as.list((600 / ((g[g[,"route"]=="LAI",]$median) /
 #                                      g[g[,"route"]=="LAI",]$days)))
 #   names(g_lai) <- tolower(g[g[,"route"]=="LAI",]$drug)
+#   # this is gardner2010_withsai, which also has attr(, "sai_warning") set to
+#   # the warning shown by to_cpz(); gardner2010 is the same with sai = list()
+#   # and no attribute
 #   return(list(oral=g_oral, sai=g_sai, lai=g_lai))
 # }
 

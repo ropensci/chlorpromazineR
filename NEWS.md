@@ -24,6 +24,14 @@ Added additional tests to compare results to spreadsheet by Leucht et al. with s
 
 # chlorpromazineR 0.2.0.9000 (development version)
 
+## Breaking changes
+
+`gardner2010_withsai` now gives SAI results in oral chlorpromazine equivalents, like the oral and LAI results and like the SAI results of `leucht2016` and `davis1974`. Previously its SAI results were in SAI chlorpromazine equivalents, so mixed-route data converted with it combined two different units in one column. Gardner et al. did not give an SAI-to-oral conversion, so SAI chlorpromazine is assumed to be 3 times as potent as oral chlorpromazine (Davis 1974): SAI results are 3 times their previous values. Oral and LAI results are unchanged, as is the default `gardner2010` key (which has no SAI data).
+
+`to_cpz()` and `to_ap()` now warn whenever SAI doses are converted with `gardner2010_withsai` (or a key made from it with `trim_key()` or `add_key()`), pointing to `help(gardner2010_withsai)` for the SAI-to-oral assumption. The warning text is stored in the key's `"sai_warning"` attribute, so custom keys can use the same mechanism.
+
+`to_ap()` no longer requires `convert_to_route = "sai"` when `route = "sai"`, since SAI results are now in oral chlorpromazine equivalents with every included key.
+
 ## Bug fixes
 
 `to_ap()` now matches `convert_to_ap` regardless of case (e.g. "Olanzapine").

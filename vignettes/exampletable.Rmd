@@ -65,6 +65,8 @@ to_ap(data_gardner_oral_cpz100, convert_to_ap = "olanzapine",
 
 ## Short-acting injectables
 
+The Gardner et al. SAI doses are equivalent to 100 mg SAI chlorpromazine. The `gardner2010_withsai` key converts them to oral chlorpromazine equivalents assuming SAI chlorpromazine is 3 times as potent as oral (Davis 1974), so each is equivalent to 300 mg oral chlorpromazine.
+
 ```{r}
 data_gardner_sai_names <- c("Chlorpromazine HCl", "Clotiapine injectable",
                             "Fluphenazine HCl", "Haloperidol lactate",
@@ -140,7 +142,7 @@ to_cpz(data_davis_oral, ap_label = "ap",
 ```
 ### Short acting injectable
 
-The Davis ket converts parenteral (SAI) to oral chlorpromazine equivalents on the basis of the statement in the text that oral is assumed to be 3x the potency of oral. 
+The Davis key converts parenteral (SAI) to oral chlorpromazine equivalents on the basis of the statement in the text that parenteral is assumed to be 3x the potency of oral. 
 
 ```{r}
 to_cpz(data_davis_oral, ap_label = "ap", 

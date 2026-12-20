@@ -56,6 +56,9 @@ antipsychotic medications. See help(gardner2010) for the source reference.
 Antipsychotic names are matched to the key regardless of case. If a name is
 not in the key exactly, common alternative spellings are also tried (e.g.
 flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine).
+
+If the key has a "sai_warning" attribute, as gardner2010_withsai does, it is
+given as a warning whenever SAI doses are converted.
 }
 \examples{
 participant_ID <- c("P01", "P02", "P03", "P04")

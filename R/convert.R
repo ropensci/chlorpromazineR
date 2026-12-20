@@ -13,6 +13,9 @@
 #' Antipsychotic names are matched to the key regardless of case. If a name is
 #' not in the key exactly, common alternative spellings are also tried (e.g.
 #' flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine).
+#'
+#' If the key has a "sai_warning" attribute, as gardner2010_withsai does, it is
+#' given as a warning whenever SAI doses are converted.
 #' 
 #' @export
 #' @param input_data data.frame with antipsychotic name and dose data
@@ -113,6 +116,14 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
     if (divide_by_q && any(lai)) {
       x[lai, eq_label] <- x[lai, eq_label] / x[lai, q_label]
     }
+  }
+  
+  # Keys whose SAI factors rest on an assumption (e.g. gardner2010_withsai)
+  # carry a "sai_warning" attribute, shown whenever SAI doses are converted.
+  has_sai <- (route == "sai" && nrow(x) > 0) ||
+    (route == "mixed" && any(x[, route_label] == "sai"))
+  if (has_sai && !is.null(attr(key, "sai_warning"))) {
+    warning(attr(key, "sai_warning"), call. = FALSE)
   }
     
   return(x)
@@ -241,12 +252,6 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
                   ref_eq_label="ap_eq", factor_label="cpz_conv_factor",
                   route_label=NULL, q_label=NULL) {
   
-  if (route == "sai") {
-    if (convert_to_route != "sai") {
-      stop("For \"sai\" route, convert_to_route must be \"sai\" as well.")
-    }
-  }
-
   check_params(input_data, ap_label, dose_label, route, eq_label=cpz_eq_label,
                factor_label, route_label, q_label)
   check_key(key)
@@ -260,12 +265,6 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
     stop("The specified convert_to antipsychotic/route is not in the key")
   }
 
-  if (route == "sai") {
-    if (convert_to_route != "sai") {
-      stop("For \"sai\" route, convert_to_route must be \"sai\" as well.")
-    }
-  }
-  
   out <- to_cpz(input_data = input_data, ap_label = ap_label,
                 dose_label = dose_label, route = route, key = key,
                 eq_label = cpz_eq_label, factor_label = factor_label,

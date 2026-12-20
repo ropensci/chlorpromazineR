@@ -104,6 +104,12 @@ add_key <- function(base, added, trim, verbose = TRUE) {
   merged$oral <- c(base$oral, oral_add)
   merged$sai <- c(base$sai, sai_add)
   merged$lai <- c(base$lai, lai_add)
+
+  # keep the note about SAI assumptions (see to_cpz()) if SAI entries came from
+  # the added key
+  if (is.null(attr(merged, "sai_warning")) && length(sai_add) > 0) {
+    attr(merged, "sai_warning") <- attr(added, "sai_warning")
+  }
   
   if (!check_key(merged)) stop("Output key did not validate.")   
 

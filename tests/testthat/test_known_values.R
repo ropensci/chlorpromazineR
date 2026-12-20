@@ -147,3 +147,18 @@ test_that("oral dose conversion is accurate with Woods 2003", {
   expect_equal(test$cpz_eq, rep(100, 7))
 
 })
+
+test_that("SAI results are in oral chlorpromazine units for every key", {
+
+  # 100 mg SAI chlorpromazine is 300 mg oral chlorpromazine (Davis 1974)
+  expect_warning(gardner <- to_cpz(data.frame(ap = "chlorpromazine hcl",
+                                              dose = 100), "ap", "dose", "sai",
+                                   key = gardner2010_withsai),
+                 "which assumes SAI")
+  expect_equal(gardner$cpz_eq, 300)
+  expect_equal(to_cpz(data.frame(ap = "chlorpromazine", dose = 100), "ap",
+                      "dose", "sai", key = leucht2016)$cpz_eq, 300,
+               tolerance = 0.001)
+  expect_equal(to_cpz(data.frame(ap = "chlorpromazine", dose = 100), "ap",
+                      "dose", "sai", key = davis1974)$cpz_eq, 300)
+})

@@ -45,11 +45,13 @@ test_that("to_cpz() produces accurate values with mixed example", {
   example <- data.frame(participant_ID, antipsychotic, dose, q_label, route,
                              stringsAsFactors = FALSE)
 
-  answers <- c(rep(600, 5), rep(100, 5), rep(600, 5))
+  # SAI medians are equivalent to 100 mg SAI CPZ, i.e. 300 mg oral CPZ
+  answers <- c(rep(600, 5), rep(300, 5), rep(600, 5))
 
-  test <- to_cpz(example, "antipsychotic", "dose", "mixed",
+  expect_warning(test <- to_cpz(example, "antipsychotic", "dose", "mixed",
                  route_label = "route", q_label ="q_label",
-                 key = gardner2010_withsai)
+                 key = gardner2010_withsai),
+               "which assumes SAI")
 
   expect_equal(answers, test$cpz_eq)
 
@@ -108,10 +110,12 @@ test_that("to_cpz() produces accurate values with mixed example with
   example <- data.frame(participant_ID, antipsychotic, dose, route,
                              stringsAsFactors = FALSE)
 
-  answers <- c(rep(600, 5), rep(100, 5), rep(600, 5))
+  # SAI medians are equivalent to 100 mg SAI CPZ, i.e. 300 mg oral CPZ
+  answers <- c(rep(600, 5), rep(300, 5), rep(600, 5))
 
-  test <- to_cpz(example, "antipsychotic", "dose", "mixed",
-                 route_label = "route", q_label =1, key = gardner2010_withsai)
+  expect_warning(test <- to_cpz(example, "antipsychotic", "dose", "mixed",
+                 route_label = "route", q_label =1, key = gardner2010_withsai),
+               "which assumes SAI")
 
   expect_equal(answers, test$cpz_eq)
 
@@ -198,11 +202,12 @@ test_that("to_cpz() and check_ap() accept route values in any case", {
                         ap_label = "antipsychotic", route = "mixed",
                         route_label = "route"), 0)
 
-  test <- to_cpz(example, "antipsychotic", "dose", "mixed",
+  expect_warning(test <- to_cpz(example, "antipsychotic", "dose", "mixed",
                  route_label = "route", q_label = "q",
-                 key = gardner2010_withsai)
+                 key = gardner2010_withsai),
+               "which assumes SAI")
 
-  expect_equal(test$cpz_eq, c(300, 100, 400))
+  expect_equal(test$cpz_eq, c(300, 300, 400))
 })
 
 test_that("to_cpz() mixed route works when route column is not named route", {
@@ -214,11 +219,12 @@ test_that("to_cpz() mixed route works when route column is not named route", {
                         q = c(NA, NA, 28),
                         stringsAsFactors = FALSE)
 
-  test <- to_cpz(example, "antipsychotic", "dose", "mixed",
+  expect_warning(test <- to_cpz(example, "antipsychotic", "dose", "mixed",
                  route_label = "admin", q_label = "q",
-                 key = gardner2010_withsai)
+                 key = gardner2010_withsai),
+               "which assumes SAI")
 
-  expect_equal(test$cpz_eq, c(300, 100, 400))
+  expect_equal(test$cpz_eq, c(300, 300, 400))
 })
 
 test_that("to_ap() works with sai", {
@@ -230,18 +236,25 @@ test_that("to_ap() works with sai", {
 
   sai_answers <- c(2.5, 2.5, 2.5, 2.5)
 
-  test_sai <- to_ap(example_sai, convert_to_ap = "haloperidol lactate",
+  expect_warning(test_sai <- to_ap(example_sai, convert_to_ap = "haloperidol lactate",
                    convert_to_route = "sai", ap_label = "antipsychotic",
                    dose_label = "dose", route = "sai",
-                   key = chlorpromazineR::gardner2010_withsai)
+                   key = chlorpromazineR::gardner2010_withsai),
+               "which assumes SAI")
 
   expect_equal(test_sai$ap_eq, sai_answers)
 
-  expect_error(to_ap(example_sai, convert_to_ap = "haloperidol lactate",
-                   ap_label = "antipsychotic",
-                   dose_label = "dose", route = "sai",
-                   key = chlorpromazineR::gardner2010_withsai),
-               "convert_to_route must be \"sai\" as well")
+  # SAI doses can also be converted to an oral reference antipsychotic:
+  # each is equivalent to 50 mg SAI CPZ = 150 mg oral CPZ = 5 mg oral olanzapine
+  expect_warning(test_sai_oral <- to_ap(example_sai, convert_to_ap = "olanzapine",
+                         convert_to_route = "oral",
+                         ap_label = "antipsychotic", dose_label = "dose",
+                         route = "sai",
+                         key = chlorpromazineR::gardner2010_withsai),
+               "which assumes SAI")
+
+  expect_equal(test_sai_oral$cpz_eq, rep(150, 4))
+  expect_equal(test_sai_oral$ap_eq, rep(5, 4))
 
 })
 
@@ -296,21 +309,24 @@ test_that("mixed route q_label works whatever the data's first column is", {
                         stringsAsFactors = FALSE)
 
   # q_label = 1: doses already divided, first column is not numeric
-  test <- to_cpz(example, "ap", "dose", "mixed", route_label = "route",
-                 q_label = 1, key = gardner2010_withsai)
-  expect_equal(test$cpz_eq, c(600, 100, 600))
+  expect_warning(test <- to_cpz(example, "ap", "dose", "mixed", route_label = "route",
+                 q_label = 1, key = gardner2010_withsai),
+               "which assumes SAI")
+  expect_equal(test$cpz_eq, c(600, 300, 600))
 
-  test_ap <- to_ap(example, convert_to_ap = "olanzapine", ap_label = "ap",
+  expect_warning(test_ap <- to_ap(example, convert_to_ap = "olanzapine", ap_label = "ap",
                    dose_label = "dose", route = "mixed", route_label = "route",
-                   q_label = 1, key = gardner2010_withsai)
-  expect_equal(test_ap$ap_eq, c(20, 100 / 30, 20))
+                   q_label = 1, key = gardner2010_withsai),
+               "which assumes SAI")
+  expect_equal(test_ap$ap_eq, c(20, 10, 20))
 
   # no LAI rows: an all-NA frequency column is not used, so is accepted
   no_lai <- example[1:2, ]
   no_lai$q <- NA
-  test_no_lai <- to_cpz(no_lai, "ap", "dose", "mixed", route_label = "route",
-                        q_label = "q", key = gardner2010_withsai)
-  expect_equal(test_no_lai$cpz_eq, c(600, 100))
+  expect_warning(test_no_lai <- to_cpz(no_lai, "ap", "dose", "mixed", route_label = "route",
+                        q_label = "q", key = gardner2010_withsai),
+               "which assumes SAI")
+  expect_equal(test_no_lai$cpz_eq, c(600, 300))
 
   # a q_label that is not a column is still an error
   expect_error(to_cpz(example, "ap", "dose", "mixed", route_label = "route",
@@ -382,4 +398,37 @@ test_that("invalid arguments give clear error messages", {
 
   expect_error(check_ap(example, key = gardner2010, ap_label = "ap",
                         route = "depot"), "route must be 1 of")
+})
+
+test_that("converting SAI doses with gardner2010_withsai warns of its assumption", {
+
+  sai <- data.frame(ap = "haloperidol lactate", dose = 5,
+                    stringsAsFactors = FALSE)
+  oral <- data.frame(ap = "olanzapine", dose = 10, stringsAsFactors = FALSE)
+  mixed <- data.frame(ap = c("olanzapine", "haloperidol lactate"),
+                      dose = c(10, 5), route = c("oral", "sai"), q = NA,
+                      stringsAsFactors = FALSE)
+
+  expect_warning(to_cpz(sai, "ap", "dose", "sai", key = gardner2010_withsai),
+                 "help\\(gardner2010_withsai\\)")
+  expect_warning(to_cpz(mixed, "ap", "dose", "mixed", route_label = "route",
+                        q_label = "q", key = gardner2010_withsai),
+                 "which assumes SAI")
+
+  # no SAI doses, or a key without the assumption: no warning
+  expect_warning(to_cpz(oral, "ap", "dose", key = gardner2010_withsai), NA)
+  expect_warning(to_cpz(mixed[1, ], "ap", "dose", "mixed",
+                        route_label = "route", q_label = "q",
+                        key = gardner2010_withsai), NA)
+  expect_warning(to_cpz(data.frame(ap = "haloperidol", dose = 5), "ap", "dose",
+                        "sai", key = leucht2016), NA)
+
+  # the warning is kept in keys derived from gardner2010_withsai
+  trimmed <- suppressMessages(trim_key(gardner2010_withsai))
+  expect_warning(to_cpz(data.frame(ap = "haloperidol", dose = 5), "ap", "dose",
+                        "sai", key = trimmed), "which assumes SAI")
+  merged <- suppressMessages(add_key(gardner2010, gardner2010_withsai,
+                                     trim = FALSE))
+  expect_warning(to_cpz(sai, "ap", "dose", "sai", key = merged),
+                 "which assumes SAI")
 })
