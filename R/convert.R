@@ -75,34 +75,35 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
 
     if (route == "lai") {
       if (is.null(q_label)) {
-        stop("q_label must be specified for lai route.")
+        stop("q_label must be given: the column with the LAI injection ",
+             "frequency (days), or 1 if LAI doses are already divided by it.")
       }
       if (q_label != 1) {
+        check_q_column(x, q_label)
         x[, eq_label] <- x[, eq_label] / x[, q_label]
+      }
     }
-  } 
                                                                    
   }
 
   if (route == "mixed") {
         
-    if (!check_route(x, route_label)) stop("Route column must only include
-                                            oral, sai or lai")
+    if (!check_route(x, route_label)) {
+      stop("The route_label column must only contain \"oral\", \"sai\" or ",
+           "\"lai\" (in any case), with no missing values.")
+    }
         
-    if (is.null(q_label)) stop("A column name for the LAI frequency, q_label,
-                                (days) must be specified")
-    if (is.null(route_label)) stop("A column name for the route, 
-                                   route_label, must be specified.")
+    if (is.null(q_label)) {
+      stop("q_label must be given: the column with the LAI injection ",
+           "frequency (days), or 1 if LAI doses are already divided by it.")
+    }
     # q_label = 1 means LAI doses are already divided by injection frequency;
     # otherwise it names the frequency column, which is only used for LAI rows
     divide_by_q <- q_label != 1
     lai <- x[, route_label] == "lai"
 
     if (divide_by_q) {
-      if (!(q_label %in% names(x))) stop("q_label must be a variable in x.")
-      if (any(lai) && !is.numeric(x[, q_label])) {
-        stop("q_label column must be numeric for LAIs (days)")
-      }
+      check_q_column(x, q_label, numeric = any(lai))
     }
 
     x <- convert_by_route(x=x, key=key, ap_label=ap_label,
@@ -183,7 +184,7 @@ check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
         }
       }
   } else {
-    stop("route parameter must be oral, sai or lai.")
+    stop("route must be 1 of \"oral\", \"sai\", \"lai\", or \"mixed\"")
   }
     
   if (sum(notfound) > 0) {
@@ -281,17 +282,27 @@ check_params <- function(x, ap_label, dose_label, route, eq_label,
                          factor_label, route_label, q_label) {
   if (!(is.data.frame(x))) stop("x must be a data.frame.")
   
-  if (!(ap_label %in% names(x))) stop("ap_label must be a variable in x.")
+  if (!is_column(ap_label, x)) {
+    stop("ap_label must be the name of the column in x with the antipsychotic ",
+         "names.")
+  }
   
-  if (!(dose_label %in% names(x))) stop("dose_label must be a variable in x.")
+  if (!is_column(dose_label, x)) {
+    stop("dose_label must be the name of the column in x with the doses.")
+  }
+  
+  if (!is.numeric(x[, dose_label])) {
+    stop("The dose_label column must be numeric.")
+  }
   
   if ((length(route) != 1) | !(route %in% c("oral", "sai", "lai", "mixed"))) {
     stop("route must be 1 of \"oral\", \"sai\", \"lai\", or \"mixed\"")
   }
   
   if (route == "mixed") {
-    if (!(route_label %in% names(x))) {
-      stop("route_label must be a variable in x.")
+    if (!is_column(route_label, x)) {
+      stop("For route = \"mixed\", route_label must be the name of the ",
+           "column in x with each dose's route (oral, sai or lai).")
     }
   } else {
     if (!(is.null(route_label))) {
@@ -321,6 +332,25 @@ check_output_labels <- function(x, new_labels, input_labels) {
   if (length(existing) > 0) {
     warning("Overwriting existing column(s) in x: ",
             paste(existing, collapse = ", "))
+  }
+}
+
+# TRUE if label is a single string naming a column of x.
+#' @noRd
+is_column <- function(label, x) {
+  is.character(label) && length(label) == 1 && label %in% names(x)
+}
+
+# Check the q_label column (LAI injection frequency in days).
+#' @noRd
+check_q_column <- function(x, q_label, numeric = TRUE) {
+  if (!is_column(q_label, x)) {
+    stop("q_label must be the name of the column in x with the LAI injection ",
+         "frequency (days), or 1 if LAI doses are already divided by it.")
+  }
+  if (numeric && !is.numeric(x[, q_label])) {
+    stop("The q_label column must be numeric (LAI injection frequency in ",
+         "days).")
   }
 }
 

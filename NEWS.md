@@ -40,6 +40,8 @@ With `route = "mixed"`, `q_label = 1` (doses already divided by injection freque
 
 Running `to_cpz()` or `to_ap()` on data that already has the output columns (e.g. data that was already converted) no longer adds duplicate `cpz_eq`/`cpz_conv_factor` columns, one set of which was left as `NA`. The existing columns are now replaced, with a warning. Output column names that match an input column (e.g. `eq_label = "dose"`) are now an error.
 
+Clearer error messages: a missing or invalid `route_label` for `route = "mixed"`, `ap_label` or `dose_label` that is not a column name, a non-numeric dose column, and a missing or invalid `q_label` for LAIs now each give an error that says what is needed, instead of an internal R error. Messages no longer contain stray line breaks and indentation.
+
 ## New features
 
 Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.

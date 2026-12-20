@@ -315,7 +315,7 @@ test_that("mixed route q_label works whatever the data's first column is", {
   # a q_label that is not a column is still an error
   expect_error(to_cpz(example, "ap", "dose", "mixed", route_label = "route",
                       q_label = "freq", key = gardner2010_withsai),
-               "q_label must be a variable in x")
+               "q_label must be the name of the column")
 })
 
 test_that("converting already-converted data replaces the output columns", {
@@ -344,4 +344,42 @@ test_that("converting already-converted data replaces the output columns", {
                       key = gardner2010), "must differ")
   expect_error(to_ap(example, ap_label = "ap", dose_label = "dose",
                      ref_eq_label = "cpz_eq", key = gardner2010), "must differ")
+})
+
+test_that("invalid arguments give clear error messages", {
+
+  example <- data.frame(ap = c("olanzapine", "haloperidol decanoate"),
+                        dose = c(10, 100), route = c("oral", "lai"),
+                        q = c(NA, 28), stringsAsFactors = FALSE)
+
+  expect_error(to_cpz(example, "ap", "dose", "mixed", q_label = "q",
+                      key = gardner2010),
+               "route_label must be the name of the column")
+  expect_error(to_cpz(example, "ap", "dose", "mixed", route_label = "rt",
+                      q_label = "q", key = gardner2010),
+               "route_label must be the name of the column")
+  expect_error(to_cpz(example, NULL, "dose", key = gardner2010),
+               "ap_label must be the name of the column")
+  expect_error(to_cpz(example, "ap", "mg", key = gardner2010),
+               "dose_label must be the name of the column")
+
+  character_dose <- example
+  character_dose$dose <- c("10", "100")
+  expect_error(to_cpz(character_dose[1, ], "ap", "dose", key = gardner2010),
+               "dose_label column must be numeric")
+
+  expect_error(to_cpz(example[2, ], "ap", "dose", "lai", key = gardner2010),
+               "q_label must be given")
+  expect_error(to_cpz(example[2, ], "ap", "dose", "lai", q_label = "freq",
+                      key = gardner2010),
+               "q_label must be the name of the column")
+
+  missing_route <- example
+  missing_route$route[1] <- NA
+  expect_error(to_cpz(missing_route, "ap", "dose", "mixed",
+                      route_label = "route", q_label = "q", key = gardner2010),
+               "must only contain")
+
+  expect_error(check_ap(example, key = gardner2010, ap_label = "ap",
+                        route = "depot"), "route must be 1 of")
 })
