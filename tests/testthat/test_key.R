@@ -81,27 +81,21 @@ test_that("included keys are valid format", {
   expect_equal(check_key(davis1974), TRUE)
   expect_equal(check_key(woods2003), TRUE)
   expect_equal(check_key(yu2023), TRUE)
-  expect_equal(check_key(yu2023_scz), TRUE)
 })
 
-test_that("yu2023 contains chlorpromazine-equivalent doses for oral drugs", {
-  expect_equal(yu2023$oral$chlorpromazine, 1)
+test_that("yu2023 reproduces Table 1 of Yu et al. 2023 (acute mania)", {
+  # doses equivalent to 1 mg/day olanzapine, weighted mean analyses
+  olz_eq <- c(haloperidol = 0.68, risperidone = 0.32, paliperidone = 0.60,
+              ziprasidone = 8.00, quetiapine = 41.46, aripiprazole = 1.65,
+              asenapine = 1.23, cariprazine = 0.53, brexpiprazole = 0.22)
+  expect_setequal(names(yu2023$oral), c("olanzapine", names(olz_eq)))
   expect_equal(yu2023$oral$olanzapine, 30)
-  expect_equal(yu2023$oral$haloperidol, 30 / 0.68)
-  expect_equal(yu2023$oral$risperidone, 30 / 0.32)
+  d <- data.frame(ap = names(olz_eq), dose = unname(olz_eq),
+                  stringsAsFactors = FALSE)
+  out <- to_ap(d, convert_to_ap = "olanzapine", ap_label = "ap",
+               dose_label = "dose", key = yu2023)
+  expect_equal(out$ap_eq, rep(1, length(olz_eq)))
+  expect_equal(out$cpz_eq, rep(30, length(olz_eq)))
   expect_length(yu2023$sai, 0)
   expect_length(yu2023$lai, 0)
-})
-
-test_that("yu2023_scz contains schizophrenia chlorpromazine-equivalent doses", {
-  expect_equal(yu2023_scz$oral$chlorpromazine, 1)
-  expect_equal(yu2023_scz$oral$olanzapine, 30)
-  expect_equal(yu2023_scz$oral$haloperidol, 30 / 0.74)
-  expect_equal(yu2023_scz$oral$risperidone, 30 / 0.38)
-  expect_equal(yu2023_scz$oral$ziprasidone, 30 / 7.92)
-  expect_equal(yu2023_scz$oral$quetiapine, 30 / 32.27)
-  expect_equal(yu2023_scz$oral$aripiprazole, 30 / 1.41)
-  expect_equal(yu2023_scz$oral$asenapine, 30 / 0.89)
-  expect_length(yu2023_scz$sai, 0)
-  expect_length(yu2023_scz$lai, 0)
 })

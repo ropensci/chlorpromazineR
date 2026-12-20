@@ -216,7 +216,7 @@ test_that("check_key() rejects entries that would give wrong factors", {
   expect_true(check_key(trimmed))
 
   for (key in list(gardner2010, gardner2010_withsai, leucht2016, leucht2020,
-                   davis1974, woods2003)) {
+                   davis1974, woods2003, yu2023)) {
     expect_true(check_key(key))
   }
 })

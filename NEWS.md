@@ -12,17 +12,6 @@ Added new vignette with examples from each of the keys (references).
 
 Added additional tests and code cleanup.
 
-# chlorpromazineR 0.2.1
-
-## Major changes
-
-Added new keys: yu2023 and yu2023_scz
-(<https://doi.org/10.1136/bmjment-2022-300546>)
-
-## Minor changes
-
-Updated references and package documentation for the new keys.
-
 # chlorpromazineR 0.2.0
 
 ## Major changes
@@ -86,5 +75,7 @@ The `leucht2016` and `leucht2020` keys now use exact values instead of values ro
 `help(leucht2016)` and `help(to_cpz)` now note that oral and SAI doses are converted as daily doses, so weekly oral penfluridol doses must be divided by 7 first (its `leucht2016` factor is from a daily DDD of 6 mg). Entered as weekly doses, they gave results 7 times too high.
 
 ## New features
+
+New key `yu2023`: oral antipsychotic dose equivalents for acute bipolar mania from Yu et al. 2023 (<https://doi.org/10.1136/bmjment-2022-300546>), Table 1 (weighted mean analyses), converted to chlorpromazine equivalents assuming chlorpromazine = olanzapine * 30, as for `leucht2020`. See `help(yu2023)`.
 
 Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.

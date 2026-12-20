@@ -139,12 +139,35 @@
 #' <https://doi.org/10.1176/appi.ajp.2019.19010034>
 "leucht2020"
 
-#' Chlorpromazine equivalent key from Yu et al. 2023 data
+#' Antipsychotic equivalent key from Yu et al. 2023 data (acute mania)
 #'
-#' A list of antipsychotics and their chlorpromazine equivalent doses, generated
-#' by converting the dose equivalents for acute bipolar mania reported in the
-#' article to chlorpromazine-equivalent values using the package's standard
-#' conversion assumption (chlorpromazine = olanzapine * 30).
+#' A list of antipsychotics and their chlorpromazine equivalent doses for acute
+#' bipolar mania, generated from the following file included with the package:
+#' system.file("extdata", "yu2023.csv", package="chlorpromazineR").
+#'
+#' The doses equivalent to 1 mg/day olanzapine (OLZ1mgeq column of the file)
+#' are from Table 1 of the paper (weighted mean analyses, acute mania): the
+#' sample-size weighted mean dose of each drug in blinded, flexible-dose
+#' randomised trials in acute bipolar mania (mostly at week 3), divided by that
+#' of olanzapine (14.90 mg/day). The paliperidone value is 0.60, as in Table 1
+#' and the abstract (the text gives 0.61). Only oral doses are included.
+#'
+#' The paper found that these equivalents differ from those for schizophrenia,
+#' so this key is meant for acute mania, and should not be used for
+#' schizophrenia or for maintenance treatment.
+#'
+#' This reference does not include chlorpromazine, so, as for leucht2020, the
+#' conversion is assumed to be chlorpromazine = olanzapine * 30 (the ratio of
+#' the oral DDDs in leucht2016, 300 / 10, which is also the ratio in
+#' gardner2010, 600 / 20). This ratio comes from data on schizophrenia and is
+#' not part of the Yu et al. study. To avoid it, convert to olanzapine
+#' equivalents with to_ap(convert_to_ap = "olanzapine"), which gives the
+#' paper's values directly.
+#'
+#' The values are not adjusted for efficacy. The paper also gives
+#' efficacy-adjusted equivalents for risperidone (0.19) and brexpiprazole
+#' (0.50), whose efficacy differed from olanzapine's in its network
+#' meta-analysis; these are not included.
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
@@ -155,26 +178,6 @@
 #' dose equivalents for acute bipolar mania and schizophrenia. BMJ Mental Health,
 #' 26(1), e300546. <https://doi.org/10.1136/bmjment-2022-300546>
 "yu2023"
-
-#' Chlorpromazine equivalent key from Yu et al. 2023 schizophrenia data
-#'
-#' A list of antipsychotics and their chlorpromazine equivalent doses, generated
-#' from the weighted-mean schizophrenia dose equivalents in Table 1 of the
-#' following file included with the package:
-#' system.file("extdata", "yu2023_scz.csv", package="chlorpromazineR").
-#' The reported values are converted to chlorpromazine-equivalent values using
-#' the package's standard conversion assumption (chlorpromazine = olanzapine *
-#' 30). Only drugs with reported schizophrenia dose equivalents are included.
-#'
-#' @format A named list of 3 named lists (1 for each route) and each sub-list
-#' contains the conversion factors for each antipsychotic. The 3 top-level lists
-#' are named `oral`, `sai`, and `lai` (route), and the lists they contain have
-#' names corresponding to the antipsychotic, e.g. `olanzapine`.
-#' @source Yu, C.-L., Carvalho, A. F., Thompson, T., Tsai, T.-C., Tseng, P.-T.,
-#' Hsu, C.-W., Hsu, T.-W., & Liang, C.-S. (2023). Comparison of antipsychotic
-#' dose equivalents for acute bipolar mania and schizophrenia. BMJ Mental Health,
-#' 26(1), e300546. <https://doi.org/10.1136/bmjment-2022-300546>
-"yu2023_scz"
 
 #' Chlorpromazine equivalent key from Davis 1974 data
 #'
@@ -295,4 +298,14 @@
 #   attr(key, "lai_divisor") <- setNames(as.list(d$divisor), tolower(d$drug))
 #
 #   return(key)
+# }
+
+# yu2023gen <- function() {
+#   y <- read.csv(system.file("extdata", "yu2023.csv",
+#                             package="chlorpromazineR"),
+#                 stringsAsFactors = FALSE)
+#   # chlorpromazine = olanzapine * 30, as for leucht2020
+#   y_oral <- as.list(30 / y[y[,"route"]=="oral",]$OLZ1mgeq)
+#   names(y_oral) <- tolower(y[y[,"route"]=="oral",]$drug)
+#   return(list(oral=y_oral, sai=list(), lai=list()))
 # }

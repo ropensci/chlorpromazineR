@@ -240,6 +240,7 @@ Use the built in help function to see the full reference for any key, e.g. `help
 |leucht2016|<https://doi.org/10.1093/schbul/sbv167>|WHO DDD method.|
 |leucht2020|<https://doi.org/10.1176/appi.ajp.2019.19010034>|Dose-response meta-analysis.|
 |woods2003|<https://doi.org/10.4088/JCP.v64n0607>||
+|yu2023|<https://doi.org/10.1136/bmjment-2022-300546>|Classical mean dose method, acute bipolar mania (oral).|
 
 ## Converting to equivalents of an arbitrary antipsychotic
 
