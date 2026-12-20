@@ -18,9 +18,8 @@ bug, create an associated issue and illustrate the bug with a minimal
 ### Pull request process
 
 *  We recommend that you create a Git branch for each pull request (PR).  
-*  Look at the Travis and AppVeyor build status before and after making changes.
-The `README` should contain badges for any continuous integration services used
-by the package.  
+*  Check that the GitHub Actions checks (R CMD check and test coverage) pass on
+your pull request. Their status is also shown by the badges in the `README`.  
 *  We recommend the tidyverse [style guide](http://style.tidyverse.org).
 You can use the [styler](https://CRAN.R-project.org/package=styler) package to
 apply these styles, but please don't restyle code that has nothing to do with 
@@ -35,17 +34,18 @@ GitHub username, and links to relevant issue(s)/PR(s).
 ### Code of Conduct
 
 Please note that the chlorpromazineR project is released with a
-[Contributor Code of Conduct](CODE_OF_CONDUCT.md). By contributing to this
+[Contributor Code of Conduct](https://ropensci.org/code-of-conduct/). By contributing to this
 project you agree to abide by its terms.
 
 ### See rOpenSci [contributing guide](https://devguide.ropensci.org/contributingguide.html)
 for further details.
 
-### Discussion forum
+### Questions and discussion
 
-Check out our [discussion forum](https://discuss.ropensci.org) if
+Please open a [GitHub issue](https://github.com/ropensci/chlorpromazineR/issues)
+if
 
-* you have a question, an use case, or otherwise not a bug or feature request for the software itself.
+* you have a question, a use case, or otherwise not a bug or feature request for the software itself.
 * you think your issue requires a longer form discussion.
 
 ### Prefer to Email? 
