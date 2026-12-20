@@ -68,6 +68,10 @@ The `leucht2016` and `leucht2020` keys now use exact values instead of values ro
 
 `to_cpz()`, `to_ap()` and `check_ap()` now work with tibbles (e.g. data read with `readr` or `readxl`), and return a tibble when given one. Previously they failed with misleading errors (e.g. "The dose_label column must be numeric"), because selecting a column of a tibble with `x[, col]` returns a tibble rather than a vector.
 
+## Documentation
+
+`help(gardner2010)` and `help(gardner2010_withsai)` now note that levomepromazine and methotrimeprazine, two names for the same drug, have different conversion factors (oral medians of 400 and 300 mg), as Gardner et al. reported them separately. The values are unchanged, but results depend on which name the data uses.
+
 ## New features
 
 Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.

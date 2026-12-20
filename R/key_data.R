@@ -14,6 +14,14 @@
 #' gardner2010_withsai includes the SAI data, converted to oral chlorpromazine
 #' equivalents using the ratio from Davis 1974 (see help(gardner2010_withsai)).
 #'
+#' Levomepromazine and methotrimeprazine are two names for the same drug, but
+#' Gardner et al. listed them separately and reported different oral medians:
+#' 400 mg for levomepromazine (22 respondents) and 300 mg for methotrimeprazine
+#' (6 respondents). Both entries are kept as published, so the result depends on
+#' which name the data uses: 300 mg/day converts to 450 mg chlorpromazine as
+#' levomepromazine and to 600 mg as methotrimeprazine. Use the same name for
+#' every dose of this drug, and report which one was used.
+#'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
 #' are named `oral`, `sai`, and `lai` (route), and the lists they contain have
@@ -42,6 +50,10 @@
 #' to_cpz() and to_ap() give a warning pointing to this page whenever SAI doses
 #' are converted with this key (or a key made from it with trim_key() or
 #' add_key()). The warning text is stored in the key's "sai_warning" attribute.
+#'
+#' As in gardner2010, levomepromazine and methotrimeprazine (two names for the
+#' same drug) have different oral conversion factors, as published (see
+#' help(gardner2010)).
 #'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists

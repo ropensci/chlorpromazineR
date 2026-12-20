@@ -367,3 +367,13 @@ test_that("to_cpz() reproduces the Gardner et al. 2010 tables", {
                                  route_label = "route", q_label = "q"))
   expect_equal(out$cpz_eq, ifelse(mixed$route == "sai", 300, 600))
 })
+
+test_that("Gardner 2010 keeps levomepromazine and methotrimeprazine as published", {
+  # same drug, but listed separately by Gardner et al. with medians of 400 and
+  # 300 mg (see help(gardner2010)); not to be merged into one factor
+  d <- data.frame(ap = c("levomepromazine", "methotrimeprazine"),
+                  dose = c(400, 300), stringsAsFactors = FALSE)
+  for (k in list(gardner2010, gardner2010_withsai)) {
+    expect_equal(to_cpz(d, "ap", "dose", key = k)$cpz_eq, c(600, 600))
+  }
+})

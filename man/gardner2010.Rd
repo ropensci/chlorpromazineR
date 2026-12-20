@@ -30,5 +30,13 @@ SAI doses equivalent to SAI chlorpromazine, and did not specify a conversion
 factor from SAI to oral chlorpromazine. The alternative key
 gardner2010_withsai includes the SAI data, converted to oral chlorpromazine
 equivalents using the ratio from Davis 1974 (see help(gardner2010_withsai)).
+
+Levomepromazine and methotrimeprazine are two names for the same drug, but
+Gardner et al. listed them separately and reported different oral medians:
+400 mg for levomepromazine (22 respondents) and 300 mg for methotrimeprazine
+(6 respondents). Both entries are kept as published, so the result depends on
+which name the data uses: 300 mg/day converts to 450 mg chlorpromazine as
+levomepromazine and to 600 mg as methotrimeprazine. Use the same name for
+every dose of this drug, and report which one was used.
 }
 \keyword{datasets}
