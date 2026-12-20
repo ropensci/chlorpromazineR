@@ -120,14 +120,23 @@ add_key <- function(base, added, trim, verbose = TRUE) {
   }
   
   merged <- base
-  
-  oral_add <- added$oral[!(names(added$oral) %in% names(base$oral))]
-  sai_add <- added$sai[!(names(added$sai) %in% names(base$sai))]
-  lai_add <- added$lai[!(names(added$lai) %in% names(base$lai))]
+  new <- list()
+  respelled <- list()
 
-  merged$oral <- c(base$oral, oral_add)
-  merged$sai <- c(base$sai, sai_add)
-  merged$lai <- c(base$lai, lai_add)
+  for (r in c("oral", "sai", "lai")) {
+    # An antipsychotic is already in the base key if the base has it under
+    # any spelling (see ap_spellings, e.g. flupenthixol/flupentixol), so that
+    # the base key's value is used whichever spelling the data uses.
+    n <- names(added[[r]])
+    i <- match_key(n, base[[r]])
+    new[[r]] <- added[[r]][is.na(i)]
+    other <- !is.na(i) & !(n %in% names(base[[r]]))
+    respelled[[r]] <- paste0(n[other], " (as ", names(base[[r]])[i[other]],
+                             ")")[any(other)]
+    merged[[r]] <- c(base[[r]], new[[r]])
+  }
+  sai_add <- new$sai
+  lai_add <- new$lai
 
   # keep the note about SAI assumptions (see to_cpz()) if SAI entries came from
   # the added key
@@ -146,12 +155,18 @@ add_key <- function(base, added, trim, verbose = TRUE) {
   if (!check_key(merged)) stop("Output key did not validate.")   
 
   if (verbose) {
-    message(paste0(length(oral_add), " (ORAL) were added to the base key (",
-                   paste(names(oral_add), collapse=", "), ") \n\n",
-                   length(sai_add), " (SAI) were added to the base key (",
-                   paste(names(sai_add), collapse=", "), ") \n\n",
-                   length(lai_add), " (LAI) were added to the base key (",
-                   paste(names(lai_add), collapse=", "), ") \n\n" ))
+    msg <- vapply(c("oral", "sai", "lai"), function(r) {
+      out <- paste0(length(new[[r]]), " (", toupper(r),
+                    ") were added to the base key (",
+                    paste(names(new[[r]]), collapse = ", "), ") \n\n")
+      if (length(respelled[[r]]) > 0) {
+        out <- paste0(out, "Not added (", toupper(r), "), as the base key has ",
+                      "them under another spelling: ",
+                      paste(respelled[[r]], collapse = ", "), " \n\n")
+      }
+      out
+    }, "")
+    message(paste(msg, collapse = ""))
   }
 
   return(merged)

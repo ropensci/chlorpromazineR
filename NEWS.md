@@ -42,6 +42,8 @@ With `route = "mixed"`, `to_cpz()`, `to_ap()` and `check_ap()` now accept route 
 
 With `route = "mixed"`, `to_cpz()` and `to_ap()` no longer fail when the route column is named something other than "route" (the LAI frequency adjustment used a hard-coded `route` column instead of `route_label`).
 
+`add_key()` now keeps the base key's value for an antipsychotic that the base key has under another spelling (e.g. flupenthixol/flupentixol, thiothixene/tiotixene, pericyazine/periciazine). Previously the added key's spelling was added as a separate entry, so the same drug could get different conversion factors depending on how it was spelled (e.g. with `add_key(gardner2010, leucht2016, trim = TRUE)`, oral thiothixene used Gardner's factor of 20 but tiotixene Leucht's 10). The message from `add_key()` now lists such entries as not added.
+
 The `woods2003` key misspelled chlorpromazine as "chlopromazine", so chlorpromazine doses could not be converted with it. The name is now "chlorpromazine".
 
 The `gardner2010` and `gardner2010_withsai` keys misspelled chlorprothixene as "clorprothixene". The name is now "chlorprothixene"; the old spelling is still accepted (see below).
