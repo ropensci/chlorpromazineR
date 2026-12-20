@@ -150,3 +150,115 @@ test_that("add_key() doesn't try to work on bad key", {
 
 })
 
+
+test_that("check_key() accepts empty keys and rejects unnamed ones", {
+
+  empty <- list(oral = list(), sai = list(), lai = list())
+  expect_true(check_key(empty))
+
+  # keys with only some empty routes, like woods2003
+  expect_true(check_key(woods2003))
+
+  # the route lists must be named oral, sai and lai
+  expect_error(check_key(list(list(), list(), list())),
+               "names should be oral, sai and lai")
+  expect_error(check_key(list(list(a = 1), list(b = 2), list(c = 3))),
+               "names should be oral, sai and lai")
+
+  # an empty key can be used with the other key functions
+  expect_equal(suppressMessages(trim_key(empty)), empty,
+               check.attributes = FALSE)
+  expect_warning(merged <- suppressMessages(add_key(empty, gardner2010,
+                                                    trim = FALSE)), NA)
+  expect_equal(merged, gardner2010)
+  expect_equal(suppressMessages(check_ap(data.frame(ap = "olanzapine"),
+                                         key = empty, ap_label = "ap",
+                                         route = "oral")), 1)
+})
+
+test_that("check_key() validates the lai_divisor attribute", {
+  expect_true(check_key(leucht2020))
+  k <- leucht2020
+  attr(k, "lai_divisor") <- list("not a drug" = 12.5)
+  expect_error(check_key(k), "lai_divisor")
+  attr(k, "lai_divisor") <- list("paliperidone palmitate once monthly" = 0)
+  expect_error(check_key(k), "lai_divisor")
+  attr(k, "lai_divisor") <- list("paliperidone palmitate once monthly" = "12.5")
+  expect_error(check_key(k), "lai_divisor")
+})
+
+test_that("check_key() rejects entries that would give wrong factors", {
+
+  k <- function(oral) list(oral = oral, sai = list(), lai = list())
+
+  # an entry with 2 values would shift the factors of the entries after it
+  bad <- k(list(a = 1, b = c(2, 3), c = 10))
+  expect_error(check_key(bad), "single positive number.*: b")
+  expect_error(to_cpz(data.frame(ap = "c", dose = 1), "ap", "dose", key = bad),
+               "single positive number")
+
+  expect_error(check_key(k(list(a = 1, b = numeric(0)))), ": b")
+  expect_error(check_key(k(list(a = NA_real_))), ": a")
+  expect_error(check_key(k(list(a = 0, b = -1, c = Inf))), ": a, b, c")
+  expect_error(check_key(k(list(a = list(1)))), "numeric|single")
+
+  expect_error(check_key(k(list(5, 6))), "named")
+  expect_error(check_key(k(setNames(list(5, 6), c("a", "")))), "named")
+
+  # duplicate names are allowed only with the same factor
+  expect_true(check_key(k(list(a = 2, a = 2, b = 1))))
+  expect_error(check_key(k(list(a = 2, a = 3))),
+               "different conversion factors for the same name: a")
+
+  # trim_key() makes duplicates with the same factor, which are accepted
+  trimmed <- suppressMessages(trim_key(gardner2010))
+  expect_equal(sum(names(trimmed$lai) == "fluphenazine"), 2)
+  expect_true(check_key(trimmed))
+
+  for (key in list(gardner2010, gardner2010_withsai, leucht2016, leucht2020,
+                   davis1974, woods2003)) {
+    expect_true(check_key(key))
+  }
+})
+
+test_that("rows with an unrecognised route are named", {
+
+  d <- data.frame(ap = c("olanzapine", "quetiapine", "haloperidol",
+                         "risperidone", "not a drug"),
+                  dose = c(10, 300, 5, 4, 1),
+                  route = c("Oral", "po", NA, "", "oral"), q = NA,
+                  stringsAsFactors = FALSE)
+
+  # check_ap() counts and lists them (previously it ignored them and could
+  # return 0)
+  expect_message(n <- check_ap(d[1:4, ], ap_label = "ap", route = "mixed",
+                               route_label = "route"),
+                 "route other than .*: 2, 3, 4")
+  expect_equal(n, 3)
+  expect_message(n <- check_ap(d, ap_label = "ap", route = "mixed",
+                               route_label = "route"), "not a drug \\(oral\\)")
+  expect_equal(n, 4)
+
+  # to_cpz() and to_ap() stop, naming them, before looking up the key
+  expect_error(to_cpz(d, "ap", "dose", "mixed", route_label = "route",
+                      q_label = "q"), "Not valid in row\\(s\\): 2, 3, 4$")
+  expect_error(to_ap(d, ap_label = "ap", dose_label = "dose",
+                     route = "mixed", route_label = "route", q_label = "q"),
+               "row\\(s\\): 2, 3, 4$")
+
+  # recognised routes in any case are fine
+  expect_equal(check_ap(d[1, ], ap_label = "ap", route = "mixed",
+                        route_label = "route"), 0)
+})
+
+test_that("negative or infinite doses give an error", {
+
+  d <- data.frame(ap = "olanzapine", dose = c(10, -10, NA, 0, Inf),
+                  stringsAsFactors = FALSE)
+  expect_error(to_cpz(d, "ap", "dose"), "negative or infinite.*row\\(s\\): 2, 5")
+  expect_error(to_ap(d, ap_label = "ap", dose_label = "dose"),
+               "row\\(s\\): 2, 5")
+
+  # missing and zero doses are allowed
+  expect_equal(to_cpz(d[c(1, 3, 4), ], "ap", "dose")$cpz_eq, c(300, NA, 0))
+})

@@ -26,6 +26,8 @@ stores the route information}
 }
 \value{
 number of antipsychotic names in x[,ap_label] that don't match key
+(with route = "mixed", including rows whose route is not "oral", "sai" or
+"lai", which are listed in a message)
 }
 \description{
 Provided a data.frame, x, this checks that the antipsychotic names stored in

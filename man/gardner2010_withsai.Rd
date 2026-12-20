@@ -13,7 +13,7 @@ names corresponding to the antipsychotic, e.g. `olanzapine`.
 \source{
 Gardner, D. M., Murphy, A. L., O’Donnell, H., Centorrino, F., &
 Baldessarini, R. J. (2010). International consensus study of antipsychotic
-dosing. The American Journal of #' Psychiatry, 167(6), 686–693.
+dosing. The American Journal of Psychiatry, 167(6), 686–693.
 <https://doi.org/10.1176/appi.ajp.2009.09060802>
 }
 \usage{
@@ -25,7 +25,21 @@ from the following file included with the package:
 system.file("extdata", "gardner2010.csv", package="chlorpromazineR").
 }
 \details{
-The SAI equivalents produced by this key are equivalent to chlorpromazine SAI
-not oral. They could be manually converted.
+This key is the same as gardner2010 with the addition of SAI data. Gardner et
+al. gave SAI doses equivalent to 100 mg SAI chlorpromazine, but no conversion
+from SAI to oral chlorpromazine. So that the SAI results are in the same units
+as the oral and LAI results (oral chlorpromazine equivalents), SAI
+chlorpromazine is assumed to be 3 times as potent as oral chlorpromazine, per
+Davis 1974 <https://doi.org/10.1016/0022-3956(74)90071-5>, as in the
+davis1974 key: the SAI conversion factor is 300 divided by Gardner's median
+dose (e.g. 100 mg SAI chlorpromazine is 300 mg oral chlorpromazine). This
+ratio is an assumption that was not part of the Gardner et al. study, so
+to_cpz() and to_ap() give a warning pointing to this page whenever SAI doses
+are converted with this key (or a key made from it with trim_key() or
+add_key()). The warning text is stored in the key's "sai_warning" attribute.
+
+As in gardner2010, levomepromazine and methotrimeprazine (two names for the
+same drug) have different oral conversion factors, as published (see
+help(gardner2010)).
 }
 \keyword{datasets}

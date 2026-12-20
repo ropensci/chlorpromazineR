@@ -21,9 +21,12 @@ to_cpz(
 
 \item{ap_label}{column in x that stores antipsychotic name}
 
-\item{dose_label}{column in x that stores dose}
+\item{dose_label}{column in x that stores dose (numeric; negative or
+infinite doses give an error, and missing doses give NA results)}
 
-\item{route}{options include "oral", "sai", "lai" or "mixed"}
+\item{route}{options include "oral", "sai", "lai" or "mixed". All
+doses are treated as this route unless it is "mixed", so data with
+more than one route must use "mixed" (see Details)}
 
 \item{key}{source of the conversion factors--defaults to Gardner et al. 2010}
 
@@ -38,7 +41,8 @@ stores the route information}
 
 \item{q_label}{if long-acting injectable doses are included, provide the 
 column that stores the injection frequency (days), or only if the doses have
-already been divided, set q_label = 1.}
+already been divided, set q_label = 1. See Details for LAI entries with a
+fixed divisor.}
 }
 \value{
 data.frame with new variables storing conversion factor and 
@@ -52,6 +56,43 @@ factors specified in the key.
 \details{
 The default key is gardner2010 which has data for both oral and long-acting
 antipsychotic medications. See help(gardner2010) for the source reference.
+
+Antipsychotic names are matched to the key regardless of case. If a name is
+not in the key exactly, common alternative spellings are also tried (e.g.
+flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine).
+
+If the key has a "sai_warning" attribute, as gardner2010_withsai does, it is
+given as a warning whenever SAI doses are converted.
+
+Oral and SAI doses are converted as they are, as daily doses, so doses of
+drugs not taken daily must first be converted to a daily dose. For example,
+oral penfluridol is taken once a week, so its weekly dose must be divided by
+7 (see help(leucht2016)).
+
+LAI doses are divided by the injection interval in days (from the q_label
+column) to give a daily dose, except for key entries listed in the key's
+"lai_divisor" attribute, whose doses are divided by the fixed number given
+there instead, whatever the injection interval. In leucht2020, paliperidone
+palmitate once monthly doses are divided by 12.5 (see help(leucht2020)).
+With q_label = 1, no division is done for any LAI dose, so those doses must
+already have been divided (by 12.5 for paliperidone palmitate once monthly
+with leucht2020).
+
+Unless route is "mixed", every dose is treated as that route (by default
+"oral"), and no route column is read. If the data includes injectable doses,
+use route = "mixed" with route_label (or route = "sai" or "lai" if all doses
+are of that route). With keys that use the same generic names for every
+route, such as leucht2016, leucht2020 and keys made with trim_key(), an
+injectable dose converted with route = "oral" is matched to the oral entry
+and gives a wrong result without an error (e.g. risperidone LAI 25 mg every
+2 weeks would be converted as 25 mg/day of oral risperidone). With
+gardner2010, whose SAI and LAI names include the formulation (e.g.
+"haloperidol decanoate"), such doses usually give an error instead.
+
+Injection intervals must be positive numbers of days: other values give an
+error. A missing interval gives an NA result with a warning, and an interval
+under 7 days gives a warning, since it is likely to be in weeks or months
+rather than days.
 }
 \examples{
 participant_ID <- c("P01", "P02", "P03", "P04")
@@ -64,7 +105,7 @@ to_cpz(example_oral, ap_label = "antipsychotic", dose_label = "dose",
        route = "oral")
 }
 \seealso{
-Other conversion functions: 
-\code{\link{to_ap}()}
+Other conversion functions:
+\code{\link[=to_ap]{to_ap()}}
 }
 \concept{conversion functions}

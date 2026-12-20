@@ -23,4 +23,18 @@ A list of antipsychotics and their chlorpromazine equivalent doses, generated
 from the following file included with the package:
 system.file("extdata", "leucht2016.csv", package="chlorpromazineR").
 }
+\details{
+The conversion factors are calculated from the World Health Organization
+defined daily doses (DDD column of the file) as 300 / DDD, since the oral
+chlorpromazine DDD is 300 mg. The CPZ100MGEQ column (dose equivalent to 100
+mg chlorpromazine, i.e. DDD / 3) is as published in the paper, rounded to 2
+decimal places, and is not used for the calculation.
+
+DDDs are daily doses, so all the factors are for doses per day. Oral
+penfluridol is taken once a week, but its DDD (6 mg) is per day, and to_cpz()
+treats every oral dose as a daily dose. Weekly penfluridol doses must
+therefore be divided by 7 before conversion: 20 mg once a week is 20 / 7 =
+2.86 mg/day, or 143 mg/day of chlorpromazine. Entered as 20, it would give
+1000 mg/day, 7 times too high.
+}
 \keyword{datasets}

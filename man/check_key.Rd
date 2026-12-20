@@ -17,12 +17,21 @@ chlorpromazineR uses conversion factors stored in a named list of 3 named
 lists. This verifies that the key is in a usable format, which can be helpful
 when creating custom keys or modifying included keys.
 }
+\details{
+Each entry of the 3 lists must be a single positive number, named after
+its antipsychotic. A name may appear more than once in a list (e.g. after
+trim_key()) only if its conversion factors are the same.
+
+A key may also have a "lai_divisor" attribute: a list of positive numbers
+named after entries in its lai list, whose doses to_cpz() divides by that
+number instead of the injection interval (see help(leucht2020)).
+}
 \examples{
 check_key(gardner2010)
 }
 \seealso{
-Other key functions: 
-\code{\link{add_key}()},
-\code{\link{trim_key}()}
+Other key functions:
+\code{\link[=add_key]{add_key()}},
+\code{\link[=trim_key]{trim_key()}}
 }
 \concept{key functions}

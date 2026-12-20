@@ -1,22 +1,26 @@
 {
-  "@context": [
-    "https://doi.org/10.5063/schema/codemeta-2.0",
-    "http://schema.org"
-  ],
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "identifier": "chlorpromazineR",
-  "description": "As different antipsychotic medications have different potencies,\n    the doses of different medications cannot be directly compared. Various\n    strategies are used to convert doses into a common reference so that\n    comparison is meaningful. Chlorpromazine (CPZ) has historically been used\n    as a reference medication into which other antipsychotic doses can be\n    converted, as \"chlorpromazine-equivalent doses\". Using conversion keys\n    generated from widely-cited scientific papers, e.g. Gardner et. al 2010\n    <doi:10.1176/appi.ajp.2009.09060802> and Leucht et al. 2016\n    <doi:10.1093/schbul/sbv167>, antipsychotic doses are converted\n    to CPZ (or any specified antipsychotic) equivalents. The use of the package\n    is described in the included vignette. Not for clinical use.",
+  "description": "As different antipsychotic medications have different potencies, the doses of different medications cannot be directly compared. Various strategies are used to convert doses into a common reference so that comparison is meaningful. Chlorpromazine (CPZ) has historically been used as a reference medication into which other antipsychotic doses can be converted, as \"chlorpromazine-equivalent doses\". Using conversion keys generated from widely-cited scientific papers, e.g. Gardner et. al 2010 <doi:10.1176/appi.ajp.2009.09060802> and Leucht et al. 2016 <doi:10.1093/schbul/sbv167>, antipsychotic doses are converted to CPZ (or any specified antipsychotic) equivalents. The use of the package is described in the included vignette. Not for clinical use.",
   "name": "chlorpromazineR: Convert Antipsychotic Doses to Chlorpromazine Equivalents",
+  "relatedLink": "https://docs.ropensci.org/chlorpromazineR/",
   "codeRepository": "https://github.com/ropensci/chlorpromazineR",
   "issueTracker": "https://github.com/ropensci/chlorpromazineR/issues",
   "license": "https://spdx.org/licenses/GPL-3.0",
-  "version": "0.2.0",
+  "version": "0.2.0.9000",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
     "url": "https://r-project.org"
   },
-  "runtimePlatform": "R version 4.0.3 (2020-10-10)",
+  "runtimePlatform": "R version 4.5.2 (2025-10-31)",
+  "provider": {
+    "@id": "https://cran.r-project.org",
+    "@type": "Organization",
+    "name": "Comprehensive R Archive Network (CRAN)",
+    "url": "https://cran.r-project.org"
+  },
   "author": [
     {
       "@type": "Person",
@@ -24,7 +28,9 @@
       "familyName": "Brown",
       "email": "eb@ericebrown.com",
       "@id": "https://orcid.org/0000-0002-1575-2606"
-    },
+    }
+  ],
+  "contributor": [
     {
       "@type": "Person",
       "givenName": "Parita",
@@ -38,9 +44,6 @@
       "@id": "https://orcid.org/0000-0002-0379-1333"
     }
   ],
-  "contributor": {},
-  "copyrightHolder": {},
-  "funder": {},
   "maintainer": [
     {
       "@type": "Person",
@@ -98,35 +101,28 @@
         "url": "https://cran.r-project.org"
       },
       "sameAs": "https://CRAN.R-project.org/package=covr"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "identifier": "tibble",
+      "name": "tibble",
+      "provider": {
+        "@id": "https://cran.r-project.org",
+        "@type": "Organization",
+        "name": "Comprehensive R Archive Network (CRAN)",
+        "url": "https://cran.r-project.org"
+      },
+      "sameAs": "https://CRAN.R-project.org/package=tibble"
     }
   ],
-  "softwareRequirements": [
-    {
+  "softwareRequirements": {
+    "1": {
       "@type": "SoftwareApplication",
       "identifier": "R",
       "name": "R",
       "version": ">= 3.5"
-    }
-  ],
-  "readme": "https://github.com/ropensci/chlorpromazineR/blob/master/README.md",
-  "contIntegration": "https://codecov.io/github/ropensci/chlorpromazineR?branch=master",
-  "keywords": [
-    "psychiatry",
-    "pharmacology",
-    "r",
-    "antipsychotic",
-    "schizophrenia"
-  ],
-  "releaseNotes": "https://github.com/ropensci/chlorpromazineR/blob/master/NEWS.md",
-  "provider": {
-    "@id": "https://cran.r-project.org",
-    "@type": "Organization",
-    "name": "Comprehensive R Archive Network (CRAN)",
-    "url": "https://cran.r-project.org"
+    },
+    "SystemRequirements": null
   },
-  "relatedLink": [
-    "https://docs.ropensci.org/chlorpromazineR",
-    "https://docs.ropensci.org/chlorpromazineR/"
-  ],
-  "fileSize": "2447.075KB"
+  "fileSize": "111.177KB"
 }

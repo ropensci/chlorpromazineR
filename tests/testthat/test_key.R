@@ -38,6 +38,34 @@ test_that("add_key() works with gardner2010 and leucht2016", {
 
 })
 
+test_that("add_key() keeps the base value for other spellings of a drug", {
+
+  expect_message(merged <- add_key(gardner2010, leucht2016, trim = TRUE),
+                 "flupentixol \\(as flupenthixol\\)")
+
+  # the added key's spellings are not added as separate entries
+  expect_false(any(c("flupentixol", "tiotixene", "periciazine") %in%
+                     names(merged$oral)))
+  expect_false("flupentixol" %in% names(merged$lai))
+
+  # both spellings give the base (gardner2010) value
+  oral <- data.frame(ap = c("flupenthixol", "flupentixol", "thiothixene",
+                            "tiotixene", "pericyazine", "periciazine"),
+                     dose = 1, stringsAsFactors = FALSE)
+  expect_equal(to_cpz(oral, "ap", "dose", key = merged)$cpz_eq,
+               rep(c(gardner2010$oral$flupenthixol,
+                     gardner2010$oral$thiothixene,
+                     gardner2010$oral$pericyazine), each = 2))
+
+  lai <- data.frame(ap = c("flupenthixol", "flupentixol"), dose = 40,
+                    q = 14, stringsAsFactors = FALSE)
+  expect_equal(to_cpz(lai, "ap", "dose", "lai", key = merged,
+                      q_label = "q")$cpz_eq, c(600, 600))
+
+  # drugs only in the added key are still added
+  expect_equal(merged$oral$tiapride, leucht2016$oral$tiapride)
+})
+
 test_that("has_long_name() does as it says", {
 
   expect_equal(has_long_name(gardner2010), TRUE)

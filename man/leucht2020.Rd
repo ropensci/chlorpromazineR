@@ -13,7 +13,7 @@ names corresponding to the antipsychotic, e.g. `olanzapine`.
 \source{
 Leucht, S., Crippa, A., Siafis, S., Patel, M., Orsini, N. & Davis,
 J. M. (2020). Dose-Response Meta-Analysis of Antipsychotic Drugs for Acute
-Schizophrenia. American Journal of Psychiatry. 117(4).
+Schizophrenia. American Journal of Psychiatry, 177(4).
 <https://doi.org/10.1176/appi.ajp.2019.19010034>
 }
 \usage{
@@ -27,5 +27,32 @@ system.file("extdata", "leucht2020.csv", package="chlorpromazineR").
 \details{
 This reference does not include chlorpromazine, so the conversion from
 leucht2016 is implied (i.e. chlorpromazine = olanzapine * 30).
+
+The doses equivalent to 1 mg olanzapine (OLZ1mgeq column of the file) are
+the unrounded values from the antipsychotic dose conversion calculator
+spreadsheet by Leucht et al. (dose-response meta-analysis column, version of
+January 2021), available from
+<https://psychiatrie.mri.tum.de/en/Research-and-teaching/ebmpp/Tools>,
+except amisulpride, which is not in that column and is calculated from the
+95% effective doses in Table 1 of the paper (536.94 / 15.17). They agree
+with the values in Table 1. The amisulpride and olanzapine values are those
+for patients with predominant positive symptoms; the paper's separate values
+for predominant negative symptoms are not included.
+
+Long-acting injectable (LAI) doses are divided by the injection interval in
+days, as in the paper, except for paliperidone palmitate once monthly
+(Invega Sustenna, Xeplion), for which the paper and the spreadsheet divide
+the dose by 12.5, whatever the injection interval, following Gopal et al.
+(2010) <https://doi.org/10.1185/03007990903482772>. to_cpz() and to_ap() do
+this using the key's "lai_divisor" attribute (so the q_label column is not
+used for these doses). This entry applies only to the once-monthly
+formulation, whose doses should be given in mg of paliperidone (mg eq., e.g.
+150 mg, which is 234 mg of paliperidone palmitate), as in the trials the
+paper used. Paliperidone palmitate every 3 or 6 months is not in the key.
+
+The other LAI entries are aripiprazole lauroxil (every 4 weeks, dose in mg
+of aripiprazole lauroxil), olanzapine pamoate (every 2 weeks) and
+risperidone microspheres (Risperdal Consta, every 2 weeks), as in the
+trials the paper used.
 }
 \keyword{datasets}
