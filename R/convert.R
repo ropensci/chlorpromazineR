@@ -49,7 +49,7 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
                    factor_label="cpz_conv_factor", route_label=NULL,
                    q_label=NULL) {
   
-  x <- input_data
+  x <- as_plain_df(input_data)
   
   check_params(x, ap_label, dose_label, route, eq_label, factor_label,
                route_label, q_label)
@@ -126,7 +126,7 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
     warning(attr(key, "sai_warning"), call. = FALSE)
   }
     
-  return(x)
+  return(restore_class(x, input_data))
 }
 
 #' @noRd
@@ -174,7 +174,7 @@ convert_by_route <- function(x, key, ap_label, dose_label, route_label,
 check_ap <- function(input_data, key=chlorpromazineR::gardner2010, ap_label,
                      route, route_label) {
   
-  x <- input_data
+  x <- as_plain_df(input_data)
   check_key(key)
   
   if (route %in% c("oral", "sai", "lai")) {
@@ -252,10 +252,12 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
                   ref_eq_label="ap_eq", factor_label="cpz_conv_factor",
                   route_label=NULL, q_label=NULL) {
   
-  check_params(input_data, ap_label, dose_label, route, eq_label=cpz_eq_label,
+  x <- as_plain_df(input_data)
+  
+  check_params(x, ap_label, dose_label, route, eq_label=cpz_eq_label,
                factor_label, route_label, q_label)
   check_key(key)
-  check_output_labels(input_data, new_labels = ref_eq_label,
+  check_output_labels(x, new_labels = ref_eq_label,
                       input_labels = c(ap_label, dose_label, route_label,
                                        q_label, cpz_eq_label, factor_label))
   
@@ -265,7 +267,7 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
     stop("The specified convert_to antipsychotic/route is not in the key")
   }
 
-  out <- to_cpz(input_data = input_data, ap_label = ap_label,
+  out <- to_cpz(input_data = x, ap_label = ap_label,
                 dose_label = dose_label, route = route, key = key,
                 eq_label = cpz_eq_label, factor_label = factor_label,
                 route_label = route_label, q_label = q_label)
@@ -273,7 +275,7 @@ to_ap <- function(input_data, convert_to_ap="olanzapine",
   out[, ref_eq_label] <- out[, cpz_eq_label] /
                               key_factors(convert_to_ap, key[[convert_to_route]])
   
-  return(out)
+  return(restore_class(out, input_data))
 }
 
 #' @noRd
@@ -332,6 +334,24 @@ check_output_labels <- function(x, new_labels, input_labels) {
     warning("Overwriting existing column(s) in x: ",
             paste(existing, collapse = ", "))
   }
+}
+
+# Work on a plain data.frame, so that x[, col] gives a vector even when the
+# input is a tibble (or another data.frame subclass); anything that is not a
+# data.frame is left as it is, for check_params() to reject.
+#' @noRd
+as_plain_df <- function(x) {
+  if (is.data.frame(x)) as.data.frame(x, stringsAsFactors = FALSE) else x
+}
+
+# Return the result as a tibble if the input was one.
+#' @noRd
+restore_class <- function(out, input_data) {
+  if (inherits(input_data, "tbl_df") && requireNamespace("tibble",
+                                                         quietly = TRUE)) {
+    out <- tibble::as_tibble(out)
+  }
+  out
 }
 
 # TRUE if label is a single string naming a column of x.

@@ -54,6 +54,8 @@ Clearer error messages: a missing or invalid `route_label` for `route = "mixed"`
 
 The `leucht2016` and `leucht2020` keys now use exact values instead of values rounded to 2 decimal places, which changed results by up to about 1.5% (e.g. fluspirilene LAI with `leucht2016`, risperidone LAI with `leucht2020`). `leucht2016` factors are now calculated as 300 / DDD from a new DDD column in `leucht2016.csv`. `leucht2020` uses the unrounded values from the Leucht et al. dose conversion spreadsheet (except amisulpride, which is not in it). The malformed brexpiprazole row in `leucht2020.csv` is also fixed.
 
+`to_cpz()`, `to_ap()` and `check_ap()` now work with tibbles (e.g. data read with `readr` or `readxl`), and return a tibble when given one. Previously they failed with misleading errors (e.g. "The dose_label column must be numeric"), because selecting a column of a tibble with `x[, col]` returns a tibble rather than a vector.
+
 ## New features
 
 Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.

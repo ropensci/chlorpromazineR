@@ -432,3 +432,36 @@ test_that("converting SAI doses with gardner2010_withsai warns of its assumption
   expect_warning(to_cpz(sai, "ap", "dose", "sai", key = merged),
                  "which assumes SAI")
 })
+
+test_that("tibbles are accepted and returned as tibbles", {
+
+  skip_if_not_installed("tibble")
+
+  df <- data.frame(ap = c("Olanzapine", "haloperidol decanoate"),
+                   dose = c(10, 150), route = c("oral", "lai"), q = c(NA, 28),
+                   stringsAsFactors = FALSE)
+  tb <- tibble::as_tibble(df)
+
+  expect_equal(check_ap(tb, ap_label = "ap", route = "mixed",
+                        route_label = "route"), 0)
+
+  out_df <- to_cpz(df, "ap", "dose", "mixed", route_label = "route",
+                   q_label = "q")
+  out_tb <- to_cpz(tb, "ap", "dose", "mixed", route_label = "route",
+                   q_label = "q")
+  expect_s3_class(out_tb, "tbl_df")
+  expect_equal(out_tb$cpz_eq, c(300, 600))
+  expect_equal(as.data.frame(out_tb), out_df)
+
+  ap_tb <- to_ap(tb, ap_label = "ap", dose_label = "dose", route = "mixed",
+                 route_label = "route", q_label = "q")
+  expect_s3_class(ap_tb, "tbl_df")
+  expect_equal(ap_tb$ap_eq, c(10, 20))
+
+  # input checks see the columns, not one-column tibbles
+  expect_error(to_cpz(tibble::tibble(ap = "olanzapine", dose = "10"), "ap",
+                      "dose"), "dose_label column must be numeric")
+
+  # a plain data.frame is still returned as a plain data.frame
+  expect_false(inherits(out_df, "tbl_df"))
+})

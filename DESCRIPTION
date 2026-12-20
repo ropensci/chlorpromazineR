@@ -36,6 +36,7 @@ Suggests:
     knitr,
     rmarkdown,
     testthat,
-    covr
+    covr,
+    tibble
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.2
