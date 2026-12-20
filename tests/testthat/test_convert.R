@@ -284,3 +284,36 @@ test_that("alternative spellings of antipsychotic names are matched", {
                                          key = gardner2010, ap_label = "ap",
                                          route = "oral")), 1)
 })
+
+test_that("mixed route q_label works whatever the data's first column is", {
+
+  # haloperidol decanoate 150 mg every 28 days is 600 mg CPZ per day
+  example <- data.frame(id = c("P1", "P2", "P3"),
+                        ap = c("olanzapine", "haloperidol lactate",
+                               "haloperidol decanoate"),
+                        dose = c(20, 5, 150 / 28),
+                        route = c("oral", "sai", "lai"),
+                        stringsAsFactors = FALSE)
+
+  # q_label = 1: doses already divided, first column is not numeric
+  test <- to_cpz(example, "ap", "dose", "mixed", route_label = "route",
+                 q_label = 1, key = gardner2010_withsai)
+  expect_equal(test$cpz_eq, c(600, 100, 600))
+
+  test_ap <- to_ap(example, convert_to_ap = "olanzapine", ap_label = "ap",
+                   dose_label = "dose", route = "mixed", route_label = "route",
+                   q_label = 1, key = gardner2010_withsai)
+  expect_equal(test_ap$ap_eq, c(20, 100 / 30, 20))
+
+  # no LAI rows: an all-NA frequency column is not used, so is accepted
+  no_lai <- example[1:2, ]
+  no_lai$q <- NA
+  test_no_lai <- to_cpz(no_lai, "ap", "dose", "mixed", route_label = "route",
+                        q_label = "q", key = gardner2010_withsai)
+  expect_equal(test_no_lai$cpz_eq, c(600, 100))
+
+  # a q_label that is not a column is still an error
+  expect_error(to_cpz(example, "ap", "dose", "mixed", route_label = "route",
+                      q_label = "freq", key = gardner2010_withsai),
+               "q_label must be a variable in x")
+})

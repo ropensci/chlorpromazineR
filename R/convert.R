@@ -93,15 +93,23 @@ to_cpz <- function(input_data, ap_label, dose_label, route="oral",
                                 (days) must be specified")
     if (is.null(route_label)) stop("A column name for the route, 
                                    route_label, must be specified.")
-    if (!is.numeric(x[, q_label])) stop("q_label column must be numeric for
-                                         LAIs (days)")
-        
-    x <- convert_by_route(x=x, key=key, ap_label=ap_label, 
-                          dose_label=dose_label, route_label=route_label, 
+    # q_label = 1 means LAI doses are already divided by injection frequency;
+    # otherwise it names the frequency column, which is only used for LAI rows
+    divide_by_q <- q_label != 1
+    lai <- x[, route_label] == "lai"
+
+    if (divide_by_q) {
+      if (!(q_label %in% names(x))) stop("q_label must be a variable in x.")
+      if (any(lai) && !is.numeric(x[, q_label])) {
+        stop("q_label column must be numeric for LAIs (days)")
+      }
+    }
+
+    x <- convert_by_route(x=x, key=key, ap_label=ap_label,
+                          dose_label=dose_label, route_label=route_label,
                           factor_label=factor_label, eq_label=eq_label)
 
-    if (q_label != 1) {
-      lai <- x[, route_label] == "lai"
+    if (divide_by_q && any(lai)) {
       x[lai, eq_label] <- x[lai, eq_label] / x[lai, q_label]
     }
   }

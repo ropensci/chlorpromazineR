@@ -36,6 +36,8 @@ The `woods2003` key misspelled chlorpromazine as "chlopromazine", so chlorpromaz
 
 The `gardner2010` and `gardner2010_withsai` keys misspelled chlorprothixene as "clorprothixene". The name is now "chlorprothixene"; the old spelling is still accepted (see below).
 
+With `route = "mixed"`, `q_label = 1` (doses already divided by injection frequency) no longer fails with "q_label column must be numeric" when the first column of the data is not numeric; the first column was being checked instead. A frequency column that is all `NA` is also accepted when there are no LAI rows.
+
 ## New features
 
 Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.
