@@ -17,7 +17,7 @@ check_key <- function(key) {
   if (!(is.list(key))) stop("Key is not a list.")
   if (length(key) != 3) stop("Key is not 3 lists.")
   
-  if (!all(names(key) == c("oral", "sai", "lai"))) {
+  if (!identical(names(key), c("oral", "sai", "lai"))) {
     stop("Key list names should be oral, sai and lai")  
   } 
   
@@ -25,7 +25,9 @@ check_key <- function(key) {
     stop("Each element of key should be a list")
   }
   
-  if (!is.numeric(unlist(lapply(unlist(key), unlist)))) {
+  # a key may have empty route lists (e.g. no SAI data), or even be all empty
+  values <- unlist(key)
+  if (!is.null(values) && !is.numeric(values)) {
     stop("Each key list should have numeric data.")
   }
   
@@ -88,7 +90,9 @@ add_key <- function(base, added, trim, verbose = TRUE) {
     base <- trim_key(base)
     added <- trim_key(added)
   } else {
-    if (has_long_name(base) != has_long_name(added)) {
+    # (an empty key has no names, so cannot cause duplicates)
+    if (length(unlist(base)) > 0 && length(unlist(added)) > 0 &&
+        has_long_name(base) != has_long_name(added)) {
       warning(paste("\nThe 2 keys differ in use of single-word names.",
                      "Consider checking compatability and using trim = TRUE.",
                      "Otherwise there may be duplicates.\n"))

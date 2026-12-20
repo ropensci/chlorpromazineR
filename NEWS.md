@@ -50,6 +50,8 @@ Running `to_cpz()` or `to_ap()` on data that already has the output columns (e.g
 
 Clearer error messages: a missing or invalid `route_label` for `route = "mixed"`, `ap_label` or `dose_label` that is not a column name, a non-numeric dose column, and a missing or invalid `q_label` for LAIs now each give an error that says what is needed, instead of an internal R error. Messages no longer contain stray line breaks and indentation.
 
+`check_key()` now accepts a key whose route lists are all empty (previously "Each key list should have numeric data"), and rejects a key whose route lists are not named `oral`, `sai` and `lai` (an unnamed list of 3 lists was previously accepted). `add_key()` no longer warns about single-word names when one of the keys is empty.
+
 ## New features
 
 Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.

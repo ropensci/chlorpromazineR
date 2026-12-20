@@ -150,3 +150,28 @@ test_that("add_key() doesn't try to work on bad key", {
 
 })
 
+
+test_that("check_key() accepts empty keys and rejects unnamed ones", {
+
+  empty <- list(oral = list(), sai = list(), lai = list())
+  expect_true(check_key(empty))
+
+  # keys with only some empty routes, like woods2003
+  expect_true(check_key(woods2003))
+
+  # the route lists must be named oral, sai and lai
+  expect_error(check_key(list(list(), list(), list())),
+               "names should be oral, sai and lai")
+  expect_error(check_key(list(list(a = 1), list(b = 2), list(c = 3))),
+               "names should be oral, sai and lai")
+
+  # an empty key can be used with the other key functions
+  expect_equal(suppressMessages(trim_key(empty)), empty,
+               check.attributes = FALSE)
+  expect_warning(merged <- suppressMessages(add_key(empty, gardner2010,
+                                                    trim = FALSE)), NA)
+  expect_equal(merged, gardner2010)
+  expect_equal(suppressMessages(check_ap(data.frame(ap = "olanzapine"),
+                                         key = empty, ap_label = "ap",
+                                         route = "oral")), 1)
+})
