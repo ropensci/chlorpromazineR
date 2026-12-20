@@ -77,6 +77,13 @@
 #' mg chlorpromazine, i.e. DDD / 3) is as published in the paper, rounded to 2
 #' decimal places, and is not used for the calculation.
 #'
+#' DDDs are daily doses, so all the factors are for doses per day. Oral
+#' penfluridol is taken once a week, but its DDD (6 mg) is per day, and to_cpz()
+#' treats every oral dose as a daily dose. Weekly penfluridol doses must
+#' therefore be divided by 7 before conversion: 20 mg once a week is 20 / 7 =
+#' 2.86 mg/day, or 143 mg/day of chlorpromazine. Entered as 20, it would give
+#' 1000 mg/day, 7 times too high.
+#'
 #' @format A named list of 3 named lists (1 for each route) and each sub-list
 #' contains the conversion factors for each antipsychotic. The 3 top-level lists
 #' are named `oral`, `sai`, and `lai` (route), and the lists they contain have

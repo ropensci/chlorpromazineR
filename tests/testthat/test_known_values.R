@@ -377,3 +377,11 @@ test_that("Gardner 2010 keeps levomepromazine and methotrimeprazine as published
     expect_equal(to_cpz(d, "ap", "dose", key = k)$cpz_eq, c(600, 600))
   }
 })
+
+test_that("Leucht 2016 penfluridol factor is per day (weekly doses / 7)", {
+  # oral penfluridol is weekly but its DDD (6 mg) is daily; see help(leucht2016)
+  d <- data.frame(ap = "penfluridol", dose = c(6, 20 / 7),
+                  stringsAsFactors = FALSE)
+  expect_equal(to_cpz(d, "ap", "dose", key = leucht2016)$cpz_eq,
+               c(300, 20 / 7 * 50))
+})

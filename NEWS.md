@@ -72,6 +72,8 @@ The `leucht2016` and `leucht2020` keys now use exact values instead of values ro
 
 `help(gardner2010)` and `help(gardner2010_withsai)` now note that levomepromazine and methotrimeprazine, two names for the same drug, have different conversion factors (oral medians of 400 and 300 mg), as Gardner et al. reported them separately. The values are unchanged, but results depend on which name the data uses.
 
+`help(leucht2016)` and `help(to_cpz)` now note that oral and SAI doses are converted as daily doses, so weekly oral penfluridol doses must be divided by 7 first (its `leucht2016` factor is from a daily DDD of 6 mg). Entered as weekly doses, they gave results 7 times too high.
+
 ## New features
 
 Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.

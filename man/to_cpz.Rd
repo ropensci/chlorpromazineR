@@ -64,6 +64,11 @@ flupentixol/flupenthixol, tiotixene/thiothixene, periciazine/pericyazine).
 If the key has a "sai_warning" attribute, as gardner2010_withsai does, it is
 given as a warning whenever SAI doses are converted.
 
+Oral and SAI doses are converted as they are, as daily doses, so doses of
+drugs not taken daily must first be converted to a daily dose. For example,
+oral penfluridol is taken once a week, so its weekly dose must be divided by
+7 (see help(leucht2016)).
+
 LAI doses are divided by the injection interval in days (from the q_label
 column) to give a daily dose, except for key entries listed in the key's
 "lai_divisor" attribute, whose doses are divided by the fixed number given
