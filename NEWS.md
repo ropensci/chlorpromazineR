@@ -76,4 +76,6 @@ The `leucht2016` and `leucht2020` keys now use exact values instead of values ro
 
 ## New features
 
+New key `yu2023`: oral antipsychotic dose equivalents for acute bipolar mania from Yu et al. 2023 (<https://doi.org/10.1136/bmjment-2022-300546>), Table 1 (weighted mean analyses), converted to chlorpromazine equivalents assuming chlorpromazine = olanzapine * 30, as for `leucht2020`. See `help(yu2023)`.
+
 Antipsychotic names that are not in the key exactly are now also matched using common alternative spellings: chlorprothixene/clorprothixene, clopenthixol/clopentixol, flupenthixol/flupentixol, zuclopenthixol/zuclopentixol, thiothixene/tiotixene, pericyazine/periciazine and pipotiazine/pipothiazine. This applies to `to_cpz()`, `to_ap()` and `check_ap()`, including multi-word names such as "flupentixol decanoate". Exact matches always take precedence.

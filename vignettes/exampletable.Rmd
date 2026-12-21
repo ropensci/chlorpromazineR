@@ -212,8 +212,43 @@ to_ap(data_leucht_DDD_sai, ap_label = "ap", dose_label = "dose",
       convert_to_route = "sai")
 
 to_ap(data_leucht_DDD_lai, ap_label = "ap", dose_label = "dose", 
-      route = "lai", key=leucht2016, convert_to_ap = "olanzapine", q = "q")
+      route = "lai", key=leucht2016, convert_to_ap = "olanzapine", q_label = "q")
 
+```
+
+## Leucht 2020
+
+For the reference, see `help(leucht2020)`. The doses below are the 95% effective doses (ED95) in Table 1 of the paper, which are all equivalent to the olanzapine ED95 of 15.17 mg/day. (Brexpiprazole gives 15.15, as its ED95 is rounded to 3.36 in the table.)
+
+### Oral
+
+```{r}
+leucht2020_oral <- data.frame(
+  ap = c("amisulpride", "aripiprazole", "asenapine", "brexpiprazole",
+         "cariprazine", "haloperidol", "iloperidone", "lurasidone",
+         "olanzapine", "paliperidone", "quetiapine", "risperidone",
+         "sertindole", "ziprasidone"),
+  dose = c(536.94, 11.50, 14.97, 3.36, 7.63, 6.33, 20.13, 147.03, 15.17,
+           13.35, 482.08, 6.26, 22.53, 186.39))
+
+to_ap(leucht2020_oral, ap_label = "ap", dose_label = "dose",
+      route = "oral", key = leucht2020, convert_to_ap = "olanzapine")
+```
+
+### Long-acting injectables
+
+The ED95 of each LAI is the dose per injection, given at the interval in the `q` column. LAI doses are divided by the interval, except paliperidone palmitate once monthly, whose doses are divided by 12.5 whatever the interval (see `help(leucht2020)`).
+
+```{r}
+leucht2020_lai <- data.frame(
+  ap = c("aripiprazole lauroxil", "olanzapine",
+         "paliperidone palmitate once monthly", "risperidone"),
+  dose = c(462.63, 277.18, 119.97, 36.56),
+  q = c(28, 14, 28, 14))
+
+to_ap(leucht2020_lai, ap_label = "ap", dose_label = "dose",
+      route = "lai", key = leucht2020, q_label = "q",
+      convert_to_ap = "olanzapine")
 ```
 
 ## Woods 2003
@@ -230,8 +265,23 @@ woods_doses <- c(2, 2, 5, 75, 60, 7.5)
 woods_oral <- data.frame(ap = woods_names, 
                          dose = woods_doses)
 
-to_ap(woods_oral, route="oral", ap_label="ap", 
-       dose="dose", key=woods2003, 
+to_ap(woods_oral, route = "oral", ap_label = "ap",
+      dose_label = "dose", key = woods2003,
       convert_to_ap = "olanzapine")
 
+```
+
+## Yu 2023
+
+For the reference, see `help(yu2023)`. These are oral doses for acute bipolar mania, from Table 1 of the paper (weighted mean analyses), each equivalent to 1 mg/day of olanzapine. Chlorpromazine equivalents assume chlorpromazine = olanzapine * 30, which is not part of the paper.
+
+```{r}
+yu_oral <- data.frame(
+  ap = c("olanzapine", "haloperidol", "risperidone", "paliperidone",
+         "ziprasidone", "quetiapine", "aripiprazole", "asenapine",
+         "cariprazine", "brexpiprazole"),
+  dose = c(1, 0.68, 0.32, 0.60, 8.00, 41.46, 1.65, 1.23, 0.53, 0.22))
+
+to_ap(yu_oral, ap_label = "ap", dose_label = "dose",
+      route = "oral", key = yu2023, convert_to_ap = "olanzapine")
 ```

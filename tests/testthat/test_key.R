@@ -80,4 +80,22 @@ test_that("included keys are valid format", {
   expect_equal(check_key(leucht2016), TRUE)
   expect_equal(check_key(davis1974), TRUE)
   expect_equal(check_key(woods2003), TRUE)
+  expect_equal(check_key(yu2023), TRUE)
+})
+
+test_that("yu2023 reproduces Table 1 of Yu et al. 2023 (acute mania)", {
+  # doses equivalent to 1 mg/day olanzapine, weighted mean analyses
+  olz_eq <- c(haloperidol = 0.68, risperidone = 0.32, paliperidone = 0.60,
+              ziprasidone = 8.00, quetiapine = 41.46, aripiprazole = 1.65,
+              asenapine = 1.23, cariprazine = 0.53, brexpiprazole = 0.22)
+  expect_setequal(names(yu2023$oral), c("olanzapine", names(olz_eq)))
+  expect_equal(yu2023$oral$olanzapine, 30)
+  d <- data.frame(ap = names(olz_eq), dose = unname(olz_eq),
+                  stringsAsFactors = FALSE)
+  out <- to_ap(d, convert_to_ap = "olanzapine", ap_label = "ap",
+               dose_label = "dose", key = yu2023)
+  expect_equal(out$ap_eq, rep(1, length(olz_eq)))
+  expect_equal(out$cpz_eq, rep(30, length(olz_eq)))
+  expect_length(yu2023$sai, 0)
+  expect_length(yu2023$lai, 0)
 })
