@@ -22,7 +22,7 @@ Added new key: leucht2020 (<https://doi.org/10.1176/appi.ajp.2019.19010034>)
 
 Added additional tests to compare results to spreadsheet by Leucht et al. with similar purpose.
 
-# chlorpromazineR 0.2.0.9000 (development version)
+# chlorpromazineR 0.3.0
 
 ## Breaking changes
 
