@@ -6,7 +6,7 @@
   [![Codecov test coverage](https://codecov.io/gh/ropensci/chlorpromazineR/graph/badge.svg)](https://app.codecov.io/gh/ropensci/chlorpromazineR)
   <!-- badges: end -->
 
-[![DOI](https://zenodo.org/badge/175675220.svg)](https://zenodo.org/badge/latestdoi/175675220) [![rOpenSci software peer-review](https://badges.ropensci.org/307_status.svg)](https://github.com/ropensci/software-review/issues/307) 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3228420.svg)](https://doi.org/10.5281/zenodo.3228420) [![rOpenSci software peer-review](https://badges.ropensci.org/307_status.svg)](https://github.com/ropensci/software-review/issues/307) 
 
 
 Studies investigating or controlling for the impact of antipsychotic medications often need to quantify the amount of medication to which an individual is or has been exposed. As different antipsychotics have different potencies, the task is more complicated than using each medication’s daily dosage in milligrams, for example. `chlorpromazineR` is an R package to calculate dose equivalents for common oral and injectable antipsychotic medications based on conversion factors from the published literature. We do not propose to suggest which conversion factors are appropriate to use, or how to interpret the converted data. All users should also refer to the papers from which the conversion factor data originates to determine whether the use of such data is appropriate for their study.
