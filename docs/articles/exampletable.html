@@ -534,7 +534,7 @@ assumed to be 3x the potency of oral.</p>
 <span><span class="co">#&gt; 64   zuclopenthixol  30.0          10.000    300    10</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">data_leucht_DDD_lai</span>, ap_label <span class="op">=</span> <span class="st">"ap"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>, </span>
-<span>      route <span class="op">=</span> <span class="st">"lai"</span>, key<span class="op">=</span><span class="va">leucht2016</span>, convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span>, q <span class="op">=</span> <span class="st">"q"</span><span class="op">)</span></span>
+<span>      route <span class="op">=</span> <span class="st">"lai"</span>, key<span class="op">=</span><span class="va">leucht2016</span>, convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span>, q_label <span class="op">=</span> <span class="st">"q"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                ap  dose  q cpz_conv_factor cpz_eq ap_eq</span></span>
 <span><span class="co">#&gt; 7     bromperidol  46.2 14        90.90909    300    10</span></span>
 <span><span class="co">#&gt; 20    flupentixol  56.0 14        75.00000    300    10</span></span>
@@ -549,10 +549,139 @@ assumed to be 3x the potency of oral.</p>
 <span><span class="co">#&gt; 64 zuclopenthixol 210.0 14        20.00000    300    10</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="leucht-2020">Leucht 2020<a class="anchor" aria-label="anchor" href="#leucht-2020"></a>
+</h2>
+<p>For the reference, see <code><a href="../reference/leucht2020.html">help(leucht2020)</a></code>. The doses below
+are the 95% effective doses (ED95) in Table 1 of the paper, which are
+all equivalent to the olanzapine ED95 of 15.17 mg/day. (Brexpiprazole
+gives 15.15, as its ED95 is rounded to 3.36 in the table.)</p>
+<div class="section level3">
+<h3 id="oral-1">Oral<a class="anchor" aria-label="anchor" href="#oral-1"></a>
+</h3>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">leucht2020_oral</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  ap <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"amisulpride"</span>, <span class="st">"aripiprazole"</span>, <span class="st">"asenapine"</span>, <span class="st">"brexpiprazole"</span>,</span>
+<span>         <span class="st">"cariprazine"</span>, <span class="st">"haloperidol"</span>, <span class="st">"iloperidone"</span>, <span class="st">"lurasidone"</span>,</span>
+<span>         <span class="st">"olanzapine"</span>, <span class="st">"paliperidone"</span>, <span class="st">"quetiapine"</span>, <span class="st">"risperidone"</span>,</span>
+<span>         <span class="st">"sertindole"</span>, <span class="st">"ziprasidone"</span><span class="op">)</span>,</span>
+<span>  dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">536.94</span>, <span class="fl">11.50</span>, <span class="fl">14.97</span>, <span class="fl">3.36</span>, <span class="fl">7.63</span>, <span class="fl">6.33</span>, <span class="fl">20.13</span>, <span class="fl">147.03</span>, <span class="fl">15.17</span>,</span>
+<span>           <span class="fl">13.35</span>, <span class="fl">482.08</span>, <span class="fl">6.26</span>, <span class="fl">22.53</span>, <span class="fl">186.39</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">leucht2020_oral</span>, ap_label <span class="op">=</span> <span class="st">"ap"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>,</span>
+<span>      route <span class="op">=</span> <span class="st">"oral"</span>, key <span class="op">=</span> <span class="va">leucht2020</span>, convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;               ap   dose cpz_conv_factor   cpz_eq    ap_eq</span></span>
+<span><span class="co">#&gt; 1    amisulpride 536.94       0.8475807 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 2   aripiprazole  11.50      39.5739130 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 3      asenapine  14.97      30.4008016 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 4  brexpiprazole   3.36     135.3109785 454.6449 15.15483</span></span>
+<span><span class="co">#&gt; 5    cariprazine   7.63      59.6461337 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 6    haloperidol   6.33      71.8957346 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 7    iloperidone  20.13      22.6080477 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 8     lurasidone 147.03       3.0952867 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 9     olanzapine  15.17      30.0000000 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 10  paliperidone  13.35      34.0898876 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 11    quetiapine 482.08       0.9440342 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 12   risperidone   6.26      72.6996805 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 13    sertindole  22.53      20.1997337 455.1000 15.17000</span></span>
+<span><span class="co">#&gt; 14   ziprasidone 186.39       2.4416546 455.1000 15.17000</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="long-acting-injectables-1">Long-acting injectables<a class="anchor" aria-label="anchor" href="#long-acting-injectables-1"></a>
+</h3>
+<p>The ED95 of each LAI is the dose per injection, given at the interval
+in the <code>q</code> column. LAI doses are divided by the interval,
+except paliperidone palmitate once monthly, whose doses are divided by
+12.5 whatever the interval (see <code><a href="../reference/leucht2020.html">help(leucht2020)</a></code>).</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">leucht2020_lai</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  ap <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aripiprazole lauroxil"</span>, <span class="st">"olanzapine"</span>,</span>
+<span>         <span class="st">"paliperidone palmitate once monthly"</span>, <span class="st">"risperidone"</span><span class="op">)</span>,</span>
+<span>  dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">462.63</span>, <span class="fl">277.18</span>, <span class="fl">119.97</span>, <span class="fl">36.56</span><span class="op">)</span>,</span>
+<span>  q <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">28</span>, <span class="fl">14</span>, <span class="fl">28</span>, <span class="fl">14</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">leucht2020_lai</span>, ap_label <span class="op">=</span> <span class="st">"ap"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>,</span>
+<span>      route <span class="op">=</span> <span class="st">"lai"</span>, key <span class="op">=</span> <span class="va">leucht2020</span>, q_label <span class="op">=</span> <span class="st">"q"</span>,</span>
+<span>      convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                                    ap   dose  q cpz_conv_factor cpz_eq ap_eq</span></span>
+<span><span class="co">#&gt; 1               aripiprazole lauroxil 462.63 28        27.54426  455.1 15.17</span></span>
+<span><span class="co">#&gt; 2                          olanzapine 277.18 14        22.98651  455.1 15.17</span></span>
+<span><span class="co">#&gt; 3 paliperidone palmitate once monthly 119.97 28        47.41811  455.1 15.17</span></span>
+<span><span class="co">#&gt; 4                         risperidone  36.56 14       174.27243  455.1 15.17</span></span></code></pre></div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="mcadam-2023">McAdam 2023<a class="anchor" aria-label="anchor" href="#mcadam-2023"></a>
+</h2>
+<p>For the reference, see <code><a href="../reference/mcadam2023.html">help(mcadam2023)</a></code>. The doses below
+are the median doses in Tables 1 and 3 of the paper, each clinically
+equivalent to 20 mg/day of oral olanzapine (600 mg/day of
+chlorpromazine).</p>
+<div class="section level3">
+<h3 id="oral-2">Oral<a class="anchor" aria-label="anchor" href="#oral-2"></a>
+</h3>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mcadam_oral</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  ap <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aripiprazole"</span>, <span class="st">"asenapine"</span>, <span class="st">"brexpiprazole"</span>, <span class="st">"cariprazine"</span>,</span>
+<span>         <span class="st">"haloperidol"</span>, <span class="st">"iloperidone"</span>, <span class="st">"lumateperone"</span>, <span class="st">"lurasidone"</span>,</span>
+<span>         <span class="st">"olanzapine"</span>, <span class="st">"paliperidone"</span>, <span class="st">"pimavanserin"</span>, <span class="st">"quetiapine"</span>,</span>
+<span>         <span class="st">"risperidone"</span>, <span class="st">"sertindole"</span>, <span class="st">"ziprasidone"</span><span class="op">)</span>,</span>
+<span>  dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">20</span>, <span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">10</span>, <span class="fl">20</span>, <span class="fl">42</span>, <span class="fl">120</span>, <span class="fl">20</span>, <span class="fl">12</span>, <span class="fl">34</span>, <span class="fl">750</span>, <span class="fl">6</span>, <span class="fl">20</span>, <span class="fl">160</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">mcadam_oral</span>, ap_label <span class="op">=</span> <span class="st">"ap"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>,</span>
+<span>      route <span class="op">=</span> <span class="st">"oral"</span>, key <span class="op">=</span> <span class="va">mcadam2023</span>, convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;               ap dose cpz_conv_factor cpz_eq ap_eq</span></span>
+<span><span class="co">#&gt; 1   aripiprazole   30        20.00000    600    20</span></span>
+<span><span class="co">#&gt; 2      asenapine   20        30.00000    600    20</span></span>
+<span><span class="co">#&gt; 3  brexpiprazole    4       150.00000    600    20</span></span>
+<span><span class="co">#&gt; 4    cariprazine    6       100.00000    600    20</span></span>
+<span><span class="co">#&gt; 5    haloperidol   10        60.00000    600    20</span></span>
+<span><span class="co">#&gt; 6    iloperidone   20        30.00000    600    20</span></span>
+<span><span class="co">#&gt; 7   lumateperone   42        14.28571    600    20</span></span>
+<span><span class="co">#&gt; 8     lurasidone  120         5.00000    600    20</span></span>
+<span><span class="co">#&gt; 9     olanzapine   20        30.00000    600    20</span></span>
+<span><span class="co">#&gt; 10  paliperidone   12        50.00000    600    20</span></span>
+<span><span class="co">#&gt; 11  pimavanserin   34        17.64706    600    20</span></span>
+<span><span class="co">#&gt; 12    quetiapine  750         0.80000    600    20</span></span>
+<span><span class="co">#&gt; 13   risperidone    6       100.00000    600    20</span></span>
+<span><span class="co">#&gt; 14    sertindole   20        30.00000    600    20</span></span>
+<span><span class="co">#&gt; 15   ziprasidone  160         3.75000    600    20</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="long-acting-injectables-2">Long-acting injectables<a class="anchor" aria-label="anchor" href="#long-acting-injectables-2"></a>
+</h3>
+<p>The LAI doses are per injection, given at the median interval in the
+<code>q</code> column. Paliperidone palmitate doses are in mg of
+paliperidone.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mcadam_lai</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  ap <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aripiprazole lauroxil"</span>, <span class="st">"aripiprazole monohydrate"</span>,</span>
+<span>         <span class="st">"olanzapine pamoate every 2 weeks"</span>,</span>
+<span>         <span class="st">"olanzapine pamoate every 4 weeks"</span>,</span>
+<span>         <span class="st">"paliperidone palmitate once monthly"</span>,</span>
+<span>         <span class="st">"paliperidone palmitate every 3 months"</span>,</span>
+<span>         <span class="st">"risperidone subcutaneous"</span>, <span class="st">"risperidone microspheres"</span><span class="op">)</span>,</span>
+<span>  dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">669</span>, <span class="fl">400</span>, <span class="fl">300</span>, <span class="fl">405</span>, <span class="fl">150</span>, <span class="fl">525</span>, <span class="fl">120</span>, <span class="fl">50</span><span class="op">)</span>,</span>
+<span>  q <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">28</span>, <span class="fl">28</span>, <span class="fl">14</span>, <span class="fl">28</span>, <span class="fl">28</span>, <span class="fl">90</span>, <span class="fl">28</span>, <span class="fl">14</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">mcadam_lai</span>, ap_label <span class="op">=</span> <span class="st">"ap"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>,</span>
+<span>      route <span class="op">=</span> <span class="st">"lai"</span>, key <span class="op">=</span> <span class="va">mcadam2023</span>, q_label <span class="op">=</span> <span class="st">"q"</span>,</span>
+<span>      convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                                      ap dose  q cpz_conv_factor cpz_eq ap_eq</span></span>
+<span><span class="co">#&gt; 1                 aripiprazole lauroxil  669 28        25.11211    600    20</span></span>
+<span><span class="co">#&gt; 2              aripiprazole monohydrate  400 28        42.00000    600    20</span></span>
+<span><span class="co">#&gt; 3      olanzapine pamoate every 2 weeks  300 14        28.00000    600    20</span></span>
+<span><span class="co">#&gt; 4      olanzapine pamoate every 4 weeks  405 28        41.48148    600    20</span></span>
+<span><span class="co">#&gt; 5   paliperidone palmitate once monthly  150 28       112.00000    600    20</span></span>
+<span><span class="co">#&gt; 6 paliperidone palmitate every 3 months  525 90       102.85714    600    20</span></span>
+<span><span class="co">#&gt; 7              risperidone subcutaneous  120 28       140.00000    600    20</span></span>
+<span><span class="co">#&gt; 8              risperidone microspheres   50 14       168.00000    600    20</span></span></code></pre></div>
+</div>
+</div>
+<div class="section level2">
 <h2 id="woods-2003">Woods 2003<a class="anchor" aria-label="anchor" href="#woods-2003"></a>
 </h2>
 <p>For the reference, see <code><a href="../reference/woods2003.html">help(woods2003)</a></code>.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">woods_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"haloperidol"</span>, <span class="st">"risperidone"</span>, <span class="st">"olanzapine"</span>,</span>
 <span>                 <span class="st">"quetiapine"</span>, <span class="st">"ziprasidone"</span>, <span class="st">"aripiprazole"</span><span class="op">)</span></span>
@@ -562,8 +691,8 @@ assumed to be 3x the potency of oral.</p>
 <span><span class="va">woods_oral</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>ap <span class="op">=</span> <span class="va">woods_names</span>, </span>
 <span>                         dose <span class="op">=</span> <span class="va">woods_doses</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">woods_oral</span>, route<span class="op">=</span><span class="st">"oral"</span>, ap_label<span class="op">=</span><span class="st">"ap"</span>, </span>
-<span>       dose<span class="op">=</span><span class="st">"dose"</span>, key<span class="op">=</span><span class="va">woods2003</span>, </span>
+<span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">woods_oral</span>, route <span class="op">=</span> <span class="st">"oral"</span>, ap_label <span class="op">=</span> <span class="st">"ap"</span>,</span>
+<span>      dose_label <span class="op">=</span> <span class="st">"dose"</span>, key <span class="op">=</span> <span class="va">woods2003</span>,</span>
 <span>      convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;             ap dose cpz_conv_factor cpz_eq ap_eq</span></span>
 <span><span class="co">#&gt; 1  haloperidol  2.0       50.000000    100     5</span></span>
@@ -572,6 +701,35 @@ assumed to be 3x the potency of oral.</p>
 <span><span class="co">#&gt; 4   quetiapine 75.0        1.333333    100     5</span></span>
 <span><span class="co">#&gt; 5  ziprasidone 60.0        1.666667    100     5</span></span>
 <span><span class="co">#&gt; 6 aripiprazole  7.5       13.333333    100     5</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="yu-2023">Yu 2023<a class="anchor" aria-label="anchor" href="#yu-2023"></a>
+</h2>
+<p>For the reference, see <code><a href="../reference/yu2023.html">help(yu2023)</a></code>. These are oral
+doses for acute bipolar mania, from Table 1 of the paper (weighted mean
+analyses), each equivalent to 1 mg/day of olanzapine. Chlorpromazine
+equivalents assume chlorpromazine = olanzapine * 30, which is not part
+of the paper.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yu_oral</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  ap <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"olanzapine"</span>, <span class="st">"haloperidol"</span>, <span class="st">"risperidone"</span>, <span class="st">"paliperidone"</span>,</span>
+<span>         <span class="st">"ziprasidone"</span>, <span class="st">"quetiapine"</span>, <span class="st">"aripiprazole"</span>, <span class="st">"asenapine"</span>,</span>
+<span>         <span class="st">"cariprazine"</span>, <span class="st">"brexpiprazole"</span><span class="op">)</span>,</span>
+<span>  dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.68</span>, <span class="fl">0.32</span>, <span class="fl">0.60</span>, <span class="fl">8.00</span>, <span class="fl">41.46</span>, <span class="fl">1.65</span>, <span class="fl">1.23</span>, <span class="fl">0.53</span>, <span class="fl">0.22</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/to_ap.html">to_ap</a></span><span class="op">(</span><span class="va">yu_oral</span>, ap_label <span class="op">=</span> <span class="st">"ap"</span>, dose_label <span class="op">=</span> <span class="st">"dose"</span>,</span>
+<span>      route <span class="op">=</span> <span class="st">"oral"</span>, key <span class="op">=</span> <span class="va">yu2023</span>, convert_to_ap <span class="op">=</span> <span class="st">"olanzapine"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;               ap  dose cpz_conv_factor cpz_eq ap_eq</span></span>
+<span><span class="co">#&gt; 1     olanzapine  1.00       30.000000     30     1</span></span>
+<span><span class="co">#&gt; 2    haloperidol  0.68       44.117647     30     1</span></span>
+<span><span class="co">#&gt; 3    risperidone  0.32       93.750000     30     1</span></span>
+<span><span class="co">#&gt; 4   paliperidone  0.60       50.000000     30     1</span></span>
+<span><span class="co">#&gt; 5    ziprasidone  8.00        3.750000     30     1</span></span>
+<span><span class="co">#&gt; 6     quetiapine 41.46        0.723589     30     1</span></span>
+<span><span class="co">#&gt; 7   aripiprazole  1.65       18.181818     30     1</span></span>
+<span><span class="co">#&gt; 8      asenapine  1.23       24.390244     30     1</span></span>
+<span><span class="co">#&gt; 9    cariprazine  0.53       56.603774     30     1</span></span>
+<span><span class="co">#&gt; 10 brexpiprazole  0.22      136.363636     30     1</span></span></code></pre></div>
 </div>
   </div>
 

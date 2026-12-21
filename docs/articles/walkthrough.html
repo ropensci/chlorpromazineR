@@ -463,7 +463,7 @@ values from the second key to be added. Further, there is a
 function on both keys, in the case as in <code>leucht2016</code> where
 only 1-word antipsychotic names are provided.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">gardner_leucht</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/add_key.html">add_key</a></span><span class="op">(</span>base <span class="op">=</span> <span class="va">gardner2010</span>, add <span class="op">=</span> <span class="va">leucht2016</span>, trim <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">gardner_leucht</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/add_key.html">add_key</a></span><span class="op">(</span>base <span class="op">=</span> <span class="va">gardner2010</span>, added <span class="op">=</span> <span class="va">leucht2016</span>, trim <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; The trim_key() function can introduce errors if used in improper circumstances. Ensure that the antipsychotic compounds in your data and in the intended keys are the same compounds. The trim function is for convenience, but would introduce errors in your data if the compounds are not equivalent.</span></span>
 <span><span class="co">#&gt; The trim_key() function can introduce errors if used in improper circumstances. Ensure that the antipsychotic compounds in your data and in the intended keys are the same compounds. The trim function is for convenience, but would introduce errors in your data if the compounds are not equivalent.</span></span>
 <span><span class="co">#&gt; 20 (ORAL) were added to the base key (acepromazine, acetophenazine, asenapine, bromperidol, butaperazine, dixyrazine, levosulpiride, lurasidone, melperone, moperone, penfluridol, perazine, pipamperone, pipotiazine, promazine, prothipendyl, sultopride, thiopropazate, thioproperazine, tiapride) </span></span>
@@ -563,9 +563,20 @@ equivalents assuming SAI chlorpromazine is 3 times as potent as oral
 <td>Dose-response meta-analysis.</td>
 </tr>
 <tr class="even">
+<td>mcadam2023</td>
+<td><a href="https://doi.org/10.1177/02698811231205688" class="external-link uri">https://doi.org/10.1177/02698811231205688</a></td>
+<td>Second consensus study (ICSAD-2): newer oral drugs and LAIs. Combine
+with gardner2010 using add_key().</td>
+</tr>
+<tr class="odd">
 <td>woods2003</td>
 <td><a href="https://doi.org/10.4088/JCP.v64n0607" class="external-link uri">https://doi.org/10.4088/JCP.v64n0607</a></td>
 <td></td>
+</tr>
+<tr class="even">
+<td>yu2023</td>
+<td><a href="https://doi.org/10.1136/bmjment-2022-300546" class="external-link uri">https://doi.org/10.1136/bmjment-2022-300546</a></td>
+<td>Classical mean dose method, acute bipolar mania (oral).</td>
 </tr>
 </tbody>
 </table>
