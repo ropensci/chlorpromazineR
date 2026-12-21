@@ -148,7 +148,7 @@
 #' The doses equivalent to 1 mg/day olanzapine (OLZ1mgeq column of the file)
 #' are from Table 1 of the paper (weighted mean analyses, acute mania): the
 #' sample-size weighted mean dose of each drug in blinded, flexible-dose
-#' randomised trials in acute bipolar mania (mostly at week 3), divided by that
+#' randomized trials in acute bipolar mania (mostly at week 3), divided by that
 #' of olanzapine (14.90 mg/day). The paliperidone value is 0.60, as in Table 1
 #' and the abstract (the text gives 0.61). Only oral doses are included.
 #'
@@ -159,7 +159,7 @@
 #' Other limits of the source data, from the paper:
 #' \itemize{
 #'   \item The trials were of antipsychotic monotherapy, so the equivalents do
-#'   not apply to an antipsychotic combined with a mood stabiliser such as
+#'   not apply to an antipsychotic combined with a mood stabilizer such as
 #'   lithium or valproate.
 #'   \item Dose-response is not linear, and the weighted mean olanzapine dose
 #'   was 14.90 mg/day, so conversions are most applicable near that dose.

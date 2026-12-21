@@ -86,7 +86,7 @@ example_oral <- data.frame(participant_ID, age, antipsychotic, dose,
 example_oral
 ```
 
-In this case we have `example_oral`, a `data.frame`, with one row per participant, and a variable for the antipsychotic name, labeled `antipsychotic` and a variable for the dose, named `dose`.
+In this case we have `example_oral`, a `data.frame`, with one row per participant, and a variable for the antipsychotic name, labelled `antipsychotic` and a variable for the dose, named `dose`.
 
 To calculate CPZ-equivalent doses, use the `to_cpz()` function:
 
@@ -95,7 +95,7 @@ to_cpz(example_oral, ap_label = "antipsychotic", dose_label = "dose",
        route = "oral")
 ```
 
-Notice that 2 new columns appear, which are named based on the default arguments in `to_cpz()`. The CPZ-equivalent doses are in the column labeled `cpz_eq`.
+Notice that 2 new columns appear, which are named based on the default arguments in `to_cpz()`. The CPZ-equivalent doses are in the column labelled `cpz_eq`.
 
 ### Example for data with oral and injectable routes
 
