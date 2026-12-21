@@ -76,6 +76,11 @@ If you use this package in your scientific paper, please cite this package and t
     Schizophrenia. American Journal of Psychiatry, 177(4).
     <https://doi.org/10.1176/appi.ajp.2019.19010034>
 
+    McAdam, M. K. T., Baldessarini, R. J., Murphy, A. L., & Gardner, D. M.
+    (2023). Second International Consensus Study of Antipsychotic Dosing
+    (ICSAD-2). Journal of Psychopharmacology, 37(10), 982–991.
+    <https://doi.org/10.1177/02698811231205688>
+
     Yu, C.-L., Carvalho, A. F., Thompson, T., Tsai, T.-C., Tseng, P.-T.,
     Hsu, C.-W., Hsu, T.-W., & Liang, C.-S. (2023). Comparison of antipsychotic
     dose equivalents for acute bipolar mania and schizophrenia. BMJ Mental

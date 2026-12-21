@@ -1,0 +1,28 @@
+route,drug,median,days
+oral,Aripiprazole,30,
+oral,Asenapine,20,
+oral,Brexpiprazole,4,
+oral,Cariprazine,6,
+oral,Haloperidol,10,
+oral,Iloperidone,20,
+oral,Lumateperone,42,
+oral,Lurasidone,120,
+oral,Olanzapine,20,
+oral,Paliperidone,12,
+oral,Pimavanserin,34,
+oral,Quetiapine,750,
+oral,Risperidone,6,
+oral,Sertindole,20,
+oral,Ziprasidone,160,
+SAI,Haloperidol lactate,5,
+SAI,Triflupromazine HCl,10,
+SAI,Ziprasidone mesylate,20,
+SAI,Zuclopenthixol acetate,50,
+LAI,Aripiprazole lauroxil,669,28
+LAI,Aripiprazole monohydrate,400,28
+LAI,Olanzapine pamoate every 2 weeks,300,14
+LAI,Olanzapine pamoate every 4 weeks,405,28
+LAI,Paliperidone palmitate once monthly,150,28
+LAI,Paliperidone palmitate every 3 months,525,90
+LAI,Risperidone subcutaneous,120,28
+LAI,Risperidone microspheres,50,14

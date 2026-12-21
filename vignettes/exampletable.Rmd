@@ -251,6 +251,44 @@ to_ap(leucht2020_lai, ap_label = "ap", dose_label = "dose",
       convert_to_ap = "olanzapine")
 ```
 
+## McAdam 2023
+
+For the reference, see `help(mcadam2023)`. The doses below are the median doses in Tables 1 and 3 of the paper, each clinically equivalent to 20 mg/day of oral olanzapine (600 mg/day of chlorpromazine).
+
+### Oral
+
+```{r}
+mcadam_oral <- data.frame(
+  ap = c("aripiprazole", "asenapine", "brexpiprazole", "cariprazine",
+         "haloperidol", "iloperidone", "lumateperone", "lurasidone",
+         "olanzapine", "paliperidone", "pimavanserin", "quetiapine",
+         "risperidone", "sertindole", "ziprasidone"),
+  dose = c(30, 20, 4, 6, 10, 20, 42, 120, 20, 12, 34, 750, 6, 20, 160))
+
+to_ap(mcadam_oral, ap_label = "ap", dose_label = "dose",
+      route = "oral", key = mcadam2023, convert_to_ap = "olanzapine")
+```
+
+### Long-acting injectables
+
+The LAI doses are per injection, given at the median interval in the `q` column. Paliperidone palmitate doses are in mg of paliperidone.
+
+```{r}
+mcadam_lai <- data.frame(
+  ap = c("aripiprazole lauroxil", "aripiprazole monohydrate",
+         "olanzapine pamoate every 2 weeks",
+         "olanzapine pamoate every 4 weeks",
+         "paliperidone palmitate once monthly",
+         "paliperidone palmitate every 3 months",
+         "risperidone subcutaneous", "risperidone microspheres"),
+  dose = c(669, 400, 300, 405, 150, 525, 120, 50),
+  q = c(28, 28, 14, 28, 28, 90, 28, 14))
+
+to_ap(mcadam_lai, ap_label = "ap", dose_label = "dose",
+      route = "lai", key = mcadam2023, q_label = "q",
+      convert_to_ap = "olanzapine")
+```
+
 ## Woods 2003
 
 For the reference, see `help(woods2003)`.

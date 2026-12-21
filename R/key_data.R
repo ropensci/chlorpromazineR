@@ -194,6 +194,82 @@
 #' 26(1), e300546. <https://doi.org/10.1136/bmjment-2022-300546>
 "yu2023"
 
+#' Chlorpromazine equivalent key from McAdam et al. 2023 data (ICSAD-2)
+#'
+#' A list of antipsychotics and their chlorpromazine equivalent doses, generated
+#' from the following file included with the package:
+#' system.file("extdata", "mcadam2023.csv", package="chlorpromazineR").
+#'
+#' McAdam et al. 2023 is the Second International Consensus Study of
+#' Antipsychotic Dosing (ICSAD-2), a Delphi survey of 72 experts that updates
+#' the consensus study of Gardner et al. 2010 (the gardner2010 key). It covers
+#' newer drugs and formulations, and some older ones that had low consensus or
+#' other dosing problems in the 2010 study. It does not repeat the drugs that
+#' are only in the 2010 study: to use both, combine the keys with
+#' add_key(base = mcadam2023, added = gardner2010, trim = FALSE), so that the
+#' 2023 values take precedence.
+#'
+#' The median column of the file is the median dose clinically equivalent to
+#' 20 mg/day of oral olanzapine (Table 1 of the paper for oral drugs, Table 3
+#' for LAIs, whose days column is the median dosing interval). As in the paper,
+#' 20 mg/day of olanzapine is taken to be equivalent to 600 mg/day of
+#' chlorpromazine (from Gardner et al. 2010), so the oral conversion factors are
+#' 600 / median, which are the paper's equivalency ratios versus chlorpromazine.
+#' Chlorpromazine was not part of the 2023 survey, but is included with a
+#' factor of 1 so that results can be converted to it with to_ap(). The LAI
+#' conversion factors are 600 / (median / days), as to_cpz() divides LAI doses
+#' by their injection interval in days.
+#'
+#' The SAI data (Table 2 of the paper) are in the file but not in the key:
+#' they are doses equivalent to 5 mg of intramuscular haloperidol, with no
+#' conversion to oral doses, and consensus on them was low for every drug.
+#'
+#' The LAI entries are named after their formulation, as the experts gave
+#' different equivalent doses for each:
+#' \itemize{
+#'   \item aripiprazole lauroxil (Aristada) and aripiprazole monohydrate
+#'   (Abilify Maintena), every 28 days.
+#'   \item olanzapine pamoate: the experts gave equivalent doses for two
+#'   intervals, which are not proportional to each other (300 mg every 2 weeks
+#'   and 405 mg every 4 weeks, i.e. 21.4 and 14.5 mg/day), so there is an entry
+#'   for each ("olanzapine pamoate every 2 weeks" and "olanzapine pamoate every
+#'   4 weeks"). Use the one matching the dosing interval.
+#'   \item paliperidone palmitate once monthly (Invega Sustenna, Xeplion;
+#'   interval 28 days) and every 3 months (Invega Trinza, Trevicta; interval 90
+#'   days). Doses are in mg of paliperidone (mg eq.), as in the product
+#'   information of most countries (e.g. 150 mg once monthly). Doses in mg of
+#'   paliperidone palmitate, as in the United States (e.g. 234 mg), must first be
+#'   divided by 1.56 (664.89 / 426.5, the ratio of their molecular weights).
+#'   Unlike in leucht2020, these doses are divided by the injection interval.
+#'   Paliperidone palmitate every 6 months is not in the key.
+#'   \item risperidone subcutaneous: the monthly subcutaneous formulation in a
+#'   biodegradable polymer (Perseris, RBP-7000; 90 or 120 mg every 28 days).
+#'   Other subcutaneous risperidone formulations are not in the key.
+#'   \item risperidone microspheres (Risperdal Consta), every 2 weeks, with the
+#'   same value as in gardner2010.
+#' }
+#'
+#' As several of these entries are formulations of the same drug with different
+#' factors (e.g. aripiprazole lauroxil and monohydrate), trim_key() cannot be
+#' used with this key (nor add_key() with trim = TRUE): it gives an error
+#' rather than choosing one of the factors.
+#'
+#' The paper and its supplement give more data that are not in the key,
+#' including recommended starting, target and maximum doses, and the
+#' confidence of the experts in each estimate (low for iloperidone,
+#' lumateperone and pimavanserin). The supplement also combines the 2010 and
+#' 2023 results into one list (Supplemental Tables 10S to 13S).
+#'
+#' @format A named list of 3 named lists (1 for each route) and each sub-list
+#' contains the conversion factors for each antipsychotic. The 3 top-level lists
+#' are named `oral`, `sai`, and `lai` (route), and the lists they contain have
+#' names corresponding to the antipsychotic, e.g. `olanzapine`.
+#' @source McAdam, M. K. T., Baldessarini, R. J., Murphy, A. L., & Gardner,
+#' D. M. (2023). Second International Consensus Study of Antipsychotic Dosing
+#' (ICSAD-2). Journal of Psychopharmacology, 37(10), 982–991.
+#' <https://doi.org/10.1177/02698811231205688>
+"mcadam2023"
+
 #' Chlorpromazine equivalent key from Davis 1974 data
 #'
 #' A list of antipsychotics and their chlorpromazine equivalent doses, generated
@@ -323,4 +399,20 @@
 #   y_oral <- as.list(30 / y[y[,"route"]=="oral",]$OLZ1mgeq)
 #   names(y_oral) <- tolower(y[y[,"route"]=="oral",]$drug)
 #   return(list(oral=y_oral, sai=list(), lai=list()))
+# }
+
+# mcadam2023gen <- function() {
+#   m <- read.csv(system.file("extdata", "mcadam2023.csv",
+#                             package="chlorpromazineR"),
+#                 stringsAsFactors = FALSE)
+#   # medians are doses equivalent to 20 mg/day oral olanzapine, which the
+#   # paper takes as equivalent to 600 mg/day chlorpromazine (Gardner 2010)
+#   oral <- m[m$route == "oral", ]
+#   m_oral <- c(list(chlorpromazine = 1),
+#               setNames(as.list(600 / oral$median), tolower(oral$drug)))
+#   lai <- m[m$route == "LAI", ]
+#   m_lai <- setNames(as.list(600 / (lai$median / lai$days)),
+#                     tolower(lai$drug))
+#   # SAI doses (equivalent to 5 mg IM haloperidol) are not in the key
+#   return(list(oral = m_oral, sai = list(), lai = m_lai))
 # }

@@ -239,6 +239,7 @@ Use the built in help function to see the full reference for any key, e.g. `help
 |gardner2010_withsai|<https://doi.org/10.1176/appi.ajp.2009.09060802>|As gardner2010, plus SAI data converted to oral chlorpromazine equivalents assuming SAI chlorpromazine is 3 times as potent as oral (Davis 1974).|
 |leucht2016|<https://doi.org/10.1093/schbul/sbv167>|WHO DDD method.|
 |leucht2020|<https://doi.org/10.1176/appi.ajp.2019.19010034>|Dose-response meta-analysis.|
+|mcadam2023|<https://doi.org/10.1177/02698811231205688>|Second consensus study (ICSAD-2): newer oral drugs and LAIs. Combine with gardner2010 using add_key().|
 |woods2003|<https://doi.org/10.4088/JCP.v64n0607>||
 |yu2023|<https://doi.org/10.1136/bmjment-2022-300546>|Classical mean dose method, acute bipolar mania (oral).|
 
