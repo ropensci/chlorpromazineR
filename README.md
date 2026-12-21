@@ -76,6 +76,11 @@ If you use this package in your scientific paper, please cite this package and t
     Schizophrenia. American Journal of Psychiatry, 177(4).
     <https://doi.org/10.1176/appi.ajp.2019.19010034>
 
+    McAdam, M. K. T., Baldessarini, R. J., Murphy, A. L., & Gardner, D. M.
+    (2023). Second International Consensus Study of Antipsychotic Dosing
+    (ICSAD-2). Journal of Psychopharmacology, 37(10), 982–991.
+    <https://doi.org/10.1177/02698811231205688>
+
     Woods, S. (2003). Chlorpromazine Equivalent Doses for the Newer
     Atypical Antipsychotics. Journal of Clinical Psychiatry. 64(6).
     663-667. <https://doi.org/10.4088/JCP.v64n0607>
