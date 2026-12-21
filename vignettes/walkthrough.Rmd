@@ -202,7 +202,7 @@ However, the authors do not recommend using the DDD values when more scientific 
 For this purpose, we have created the `add_key()` function, which takes a preferred base key from which ALL available values are taken, and adds only the missing antipsychotic conversion values from the second key to be added. Further, there is a `trim` parameter, which invokes the `trim_key()` function on both keys, in the case as in `leucht2016` where only 1-word antipsychotic names are provided.
 
 ```{r}
-gardner_leucht <- add_key(base = gardner2010, add = leucht2016, trim = TRUE)
+gardner_leucht <- add_key(base = gardner2010, added = leucht2016, trim = TRUE)
 
 names(gardner_leucht$sai)
 ```
@@ -241,6 +241,7 @@ Use the built in help function to see the full reference for any key, e.g. `help
 |leucht2020|<https://doi.org/10.1176/appi.ajp.2019.19010034>|Dose-response meta-analysis.|
 |mcadam2023|<https://doi.org/10.1177/02698811231205688>|Second consensus study (ICSAD-2): newer oral drugs and LAIs. Combine with gardner2010 using add_key().|
 |woods2003|<https://doi.org/10.4088/JCP.v64n0607>||
+|yu2023|<https://doi.org/10.1136/bmjment-2022-300546>|Classical mean dose method, acute bipolar mania (oral).|
 
 ## Converting to equivalents of an arbitrary antipsychotic
 
